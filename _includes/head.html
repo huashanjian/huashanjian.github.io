@@ -10,7 +10,42 @@
   document.documentElement.className = document.documentElement.className.replace(/\bno-js\b/g, '') + ' js ';
 </script>
 
+<script>
+  (function () {
+    if (window.location.protocol !== 'file:') return;
+
+    var match = window.location.pathname.match(/^(.*\/_site)(?:\/.*)?$/);
+    if (!match) return;
+
+    var siteRoot = match[1];
+    window.__siteLocalRoot = siteRoot;
+    var normalizeLocalUrl = function (value) {
+      if (!value || value.charAt(0) !== '/' || value.slice(0, 2) === '//') return value;
+      return siteRoot + value;
+    };
+
+    document.addEventListener('DOMContentLoaded', function () {
+      document.querySelectorAll('[href^="/"]').forEach(function (node) {
+        node.setAttribute('href', normalizeLocalUrl(node.getAttribute('href')));
+      });
+
+      document.querySelectorAll('[src^="/"]').forEach(function (node) {
+        node.setAttribute('src', normalizeLocalUrl(node.getAttribute('src')));
+      });
+
+      document.querySelectorAll('[content^="/"]').forEach(function (node) {
+        node.setAttribute('content', normalizeLocalUrl(node.getAttribute('content')));
+      });
+    });
+  })();
+</script>
+
 <!-- For all browsers -->
+<script>
+  if (window.__siteLocalRoot) {
+    document.write('<link rel="stylesheet" href="' + window.__siteLocalRoot + '/assets/css/main.css">');
+  }
+</script>
 <link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}">
 
 <meta http-equiv="cleartype" content="on">

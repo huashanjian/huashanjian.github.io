@@ -5,3 +5,4 @@ push.sh
 vendor/
 .claude/
 AGENTS.md
+.references/
