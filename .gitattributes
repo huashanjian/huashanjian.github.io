@@ -1,0 +1,2 @@
+# Bash entry points must work after checkout on Windows as well as Linux.
+*.sh text eol=lf

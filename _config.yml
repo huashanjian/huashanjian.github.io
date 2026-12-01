@@ -7,7 +7,7 @@
 
 # Site Settings
 title                    : "Junhua Yao  姚俊华" # 从你的 index.html <title> 获取
-description              : "Junhua Yao's personal academic homepage. Freshman exploring Computer Science, Generative AI, and Embodied AI ." # 根据你的 About Me 内容生成，你可以按需修改
+description              : "Junhua Yao's research, writing, and teaching on embodied intelligence, world models, and spatial reasoning."
 repository               : "huashanjian/huashanjian.github.io" # 根据你的 GitHub 用户名 huashanjian 推断，请确保这是你的 Pages 仓库名 (通常是 用户名.github.io)
 url                      : "https://huashanjian.github.io"
 baseurl                  : ""
@@ -27,7 +27,7 @@ author:
   avatar           : "images/self.jpg" # 你的头像是 self.jpg，请确保它在项目的 images 文件夹下。如果不在，请修改路径或移动文件。
   bio              : "学术精神的本质恰恰是恢复人类的天真。<br>At its heart, the academic spirit is about recapturing a childlike sense of wonder." # 从你的 index.html <div class="motto"> 获取，你也可以换成其他简介
   location         : "Guangzhou, China" # 从你的 About Me 内容推断
-  employer         : # 你是学生，可以留空或者填学校名称
+  employer         : # 仅填写用户明确选择公开的工作或研究机构
   pubmed           : # 留空
   # !!! 重要：这里使用你之前提供的 Google Scholar ID !!!
   googlescholar    : "https://scholar.google.com/citations?user=UwMitgEAAAAJ"
@@ -68,6 +68,15 @@ include:
   - _pages
   - files
 exclude:
+  - AGENTS.md
+  - README.md
+  - DESIGN.md
+  - PRODUCT.md
+  - .impeccable
+  - Gemfile.lock
+  - run_server.sh
+  - scripts
+  - results
   - docs
   - google_scholar_crawler
   - "*.sublime-project"

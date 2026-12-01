@@ -1,5 +1,7 @@
 # GitHub Statistics 部署指南
 
+> 历史参考：以下保留既有可选服务说明，外部接口与权限建议未在本次整理中重新核查。本站维护入口见 [maintenance.md](maintenance.md)；本地服务仓库现位于 [tools/github-readme-stats](../../tools/github-readme-stats/)。该服务不参与本站 Jekyll 构建。
+
 本文档介绍如何在个人主页中集成GitHub统计功能。
 
 ## 方案一：直接使用公共API（推荐）
@@ -134,4 +136,4 @@
 
 更多详细信息请参考：
 - [GitHub Readme Stats官方文档](https://github.com/anuraghazra/github-readme-stats)
-- [Vercel部署文档](https://vercel.com/docs) 
+- [Vercel部署文档](https://vercel.com/docs)

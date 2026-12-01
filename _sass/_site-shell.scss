@@ -203,6 +203,18 @@
   max-width: 52rem;
 }
 
+/* Keep wide display equations scrollable inside the article column. */
+.page-shell--article .editorial-copy--article {
+  min-width: 0;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.page-shell--article .editorial-copy--article .MJXc-display {
+  min-width: 0;
+  max-width: 100%;
+  overflow-x: auto;
+}
+
 .editorial-copy--article p,
 .editorial-copy--article li {
   font-size: clamp(1.12rem, calc(1.04rem + 0.22vw), 1.24rem);

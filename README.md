@@ -1,72 +1,46 @@
+# Junhua Yao · 个人学术网站
 
-<h1 align="center">
-AcadHomepage
-</h1>
+本站使用 Jekyll、Liquid 与 Markdown 维护首页、资源页和随笔。线上地址：[huashanjian.github.io](https://huashanjian.github.io)。
 
-<div align="center">
+## 从哪里修改
 
-[![](https://img.shields.io/github/stars/RayeRen/acad-homepage.github.io)](https://github.com/RayeRen/acad-homepage.github.io)
-[![](https://img.shields.io/github/forks/RayeRen/acad-homepage.github.io)](https://github.com/RayeRen/acad-homepage.github.io)
-[![](https://img.shields.io/github/issues/RayeRen/acad-homepage.github.io)](https://github.com/RayeRen/acad-homepage.github.io)
-[![](https://img.shields.io/github/license/RayeRen/acad-homepage.github.io)](https://github.com/RayeRen/acad-homepage.github.io/blob/main/LICENSE)  | [中文文档](./docs/README-zh.md) 
-</div>
+| 内容 | 维护文件 |
+| --- | --- |
+| 产品目的、身份与内容约束 | [PRODUCT.md](PRODUCT.md) |
+| 当前视觉约定 | [DESIGN.md](DESIGN.md) |
+| 首页介绍、研究方向、作品和经历 | [_data/home.yml](_data/home.yml) |
+| 首页路由与页面信息 | [_pages/about.md](_pages/about.md) |
+| 首页布局与专用样式 | [_layouts/landing.html](_layouts/landing.html)、[_sass/_homepage.scss](_sass/_homepage.scss)、[样式编译入口](assets/css/home.scss) |
+| 内页导航 | [_data/navigation.yml](_data/navigation.yml) |
+| 资源页 | [_pages/resources.md](_pages/resources.md) |
+| 随笔正文与原配图 | [_jottings/](_jottings/)、[figures/](figures/) |
+| 页面模板与公共片段 | [_layouts/](_layouts/)、[_includes/](_includes/) |
+| 内页样式 | [_sass/](_sass/)、[样式编译入口](assets/css/main.scss) |
+| 作者信息、网址与构建设置 | [_config.yml](_config.yml) |
 
-<p align="center">A Modern and Responsive Academic Personal Homepage</p>
+首页先介绍本人，再呈现 World Model Musings 主精选、Diffusion Policy 与 AI101 次精选、研究问题及其余文章。`home.yml` 的 `homepage.selected_work` 用 `featured` 与 `secondary` 组织主次，公用作品通过 `work_id` / `id` 复用。
 
-<p align="center">
-    <br>
-    <img src="docs/screenshot.png" width="100%"/>
-    <br>
-</p>
+首页使用 Source Serif 4 标题、Manrope 正文和冷白、深绿、青瓷浅绿配色。三张点阵封面由 [home-work-visual.html](_includes/home-work-visual.html) 按 `kind` 提供；[home-interactions.js](assets/js/home-interactions.js) 维护导航当前节；[home-text.js](assets/js/home-text.js) 使用本地 Pretext 测量简介。完整许可见 [pretext.LICENSE.txt](assets/js/pretext.LICENSE.txt)。首页样式限定在 `.homepage`，内页继续使用既有字体、组件、搜索和数学公式滚动支持。
 
-Some examples:
-- [Demo Page](https://rayeren.github.io/acad-homepage.github.io/)
-- [Personal Homepage of the author](https://rayeren.github.io/)
+## 本地运行
 
-## Key Features
-- **Automatically update google scholar citations**: using the google scholar crawler and github action, this REPO can update the author citations and publication citations automatically.
-- **Support Google analytics**: you can trace the traffics of your homepage by easy configuration.
-- **Responsive**: this homepage automatically adjust for different screen sizes and viewports.
-- **Beautiful and Simple Design**: this homepage is beautiful and simple, which is very suitable for academic personal homepage.
-- **SEO**: search Engine Optimization (SEO) helps search engines find the information you publish on your homepage easily, then rank it against similar websites.
+在本仓库目录中，使用已安装的 Ruby 与 Bundler：
 
-## Quick Start
+```sh
+bundle install
+bundle exec jekyll serve --livereload
+```
 
-1. Fork this REPO and rename to `USERNAME.github.io`, where `USERNAME` is your github USERNAME.
-1. Configure the google scholar citation crawler:
-    1. Find your google scholar ID in the url of your google scholar page (e.g., https://scholar.google.com/citations?user=SCHOLAR_ID), where `SCHOLAR_ID` is your google scholar ID.
-    1. Set GOOGLE_SCHOLAR_ID variable to your google scholar ID in `Settings -> Secrets -> Actions -> New repository secret` of the REPO website with `name=GOOGLE_SCHOLAR_ID` and `value=SCHOLAR_ID`.
-    1. Click the `Action` of the REPO website and enable the workflows by clicking *"I understand my workflows, go ahead and enable them"*. This github action will generate google scholar citation stats data `gs_data.json` in `google-scholar-stats` branch of your REPO. When you update your main branch, this action will be triggered. This action will also be trigger 08:00 UTC everyday.
-1. Generate favicon using [favicon-generator](https://redketchup.io/favicon-generator) and download all generated files to `REPO/images`.
-1. Modify the configuration of your homepage `_config.yml`:
-    1. `title`: the title of your homepage
-    1. `description`: the description of your homepage
-    1. `repository`: USER_NAME/REPO_NAME  
-    1. `google_analytics_id` (optional): google analytics ID
-    1. SEO Related keys (optional): get these keys from search engine consoles (e.g. Google, Bing and Baidu) and paste here.
-    1. `author`: the author information of this homepage, including some other websites, emails, city and univeristy.
-    1. More configuration details are described in the comments.
-1. Add your homepage content in `_pages/about.md`.
-    1. You can use html+markdown syntax just same as jekyll.
-    1. You can use a `<span>` tag with class `show_paper_citations` and attribute `data` to display the citations of your paper. Set the data to the google scholar paper ID. For
-        ```html
-        <span class='show_paper_citations' data='DhtAFkwAAAAJ:ALROH1vI_8AC'></span>
-        ``` 
-        > Q: How to get the google scholar paper ID?   
-        > A: Enter your google scholar homepage and click the paper name. Then you can see the paper ID from `citation_for_view=XXXX`, where `XXXX` is the required paper ID.
-1. Your page will be published at `https://USERNAME.github.io`.
+打开 [本地预览](http://127.0.0.1:4000)。生产构建命令为 `bundle exec jekyll build`，输出位于 `_site/`。修改 `_config.yml` 后须重启预览。
 
-## Debug Locally
+Windows 可运行 `./scripts/site.ps1 serve` 或 `./scripts/site.ps1 build`；脚本检查本机 Ruby，必要时使用已有的 Ubuntu-24.04 WSL 环境。详见 [环境、验证与发布](docs/maintenance.md)。
 
-1. Clone your REPO to local using `git clone`.
-1. Install Jekyll building environment, including `Ruby`, `RubyGems`, `GCC` and `Make` following [the installation guide](https://jekyllrb.com/docs/installation/#requirements).
-1. Run `bash run_server.sh` to start Jekyll livereload server.
-1. Open http://127.0.0.1:4000 in your browser.
-1. If you change the source code of the website, the livereload server will automatically refresh.
-1. When you finish the modification of your homepage, `commit` your changings and `push` to your remote REPO using `git` command.
+## 协作与来源
 
-# Acknowledges
+- [PRODUCT.md](PRODUCT.md)：网站目的、已有素材和持续约束。
+- [DESIGN.md](DESIGN.md)：当前首页的颜色、字体、布局、交互及内页适用范围。
+- [维护说明](docs/maintenance.md)：内容流向、本地运行、发布和文件归属。
+- [上游模板文档](docs/upstream/README.md)：AcadHomepage 的介绍、安装说明与致谢。
+- [GitHub 统计旧指南](docs/github-stats-deployment.md)：可选服务的历史参考。
 
-- AcadHomepage incorporates Font Awesome, which is distributed under the terms of the SIL OFL 1.1 and MIT License.
-- AcadHomepage is influenced by the github repo [mmistakes/minimal-mistakes](https://github.com/mmistakes/minimal-mistakes), which is distributed under the MIT License.
-- AcadHomepage is influenced by the github repo [academicpages/academicpages.github.io](https://github.com/academicpages/academicpages.github.io), which is distributed under the MIT License.
+本站继承 [AcadHomepage](https://github.com/RayeRen/acad-homepage.github.io)，原许可证见 [LICENSE](LICENSE)，相关上游致谢保留在模板文档中。

@@ -4,5 +4,10 @@ push.sh
 .bundle/
 vendor/
 .claude/
-AGENTS.md
 .references/
+.jekyll-cache/
+.sass-cache/
+/results/
+/google_scholar_crawler/results/
+__pycache__/
+*.pyc

@@ -1,792 +1,238 @@
 ---
-version: alpha
-name: Wonder Before Scale
-description: Editorial design system for Junhua Yao's personal research homepage, combining academic seriousness, public pedagogy, bilingual warmth, and quiet frontier energy.
+name: "Junhua Yao · 个人学术网站"
+description: "以文字、真实照片和点阵几何呈现个人研究与教学材料。"
 colors:
-  primary: "#15756F"
-  on-primary: "#F8FCFB"
-  primary-container: "#DCEFEA"
-  on-primary-container: "#124B47"
-  secondary: "#1E2B37"
-  on-secondary: "#F7F3EC"
-  secondary-container: "#E8E0D5"
-  on-secondary-container: "#3C4957"
-  tertiary: "#C87542"
-  on-tertiary: "#FFF8F3"
-  tertiary-container: "#F6E4D6"
-  on-tertiary-container: "#6A3516"
-  neutral: "#F7F3EC"
-  neutral-strong: "#EDE4D8"
-  neutral-soft: "#FCFAF6"
-  background: "#F7F3EC"
-  on-background: "#1E2B37"
-  surface: "#FCFAF6"
-  surface-dim: "#F0E8DD"
-  surface-container: "#F7EFE5"
-  surface-container-high: "#FFFDFA"
-  surface-variant: "#E4D8C9"
-  on-surface: "#1E2B37"
-  on-surface-variant: "#5B6876"
-  outline: "#C8BBAA"
-  outline-variant: "#DDD2C5"
-  depth: "#675BA8"
-  depth-container: "#EEEAF9"
-  focus: "#E09A4E"
-  focus-container: "#F9EBD8"
-  success: "#2E7D60"
-  success-container: "#DAEEE6"
+  ink: "#193b36"
+  accent: "#a33b28"
+  paper: "#f5f6f0"
+  muted: "#52655e"
+  rule: "#c9d2c8"
+  celadon: "#e4ece5"
+  diffusion-surface: "#edf0e9"
+  curriculum-surface: "#e3e8bb"
+  action-hover: "#2d5447"
+  research-text: "#405f53"
+  research-rule: "#b1c3b5"
+  inverse-muted: "#c9d8cb"
+  inverse-hover: "#e4e9bf"
+  scrollbar: "#84998c"
+  cover-copper: "#b27454"
 typography:
-  display-xl:
-    fontFamily: '"Fraunces", "Iowan Old Style", "Times New Roman", serif'
-    fontSize: 5rem
-    fontWeight: 700
-    lineHeight: 0.94
-    letterSpacing: -0.05em
-  display-lg:
-    fontFamily: '"Fraunces", "Iowan Old Style", "Times New Roman", serif'
-    fontSize: 3.5rem
-    fontWeight: 700
-    lineHeight: 1
-    letterSpacing: -0.04em
-  headline-lg:
-    fontFamily: '"Fraunces", "Iowan Old Style", "Times New Roman", serif'
-    fontSize: 2.4rem
-    fontWeight: 600
-    lineHeight: 1.06
-    letterSpacing: -0.03em
-  headline-md:
-    fontFamily: '"IBM Plex Sans", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif'
-    fontSize: 1.5rem
-    fontWeight: 600
-    lineHeight: 1.28
-    letterSpacing: -0.02em
-  body-lg:
-    fontFamily: '"IBM Plex Sans", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif'
-    fontSize: 1.125rem
+  display:
+    fontFamily: '"Source Serif 4", "Noto Serif CJK SC", "Songti SC", "SimSun", Georgia, serif'
+    fontSize: "96px"
     fontWeight: 400
-    lineHeight: 1.68
-  body-md:
-    fontFamily: '"IBM Plex Sans", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif'
-    fontSize: 1rem
+    lineHeight: "1.05"
+    letterSpacing: "-.04em"
+  featured-title:
+    fontFamily: '"Source Serif 4", "Noto Serif CJK SC", "Songti SC", "SimSun", Georgia, serif'
+    fontSize: "56px"
     fontWeight: 400
-    lineHeight: 1.7
-  body-sm:
-    fontFamily: '"IBM Plex Sans", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif'
-    fontSize: 0.9375rem
+    lineHeight: "1.05"
+    letterSpacing: "-.035em"
+  headline:
+    fontFamily: '"Source Serif 4", "Noto Serif CJK SC", "Songti SC", "SimSun", Georgia, serif'
+    fontSize: "56px"
     fontWeight: 400
-    lineHeight: 1.6
-  quote-cn:
-    fontFamily: '"Songti SC", "STSong", "Noto Serif SC", serif'
-    fontSize: 1.375rem
-    fontWeight: 600
-    lineHeight: 1.35
-    letterSpacing: 0em
-  meta-mono:
-    fontFamily: '"IBM Plex Mono", "SFMono-Regular", Consolas, monospace'
-    fontSize: 0.8125rem
+    lineHeight: "1.1"
+    letterSpacing: "-.03em"
+  title:
+    fontFamily: '"Source Serif 4", "Noto Serif CJK SC", "Songti SC", "SimSun", Georgia, serif'
+    fontSize: "36px"
+    fontWeight: 400
+    lineHeight: "40px"
+    letterSpacing: "-.025em"
+  body:
+    fontFamily: '"Manrope", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif'
+    fontSize: "16px"
+    fontWeight: 400
+    lineHeight: "24px"
+  intro:
+    fontFamily: '"Manrope", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif'
+    fontSize: "18px"
+    fontWeight: 400
+    lineHeight: "28px"
+  label:
+    fontFamily: '"Manrope", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif'
+    fontSize: "14px"
     fontWeight: 500
-    lineHeight: 1.45
-    letterSpacing: 0.08em
-  kicker:
-    fontFamily: '"IBM Plex Mono", "SFMono-Regular", Consolas, monospace'
-    fontSize: 0.75rem
-    fontWeight: 500
-    lineHeight: 1.3
-    letterSpacing: 0.12em
-  button-label:
-    fontFamily: '"IBM Plex Sans", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif'
-    fontSize: 0.9375rem
+    lineHeight: "20px"
+  action:
+    fontFamily: '"Manrope", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif'
+    fontSize: "14px"
     fontWeight: 600
-    lineHeight: 1.1
-    letterSpacing: -0.01em
-  card-title:
-    fontFamily: '"Fraunces", "Iowan Old Style", "Times New Roman", serif'
-    fontSize: 1.375rem
-    fontWeight: 600
-    lineHeight: 1.18
-    letterSpacing: -0.02em
-  caption:
-    fontFamily: '"IBM Plex Sans", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif'
-    fontSize: 0.875rem
-    fontWeight: 400
-    lineHeight: 1.55
-rounded:
-  xs: 8px
-  sm: 12px
-  md: 16px
-  lg: 24px
-  xl: 32px
-  full: 999px
+    lineHeight: "24px"
 spacing:
-  unit: 8px
-  page-gutter-mobile: 20px
-  page-gutter-desktop: 32px
-  section-gap: 88px
-  section-gap-tight: 64px
-  card-gap: 16px
-  grid-gap: 24px
-  stack-gap: 12px
-  card-padding: 24px
-  card-padding-roomy: 32px
-  button-padding-inline: 20px
-  hero-gap: 32px
-  max-copy-measure: 68
+  space-8: "8px"
+  space-12: "12px"
+  space-16: "16px"
+  space-24: "24px"
+  space-32: "32px"
+  space-40: "40px"
+  space-48: "48px"
+  space-64: "64px"
+  space-80: "80px"
 components:
-  site-shell:
-    backgroundColor: "{colors.background}"
-    textColor: "{colors.on-background}"
-    padding: "{spacing.page-gutter-desktop}"
-  site-header:
-    backgroundColor: "{colors.surface-container-high}"
-    textColor: "{colors.on-surface}"
-    rounded: "{rounded.full}"
-    padding: 12px
-  hero-display:
-    textColor: "{colors.on-background}"
-    typography: "{typography.display-xl}"
-  hero-quote-block:
-    backgroundColor: "{colors.focus-container}"
-    textColor: "{colors.on-background}"
-    rounded: "{rounded.sm}"
-    padding: 20px
-  button-primary:
-    backgroundColor: "{colors.primary}"
-    textColor: "{colors.on-primary}"
-    typography: "{typography.button-label}"
-    rounded: "{rounded.full}"
-    height: 44px
-    padding: 20px
-  button-primary-hover:
-    backgroundColor: "{colors.on-primary-container}"
-  button-ghost:
-    backgroundColor: "{colors.surface-container-high}"
-    textColor: "{colors.on-surface}"
-    typography: "{typography.button-label}"
-    rounded: "{rounded.full}"
-    height: 44px
-    padding: 20px
-  button-ghost-hover:
-    backgroundColor: "{colors.primary-container}"
-  signal-pill:
-    backgroundColor: "{colors.surface}"
-    textColor: "{colors.on-surface-variant}"
-    typography: "{typography.body-sm}"
-    rounded: "{rounded.full}"
-    padding: 12px
-  research-card:
-    backgroundColor: "{colors.surface-container-high}"
-    textColor: "{colors.on-surface}"
-    rounded: "{rounded.lg}"
-    padding: "{spacing.card-padding}"
-  news-timeline-item:
-    backgroundColor: "{colors.background}"
-    textColor: "{colors.on-surface-variant}"
-    typography: "{typography.body-md}"
-    padding: 16px
-  resource-card:
-    backgroundColor: "{colors.surface}"
-    textColor: "{colors.on-surface}"
-    rounded: "{rounded.lg}"
-    padding: "{spacing.card-padding}"
-  jotting-card:
-    backgroundColor: "{colors.surface-container-high}"
-    textColor: "{colors.on-surface}"
-    rounded: "{rounded.lg}"
-    padding: "{spacing.card-padding}"
-  experience-card:
-    backgroundColor: "{colors.surface}"
-    textColor: "{colors.on-surface}"
-    rounded: "{rounded.lg}"
-    padding: "{spacing.card-padding}"
-  editorial-callout:
-    backgroundColor: "{colors.secondary}"
-    textColor: "{colors.on-secondary}"
-    rounded: "{rounded.lg}"
-    padding: "{spacing.card-padding-roomy}"
-  figure-frame:
-    backgroundColor: "{colors.surface-dim}"
-    textColor: "{colors.on-surface-variant}"
-    rounded: "{rounded.md}"
-    padding: 16px
+  primary-link:
+    backgroundColor: "{colors.ink}"
+    textColor: "{colors.paper}"
+    typography: "{typography.action}"
+    padding: "10px 16px"
+  primary-link-hover:
+    backgroundColor: "{colors.action-hover}"
+    textColor: "{colors.paper}"
+  section-navigation:
+    textColor: "{colors.muted}"
+    typography: "{typography.label}"
+  section-navigation-current:
+    textColor: "{colors.ink}"
+  world-model-cover:
+    backgroundColor: "{colors.celadon}"
+    width: "100%"
+  diffusion-cover:
+    backgroundColor: "{colors.diffusion-surface}"
+    width: "100%"
+  curriculum-cover:
+    backgroundColor: "{colors.curriculum-surface}"
+    width: "100%"
 ---
 
-## Brand & Style
+# Design System: Junhua Yao
 
-This design system is for a personal research homepage that should feel like a **frontier editorial lab**, not a faculty directory, not a startup landing page, and not a decorative lifestyle portfolio.
+## Overview
 
-The site represents a young researcher whose work sits at the intersection of embodied intelligence, world models, spatial reasoning, and public scientific communication. The visual identity must therefore balance four qualities at the same time:
+**Creative North Star: "个人研究笔记"**
 
-- **Scholarly**: It should feel credible, literate, and serious enough for research readers.
-- **Alive**: It should not feel bureaucratic or institutionally dead.
-- **Public-facing**: It must welcome curious outsiders, not only specialists.
-- **Forward-looking**: It should suggest technical frontier energy without collapsing into generic AI futurism.
+首页以冷白纸色、深绿墨色和衬线标题组织个人介绍、研究文字与教学材料。真实照片保留 4:5 裁切框与既有取景；作品封面以精确的点阵几何呈现文章中的状态预测、去噪和课程名称。
 
-The emotional target is **quiet conviction with intellectual warmth**. The first impression should be: "This person thinks carefully, writes clearly, and is building ideas in public before prestige fully catches up."
+文字与图像共同形成个人研究笔记的气质。页面以留白、字号差别和浅色区域分开内容，正文始终可见。此文件记录当前源码中的视觉约定；产品事实与身份约束见 [PRODUCT.md](PRODUCT.md)。
 
-This is a site about research, but it is equally a site about **taste in inquiry**. The visual language should imply that explanation is part of the work itself. Clarity is not a marketing layer placed on top of research; clarity is evidence that the underlying thought has shape.
+**Key Characteristics:**
 
-The site should feel like a hybrid of three worlds:
+- 冷白背景、深绿文字与少量朱红强调。
+- Source Serif 4 标题搭配 Manrope 正文。
+- 真实肖像、错落的作品版面与点阵封面。
+- 细线导航状态、清楚的文字链接和少量悬停动作。
 
-- A small-circulation research magazine.
-- A carefully typeset notebook from a serious lab.
-- A modern personal studio for ideas that are still becoming themselves.
+### 实现入口
 
-It should **not** feel like:
+| 对象 | 维护入口 |
+| --- | --- |
+| 首页结构 | [_layouts/landing.html](_layouts/landing.html) |
+| 首页样式与编译入口 | [_sass/_homepage.scss](_sass/_homepage.scss)、[assets/css/home.scss](assets/css/home.scss) |
+| 介绍、作品和研究问题 | [_data/home.yml](_data/home.yml) |
+| 三种作品封面 | [_includes/home-work-visual.html](_includes/home-work-visual.html) |
+| 导航当前节 | [assets/js/home-interactions.js](assets/js/home-interactions.js) |
+| 简介文字测量 | [assets/js/home-text.js](assets/js/home-text.js)；[Pretext 许可](assets/js/pretext.LICENSE.txt) |
+| 字体加载 | [_includes/head/custom.html](_includes/head/custom.html) 的首页分支 |
 
-- A VC-backed AI product homepage with loud gradients and KPI worship.
-- A cold institutional academic template with thin blue links and no hierarchy.
-- A maximalist "creative developer" portfolio full of novelty for novelty's sake.
+### 内页范围：沿用既有编辑式设计
 
-The overall atmosphere should be described with these phrases:
+资源页、文章列表与文章继续使用原有字体、阅读宽度和组件。首页专用样式不覆盖它们；内页的搜索、目录、数学排版、图片与现有链接功能保留。
 
-- Warm paper and deep ink.
-- Mineral teal instead of neon blue.
-- Editorial spacing instead of dashboard density.
-- Precise interface chrome with human prose.
-- Youthful seriousness, not performative authority.
+| 维护对象 | 现有入口与适用范围 |
+| --- | --- |
+| 内页色彩、字号、间距变量 | [_sass/_brand-tokens.scss](_sass/_brand-tokens.scss) |
+| 公共页眉、页脚及阅读布局 | [_sass/_site-shell.scss](_sass/_site-shell.scss)、[_includes/site-header.html](_includes/site-header.html)、[_includes/site-footer.html](_includes/site-footer.html) |
+| 资源、文章列表等既有组件 | [_sass/_landing-editorial.scss](_sass/_landing-editorial.scss)，保留资源页共用规则 |
+| 文章正文 | [_sass/_jotting.scss](_sass/_jotting.scss)、[_layouts/jotting.html](_layouts/jotting.html) |
+| 内页字体与数学支持 | [_includes/head/custom.html](_includes/head/custom.html) 的非首页分支 |
+| 搜索与文章目录 | [_includes/site-scripts.html](_includes/site-scripts.html) |
 
-The core thesis of the design is: **wonder before scale**. Large ideas are present, but they are framed with care, patience, and legibility.
+内页继续以文字阅读为中心，保持明确的标题层级、可辨引文、原图比例、适当阅读宽度与手机可用性。同时保留两项可用性要求：文章列表搜索的 hidden 状态须确实隐藏卡片、年份与空结果提示；MathJax 2 的 .MJXc-display 显示公式块在窄屏局部横向滚动，保留完整公式。内页视觉样式与文章正文沿用各自入口。
 
 ## Colors
 
-The palette should feel grounded in paper, ink, minerals, and oxidized metal rather than LEDs, glassmorphism, or startup gradients.
+### Primary
 
-### Color roles
+深绿墨色承担标题、正文、操作背景和页尾深色区域。一般链接悬停时转为朱红；主要操作保留深绿底和浅色字。
 
-- **Paper neutrals** are the foundation. Most of the site should live on warm off-white backgrounds rather than true white.
-- **Deep ink** is the reading color. It should carry the authority of the site more than the accent color does.
-- **Mineral teal** is the main active accent. It signals thoughtfulness, clarity, and technical seriousness.
-- **Copper-amber** is the human warmth signal. It should appear in bilingual quotes, subtle highlights, important states, and moments of curiosity.
-- **Dusty violet** is reserved for conceptual depth, speculative ideas, or occasional figure/callout differentiation. It must be rare and controlled.
+### Secondary
 
-### Practical color usage
+朱红用于交互强调和封面的动作轨迹。封面中的浅铜色描绘去噪路径，不扩展为通用正文色。
 
-- Use `background`, `neutral`, and `surface` for most large areas.
-- Use `on-background` and `on-surface` for main body text and headings.
-- Use `on-surface-variant` for summaries, metadata, timestamps, secondary labels, captions, and supporting copy.
-- Use `primary` for the most meaningful actions, active states, and selective emphasis.
-- Use `tertiary` and `focus` sparingly. They should feel like illuminated annotations, not brand noise.
+### Neutral
 
-### Paper tones
-
-- The page background should never feel stark. It should read like lightly sun-warmed paper.
-- Card backgrounds should be slightly brighter or slightly denser than the page, not dramatically different.
-- Large monochrome panels should rely on subtle tonal shifts, borders, and shadows rather than dark fills.
-
-### Ink hierarchy
-
-- Major headlines use the darkest ink values.
-- Supporting explanatory text uses a softened ink, never gray so light that the site feels fragile.
-- Metadata can become cooler and quieter, but must remain legible and intentional.
-
-### Accent discipline
-
-- `primary` should be used for links, key buttons, and selected sectional emphasis.
-- Do not flood the page with teal. One to three accent moments per viewport is enough.
-- `tertiary` and `focus` should often be used as **field colors** in quote blocks or tiny separators, not as button colors for everything.
-- Avoid rainbow accents. The site should not feel color-driven; it should feel **tone-driven**.
-
-### Background atmosphere
-
-The page may include extremely subtle radial washes or grain-like overlays that suggest atmosphere, but these must remain subordinate to text. The user should feel the depth more than consciously notice it.
-
-If atmospheric color is used behind the hero or page shell:
-
-- Keep opacity very low.
-- Bias toward teal, amber, and violet tints dispersed across the page.
-- Avoid high-contrast blobs or "AI cloud" shapes.
-- Never allow background effects to compete with the portrait, hero title, or article figures.
-
-### Contrast and accessibility
-
-- Body text should consistently exceed comfortable reading contrast on paper backgrounds.
-- Links must remain distinguishable even without hover.
-- Accent-on-paper combinations should prioritize readability over purity of brand color.
-- Focus rings should be warm and obvious, not hidden in a low-contrast brand tint.
+冷白纸色是页面底色。灰绿色用于辅助文字和分隔线；青瓷浅绿铺满研究区域，也用于世界模型封面。扩散封面采用较冷的浅灰绿，AI101 封面采用浅黄绿。页尾反白文字与其悬停色另有对应颜色，取值以文件开头的 token 为准。
 
 ## Typography
 
-Typography is one of the main carriers of taste in this system. The site should look designed by someone who cares about both scientific precision and the cadence of language.
+标题使用 Source Serif 4，正文、导航、日期和操作使用 Manrope；中文与字体加载失败时沿用各自的后备字体栈。姓名中的 Yao 和研究主句的后半句使用同一衬线字体的斜体。
 
-### Typeface roles
+| 用途 | 桌面排版 | 窄屏变化 |
+| --- | --- | --- |
+| 姓名 | 96px，行高 1.05，字距 -.04em | 依断点改为 80、72、64、52、44px；767px 及以下行高 1.02 |
+| 主精选标题 | 56px，行高 1.05，字距 -.035em，最大 12ch | 1023px 及以下 44px；767px 及以下最大 16ch；379px 及以下 40px |
+| 章节与次精选标题 | 36px/40px，字距 -.025em | 章节标题 32px/36px；次精选标题 30px/36px |
+| 研究主句 | 56px，行高 1.1，最大 800px | 767px 及以下 40px、行高 1.12；379px 及以下 36px |
+| 简介与主作品摘要 | 18px/28px，最大 66ch | 简介在 767px 及以下为 16px/26px；主作品摘要在 1023px 及以下采用该尺寸 |
+| 次作品摘要与普通段落 | 16px/26px | 保持相同正文尺度 |
+| 文章列表标题 | 28px/36px，字距 -.02em | 767px 及以下 26px/34px |
+| 导航、文字操作 | 14px/20px 或 14px/24px | 导航在 767px 及以下 13px/20px |
+| 作品类型、文章日期 | 12px/20px；日期使用等宽数字 | 保持相同层级 |
 
-- **Fraunces** (or a similar high-character editorial serif) is the voice of thesis statements, section titles, and moments that deserve intellectual gravity.
-- **IBM Plex Sans** is the working language of the site: body text, UI labels, summaries, navigation, cards, and readable explanatory copy.
-- **IBM Plex Mono** is used for dates, research signals, section kickers, metadata, and technical annotations.
-- For Chinese lines or bilingual quote moments, prefer a **Song-style Chinese serif** rather than forcing a Latin display font onto Chinese text.
+`body` token 记录页面的基础字号与行高；简介、摘要及其他具体角色按上表覆盖。标题字重为 400，导航与普通文字操作为 500，主要操作与问题小标题为 600。
 
-### Typography philosophy
+## Layout
 
-Headlines should feel like arguments, not slogans.
+页面内容区最大 1144px，居中排列。桌面两侧至少保留 56px；1023px 及以下改为 32px，767px 及以下为 24px，379px 及以下为 20px。常用空间来自文件开头的 spacing；操作内部另有实际使用的 10px 纵向内距。
 
-Body text should feel calm, intelligent, and breathable. It should accommodate both research terminology and human prose without looking either over-designed or default.
+页眉把姓名放在左侧、四项导航放在右侧，以细线结束。首屏介绍与肖像并列；下方一行经历跨满内容区。桌面肖像宽 288px，依断点缩至 240、208、176、144、120px，始终保留原图的 4:5 框和 50% 60% 定位。
 
-Metadata should feel lightly coded and analytical, but never dominate the reading experience.
+主精选采用左图右文，两列比例为 1.3:1；1280px 及以上间隔 64px，1279px 及以下为 48px，1023px 及以下改为 1.15:1、间隔 32px。两个次精选采用 1.2:1，宽屏间隔 64px，随后依断点缩至 48、40、32px；AI101 在桌面向下错开 64px，1023px 及以下错开 48px。767px 及以下作品改为单列；AI101 宽为所在列的 90%，靠右排列。
 
-### Hero typography
+研究区以横向铺满的青瓷浅绿衬托主句，四个问题在桌面排成两列。Writing 采用 240px 引导列与文章列表；1023px 及以下引导列为 176px，文章日期移到标题上方。767px 及以下研究问题与 Writing 均为单列，页尾也改为纵向排列。常规章节上下各留 80px，手机为 48px。
 
-- The hero title is the largest and most characterful element on the homepage.
-- It should wrap into two to four lines with deliberate balance.
-- It should feel compressed in thought, not compressed in space.
-- It should never resemble a startup promise like "Build the future of X."
-- It should read like a distilled research thesis stated in living language.
-
-### Section typography
-
-- Section kickers are uppercase or small-caps mono labels with generous tracking.
-- Section titles are serif and substantial, but slightly calmer than the hero.
-- Section ledes are sans, moderately sized, and openly readable.
-
-### Card typography
-
-- Card titles should usually be serif when the card introduces an idea or essay.
-- Card metadata and status labels should be mono or restrained sans.
-- Card descriptions should remain short, direct, and not dip into tiny font sizes just to fit more content.
-
-### Bilingual handling
-
-The bilingual moments are important. They are not decorative subtitles.
-
-- Chinese lines should feel intentional, dignified, and slightly more intimate than the English hero title.
-- The Chinese sentence in the hero quote block should have the visual weight of a marginal philosophical note.
-- The English gloss beneath it should be smaller, quieter, and more explanatory.
-- Do not italicize Chinese text.
-- Do not compress Chinese text with aggressive tracking.
-
-### Reading measure
-
-- Long-form body copy should stay around `62-68ch`.
-- Introductory summary paragraphs can be slightly narrower.
-- Very wide article measures should be avoided unless interrupted by figures, side notes, or pull quotes.
-
-### Font weight and spacing rules
-
-- Prefer medium and semibold before bold for most interface text.
-- Use negative letter spacing only for large serif titles and high-level headings.
-- Mono text should breathe through tracking, not through large font size.
-- Avoid mixing too many optical voices within a single component.
-
-### Typographic do's
-
-- Use serif for importance, not everywhere.
-- Use mono for structure and temporal signals.
-- Use sans for durable readability.
-- Keep line spacing generous in prose-heavy sections.
-
-### Typographic don'ts
-
-- Do not use ultra-geometric display sans as the main voice.
-- Do not use thin weights for academic text.
-- Do not make the site feel like a Figma template by overusing all-caps labels.
-- Do not let Chinese text fall back to visibly broken or mismatched rendering if a better serif option is available.
-
-## Layout & Spacing
-
-The site uses editorial layout logic rather than application layout logic. It should feel assembled in **chapters and spreads**, not modules from a dashboard system.
-
-### Site shell
-
-- Desktop max width should remain around `1160-1240px`.
-- The outer page shell should feel generous but not luxurious to the point of emptiness.
-- Side gutters should visibly protect content from the viewport edge, especially on article pages and mobile.
-
-### Vertical rhythm
-
-- Large sections should breathe. Use `64-88px` vertical spacing for major transitions.
-- Within sections, cards and supporting clusters can tighten to `12-24px`.
-- Rhythm should alternate between compression and release: dense grid, open paragraph, compact list, open section.
-
-### Hero composition
-
-The landing hero is the single most important composition in the system.
-
-- Use a two-column structure on desktop with the textual thesis on the left and the portrait/supporting profile panel on the right.
-- The text column should be dominant. The portrait is a counterweight, not the main event.
-- The portrait card should feel like a field notebook insert or profile plate anchored beside the main thesis.
-- The bilingual quote block should sit inside the text column as a warm interruption of the main analytical voice.
-- CTA buttons and current-focus signals should follow the summary, not compete with the title.
-
-### Section architecture
-
-The homepage is organized into research-facing chapters:
-
-- Hero / thesis.
-- Intro / worldview.
-- Research threads.
-- News / timeline.
-- Outputs / agenda + public artifacts.
-- Resources / teaching and public-facing materials.
-- Jottings / essays and sketches.
-- Experience / where learning is happening.
-- Contact / closing invitation.
-
-These sections should not all look identical. They belong to one system, but each has a slightly different reading mode.
-
-### Grid behavior
-
-- Research threads: 2-up grid on desktop, 1-up on mobile.
-- Resources and public outputs: 2-up or asymmetric grid depending on content length.
-- Jottings: 3-up on large screens, collapsing cleanly as width decreases.
-- Experience: 2-up with balanced media-and-copy ratios.
-- News: single-column timeline with date rail and text lane.
-
-### Sticky behavior
-
-Sticky elements are welcome where they add compositional calm:
-
-- Portrait card in hero.
-- Introductory text block for outputs or similar anchored explanation.
-
-Sticky behavior should stop before it becomes oppressive or traps users in a layout gimmick.
-
-### Editorial pages
-
-Pages like Resources and About should use a narrower, more literary reading frame than the landing page.
-
-- Start with a strong heading block.
-- Follow with `editorial-copy` style paragraphs.
-- Use cards only when surfacing external resources, projects, or grouped artifacts.
-- Do not turn editorial pages into endless tiles.
-
-### Article pages
-
-Jottings and long-form essays should feel like essays first and websites second.
-
-- Article titles should be bold and literary, but not oversized to the point of theatricality.
-- Paragraph rhythm matters more than decorative framing.
-- Figures should interrupt and support the argument, not merely decorate the page.
-- Pull quotes, diagrams, and conceptual illustrations may slightly widen beyond the main text column when deserved.
-
-### Responsive behavior
-
-On mobile and narrow tablet:
-
-- Collapse the hero into a single column.
-- Move the portrait card below the main thesis and summary, not above it.
-- Preserve the hero quote block as a distinct unit.
-- Allow buttons to wrap naturally.
-- Convert wide two-column sections into clean stacks without reducing card padding too aggressively.
-- Keep the date and content relationship readable in the news timeline, even if dates stack above titles.
-
-On large desktop:
-
-- Permit asymmetry.
-- Let whitespace and vertical pauses do more of the work.
-- Do not attempt to fill every open area with additional panels.
+响应式断点为最大宽度 1279、1023、879、767、559、379px；879px 的补充规则仅用于 768–879px。767px 及以下首屏将姓名与肖像保留在第一行，介绍与操作排列在其下方；559px 及以下页眉分成姓名和导航两行。
 
 ## Elevation & Depth
 
-Depth in this system should feel like **layered paper, translucent vellum, and quiet studio light**, not glossy software chrome.
-
-### Surface hierarchy
-
-- Base level: warm paper background.
-- Raised level: bright cards with faint borders and soft shadows.
-- Emphasized level: slightly denser or tinted surfaces for quote blocks, notes, or featured resources.
-- Rare dark level: deep-ink callouts used only when a conceptual or rhetorical reset is needed.
-
-### Shadows
-
-- Shadows must be broad, soft, and low-contrast.
-- Use them to suggest separation, never spectacle.
-- Shadows should feel like daylight depth, not neon backlighting.
-- Very dark, tight, or heavily blurred shadows are out of character.
-
-### Borders
-
-- Borders are important in this system because they preserve structure on a pale surface palette.
-- Use 1px borders frequently on cards, controls, portrait panels, and media frames.
-- Border color should be warm and quiet, not gray-blue and corporate.
-
-### Atmospheric depth
-
-The site may use faint page-level gradients or radial tints, but they should behave like ambient studio atmosphere rather than themed backgrounds.
-
-Good atmospheric behavior:
-
-- One faint teal lift near the top.
-- One amber wash near a quote or supporting section.
-- One distant violet drift used sparingly for conceptual depth.
-
-Bad atmospheric behavior:
-
-- Loud gradient blobs.
-- Full-section color floods.
-- Iridescent or holographic effects.
-- Strong blur fields behind text-heavy content.
-
-### Motion as depth
-
-Subtle movement may reinforce depth:
-
-- Small upward translation on card hover.
-- Gentle image scale on portrait hover.
-- Soft border-color or shadow shift on interactive focus.
-- Optional hero line reveal on first load.
-
-Movement should feel like a page settling into place, not an app demanding attention.
-
-### Reduced motion
-
-All motion must degrade gracefully:
-
-- No essential information should depend on animation.
-- Staggered reveals should be removable without harming hierarchy.
-- Hover states should remain legible without translation.
+页面保持平面。背景色、细线与留白承担分区，没有投影层级。研究区和页尾使用扩展的同色 `box-shadow` 加 `clip-path` 横向铺色；该实现形成平面色带，不产生物体投影。
 
 ## Shapes
 
-The shape language is soft but controlled.
+作品封面为直角的 8:5 矩形，原生 SVG 填满画框。操作链接也保留直角；导航以一条细线表达当前状态。分隔线为 1px，键盘焦点线为 2px、外移 5px。
 
-### Radius system
-
-- Cards generally use `16-24px` radii.
-- Buttons and small signal items may become fully rounded capsules.
-- Media blocks should use rounded corners that feel deliberate and editorial, not playful.
-- Use the largest radii where warmth or tactility is helpful, especially in portrait and featured resource modules.
-
-### General form language
-
-- Prefer rounded rectangles over sharp boxes.
-- Keep corners calm and mature.
-- Avoid circles except where a mark, avatar crop, or icon container genuinely benefits from them.
-- Avoid diagonal clipping, futuristic hexagons, or geometric novelty.
-
-### Line language
-
-- Dividers should be thin and understated.
-- Section separators can be simple borders rather than ornamental rules.
-- Occasional short accent lines paired with mono kickers are welcome.
-
-### Iconography
-
-- Icons should be simple, outline-friendly, and small.
-- They should support navigation and link affordances, not become a visual system of their own.
-- Prefer consistency and restraint over filled illustration styles.
-
-### Image treatment
-
-- Portraits should feel honest and calm, not heavily processed.
-- Research figures should be framed cleanly and allowed to breathe.
-- Photos may use a subtle overlay or edge treatment to integrate into the paper palette.
+点阵由精确的圆点、细线和小十字组成。它们属于作品内容：世界模型展示状态表征与可能的后继状态，扩散策略展示示范动作附近的去噪轨迹，AI101 展示课程名称。肖像不使用几何遮罩或重绘。
 
 ## Components
 
-### Site header and navigation
+### 页眉导航
 
-The header should feel compact, confident, and slightly floating.
+四项原生锚点链接通向 About、Work、Research、Writing。悬停与当前节使用深绿文字和下划线；脚本通过 `aria-current="location"` 标示当前节，点击和滚动均更新状态。页眉处于普通文档流。
 
-- Treat it as a slim object resting above the page, not a full-width application bar.
-- The brand mark should be simple and memorable.
-- Navigation links should feel understated and typographically aligned with the rest of the system.
-- Secondary navigation items can be present, but should not equal the primary section anchors in weight.
-- The header should remain readable against the page atmosphere without needing a heavy background.
+### 主要操作与阅读链接
 
-### Hero block
+Explore my work 使用深绿底、浅色字，最小高度 44px；悬停时底色变亮。Email、Scholar、GitHub 为次一级文字链接。阅读与资源链接使用细下划线和统一的直线箭头；箭头悬停时向右上移动 3px。链接的颜色与背景过渡为 300ms，箭头为 500ms，使用同一缓出曲线。
 
-The hero should establish the entire logic of the site in one viewport:
+### 作品封面
 
-- A research thesis in a strong editorial display.
-- A concise summary that immediately grounds the work.
-- A bilingual note that reveals inner motive and intellectual tone.
-- A small, clear set of actions.
-- A structured list of current signals showing what is active right now.
-- A portrait card that makes the person visible without turning the page into a personal-brand performance.
+三种 `kind` 保留为 `world-model`、`diffusion`、`ai101`，共用 `hp-work-visual` 和 640×400 viewBox。每张 SVG 有独立的可访问标题和描述，不添加手机上难以辨认的小标签。世界模型封面中的未来状态组在鼠标悬停或键盘聚焦时向右移动 4px，过渡 800ms；其余封面保持静态。
 
-The hero title should be the single largest statement on the page and must be text-first. Do not place decorative graphics above or behind it unless they are almost imperceptible.
+### 研究问题与文章列表
 
-### Bilingual quote block
+研究主句直接显示完整文字，斜体强调后半句。四个问题用细线和文字层级区分。文章列表保留日期、原题、摘要与真实链接，排除已在精选中出现的两篇文章，不使用阅读序号。
 
-This component is crucial. It bridges the intellectual and the personal.
+### 页尾与可访问状态
 
-- Use a warm field color such as `focus-container`.
-- Give it a distinct left border or internal emphasis edge.
-- The Chinese line is the anchor.
-- The English gloss is secondary.
-- Keep the block compact enough to feel quotable, not essay-like.
+页尾为深绿底，呈现联系邀请、摘要、真实邮箱和姓名。浅黄绿用于页尾链接的悬停与焦点。全页文字选中为深绿底、冷白字；滚动条使用灰绿。减少动态偏好会关闭动画、过渡和平滑滚动。所有正文在脚本运行前后均可见，跳转链接可用键盘唤出。
 
-### Buttons and action links
-
-Buttons must feel useful and literate, not promotional.
-
-- Primary buttons use `primary` with clear contrast.
-- Ghost buttons sit on bright surfaces with visible borders.
-- Hover states should brighten or tint slightly; avoid dramatic fill inversions.
-- Buttons should keep a rounded capsule profile and moderate height.
-- Compact button groups are encouraged for cards and resource lists.
-
-Inline links should remain editorial:
-
-- Use understated underlines.
-- Prefer text-decoration over heavy buttonization for links inside paragraphs.
-- On hover, a shift toward warm amber is appropriate.
-
-### Signal list
-
-The hero's current-focus signals should read like a research dashboard translated into humane language.
-
-- Present them as compact pills, lines, or structured list rows.
-- Dates, citation counts, locations, and active roles can live here.
-- Do not style them like badges from a hackathon landing page.
-
-### Research thread cards
-
-These cards are among the most important recurring modules on the site.
-
-They should communicate:
-
-- A thread title.
-- Its present status.
-- Why the thread matters.
-- A few representative signals or directions.
-
-Styling guidance:
-
-- Use bright surfaces with gentle depth.
-- The status label should be mono and restrained.
-- The title should feel serious and concept-led.
-- Bullet points should remain tidy and never collapse into dense walls of text.
-- Do not over-illustrate these cards. Their power comes from intellectual framing.
-
-### News timeline
-
-The news section should feel like research weather reports rather than social updates.
-
-- Dates live in a narrow mono rail.
-- Items live in a readable copy lane.
-- Borders or subtle separators maintain rhythm.
-- Avoid icons unless they convey something semantically meaningful.
-- Keep each item short enough to scan and dignified enough to archive.
-
-### Outputs and work-in-progress modules
-
-This site explicitly treats early-stage thinking as worth showing. The design should honor that.
-
-- Work-in-progress cards should not look apologetic.
-- They should read like research agenda nodes.
-- Status language can be matter-of-fact: "Problem framing", "Surveying + prototyping", "Implementation track".
-- A wider introductory block can explain why unfinished work is shown publicly.
-
-The visual message should be: **intellectual trail before formal paper trail**.
-
-### Resource cards
-
-Resource cards should feel welcoming and pedagogical.
-
-- Use preview areas or soft fields to indicate audience or type.
-- The card should foreground usefulness, not self-promotion.
-- Link clusters can be compact and practical.
-- Featured educational materials may use slightly warmer or softer surfaces than research cards.
-
-### Jotting cards
-
-Jotting cards surface in-progress thought. They should feel like the entrance to essays, not blog thumbnails.
-
-- Dates should be present but unobtrusive.
-- Titles should carry literary and argumentative energy.
-- Descriptions should tease the idea clearly.
-- Avoid visual clutter such as author avatars, reaction counts, or tag clouds unless the page is explicitly archive-focused.
-
-### Experience cards
-
-Experience cards should express where learning is happening, not merely list institutions.
-
-- Media may include a lab mark or environment image.
-- The role title should be primary.
-- Organization, mentor, period, and location are supporting layers.
-- These cards should feel grounded and factual, with slightly calmer styling than research agenda cards.
-
-### Editorial copy blocks
-
-Any longer explanatory section should use a refined editorial body treatment:
-
-- Comfortable line length.
-- Larger paragraph spacing than a dense documentation page.
-- No unnecessary card framing if plain text will do.
-- Use serif or display emphasis sparingly within prose-heavy layouts.
-
-### Article pages and long-form essays
-
-Long-form pages should feel like reading a serious online essay collection.
-
-- The article title is a thesis object.
-- Body text should remain plain, readable, and stable.
-- Subheadings should have clear hierarchy and generous top spacing.
-- Figures should align with argument structure, not appear as floating ornaments.
-- Captions should sound like concise teaching notes.
-- Pull quotes and conceptual callouts may use `focus-container`, `depth-container`, or deep-ink inverse panels in rare cases.
-
-### Figures, diagrams, and media
-
-Research figures are part of the page's identity.
-
-- Frame figures gently on a tinted surface or with a warm border.
-- Respect aspect ratio and legibility.
-- Avoid dropping heavy shadows on diagrams.
-- Diagrams should not be forced into rounded containers if the content suffers.
-- When a figure is explanatory, treat its caption as part of the argument.
-
-### Interaction and motion
-
-All interactions should feel precise and low-drama.
-
-- Hover translation: tiny and upward.
-- Hover shadow: slightly stronger but still soft.
-- Focus ring: warm, clear, and visible.
-- Image zoom: restrained, especially for portraits.
-- Hero text reveal: optional, staggered, and only on first impression.
-
-Avoid:
-
-- Large parallax fields.
-- Scroll-jacked section transitions.
-- Infinite marquees.
-- Animation whose sole purpose is to advertise "modernity."
+简介继续由 Pretext 在字体就绪、字体重新加载或尺寸变化时估计行数；段落高度由浏览器正常排版，测量结果不用于预留空行。导航脚本不接管原生锚点跳转。
 
 ## Do's and Don'ts
 
-### Do
+### Do:
 
-- Do make the site feel like a young researcher's intellectual studio.
-- Do favor clarity, sequence, and readable hierarchy over novelty.
-- Do let warmth come from paper tone, prose, and selective amber emphasis.
-- Do keep the teal accent disciplined and trustworthy.
-- Do allow the portrait, motto, and essays to humanize the site without diluting its seriousness.
-- Do make unfinished work look intentional rather than empty.
-- Do preserve strong typography and spacing even on mobile.
-- Do use layout shifts to distinguish research, resources, and essays as different reading modes.
-- Do let the design imply that explanation is a research practice.
+- Do 沿用原照片的 4:5 裁切框和 50% 60% 定位。
+- Do 用文章中的具体关系组织封面几何，保留可访问的标题和描述。
+- Do 将作品类型放在作品标题之后，章节标题直接出现。
+- Do 为原生链接保留键盘焦点、真实目标与当前节状态。
+- Do 将首页规则限制在 `.homepage` 作用域，内页继续使用原有入口。
 
-### Don't
+### Don't:
 
-- Do not turn the homepage into a generic AI SaaS landing page.
-- Do not rely on electric blue, black-glass futurism, or flashy gradients.
-- Do not reduce the site to an academic resume with decorative upgrades.
-- Do not use too many accents, too many badges, or too many card variants.
-- Do not over-center content. This site benefits from editorial asymmetry.
-- Do not use tiny gray copy to appear "minimal."
-- Do not make every section equally loud.
-- Do not let interface ornament overpower diagrams, writing, or research threads.
-- Do not make bilingual content feel like an afterthought.
-- Do not confuse tasteful restraint with blandness.
-
-### Agent guidance
-
-When generating pages from this design system, optimize for this sentence:
-
-**Build a research-editorial homepage for embodied intelligence that feels literate, technically serious, and quietly magnetic.**
-
-If uncertain between two options:
-
-- Choose the one with stronger hierarchy and less decoration.
-- Choose paper and ink over dark-mode spectacle.
-- Choose one memorable accent over multiple bright colors.
-- Choose a layout that reads like a chapter spread over a layout that reads like a product dashboard.
-- Choose language that sounds like thought in progress, not brand copy.
-
-The final result should make a reader feel:
-
-- There is real intellectual substance here.
-- The author has taste.
-- The work is early, but not naive.
-- The site is designed for both serious peers and unusually curious newcomers.
+- Don't 添加无内容作用的首屏雕塑，或把整幅油画直接铺进页面。
+- Don't 把艺术封面写成实验数据或研究成绩。
+- Don't 恢复姓名渐变、悬浮胶囊导航或逐词显现正文。
+- Don't 用整排同尺寸容器取代当前作品的主次与错落关系。
+- Don't 改绘肖像，或把一次浏览器检查写成用户验收。

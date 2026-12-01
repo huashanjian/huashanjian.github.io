@@ -608,6 +608,13 @@
   padding: var(--space-lg) 0;
 }
 
+/* Search state must override the archive components' display rules. */
+[data-jottings-list] > [data-jotting-card][hidden],
+[data-jottings-list] > .archive-year-heading[hidden],
+.editorial-content [data-jottings-no-results][hidden] {
+  display: none !important;
+}
+
 /* Empty state */
 .empty-state {
   text-align: center;

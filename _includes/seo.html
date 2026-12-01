@@ -9,7 +9,7 @@
 {% assign seo_title = page.title | default: site.title %}
 {% assign seo_title = seo_title | markdownify | strip_html | strip_newlines | escape_once %}
 
-<title>{% if page.title %}{{ seo_title }} | {{ site.title }}{% else %}{{ site.title }}{% endif %}</title>
+<title>{% if page.layout == 'landing' %}{{ site.title }} | Research &amp; writing{% elsif page.title %}{{ seo_title }} | {{ site.title }}{% else %}{{ site.title }}{% endif %}</title>
 
 {% assign seo_description = page.description | default: page.excerpt | default: site.description %}
 {% if seo_description %}
