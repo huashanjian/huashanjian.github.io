@@ -1,6 +1,6 @@
 # Junhua Yao · 个人学术网站
 
-本站使用 Jekyll、Liquid 与 Markdown 维护首页、资源页和随笔。线上地址：[huashanjian.github.io](https://huashanjian.github.io)。
+本站使用 Jekyll、Liquid 与 Markdown 维护首页、资源页和随笔。主站地址：[junhuayao.com](https://junhuayao.com)（Cloudflare Pages），GitHub Pages 同步镜像：[huashanjian.github.io](https://huashanjian.github.io)。
 
 ## 从哪里修改
 

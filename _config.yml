@@ -69,6 +69,7 @@ include:
   - files
 exclude:
   - AGENTS.md
+  - CLAUDE.md
   - README.md
   - DESIGN.md
   - PRODUCT.md
