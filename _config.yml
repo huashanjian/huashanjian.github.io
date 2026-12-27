@@ -66,6 +66,7 @@ author:
 # Reading Files (以下保持默认配置，除非你知道要改什么)
 include:
   - .htaccess
+  - _headers
   - _pages
   - files
 exclude:
@@ -84,6 +85,7 @@ exclude:
   - google_scholar_crawler
   - "*.sublime-project"
   - "*.sublime-workspace"
+  - "*.excalidraw"
   - .asset-cache
   - .bundle
   - .jekyll-assets-cache

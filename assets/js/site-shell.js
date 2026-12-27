@@ -10,7 +10,6 @@
     try {
       return window.localStorage.getItem(key);
     } catch (error) {
-      if (error && error.name !== 'SecurityError') throw error;
       return null;
     }
   }
@@ -19,7 +18,7 @@
     try {
       window.localStorage.setItem(key, value);
     } catch (error) {
-      if (error && error.name !== 'SecurityError') throw error;
+      // Ignore storage quota or privacy-mode errors so UI state transitions still complete
     }
   }
 
@@ -27,7 +26,6 @@
     try {
       return window.sessionStorage.getItem(key);
     } catch (error) {
-      if (error && error.name !== 'SecurityError') throw error;
       return null;
     }
   }
@@ -36,7 +34,7 @@
     try {
       window.sessionStorage.setItem(key, value);
     } catch (error) {
-      if (error && error.name !== 'SecurityError') throw error;
+      // Ignore storage quota or privacy-mode errors
     }
   }
 
@@ -142,7 +140,7 @@
     updateProgress();
   }
 
-  // 3. Site-wide Command Palette (Cmd+K / Ctrl+K / /)
+  // 3. Site-wide Command Palette (Cmd+K / Ctrl+K)
   const dialog = document.getElementById('site-search');
   const indexNode = document.getElementById('site-search-index');
   if (dialog && indexNode) {
@@ -221,12 +219,6 @@
     const actionById = new Map(quickActions.map(action => [action.actionId, action]));
     let activeIndex = 0;
     let lastFocused = null;
-
-    function isEditableTarget(target) {
-      if (!target || !(target instanceof HTMLElement)) return false;
-      const tag = target.tagName;
-      return tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || target.isContentEditable;
-    }
 
     function appendHighlightedText(parent, text, tokens) {
       const value = String(text || '');
@@ -477,9 +469,6 @@
         event.preventDefault();
         if (dialog.open) closeSearch(true);
         else openSearch();
-      } else if (event.key === '/' && !event.metaKey && !event.ctrlKey && !event.altKey && !dialog.open && !isEditableTarget(event.target)) {
-        event.preventDefault();
-        openSearch();
       }
     });
   }
@@ -766,7 +755,7 @@
         toc.hidden = false;
 
         const tocLinks = [...tocList.querySelectorAll('.article-toc__link')];
-        const mobileQuery = window.matchMedia('(max-width: 900px)');
+        const mobileQuery = window.matchMedia('(max-width: 56.24rem)');
         let headingOffsets = [];
         let activeTocIdx = -1;
         let tocTicking = false;
@@ -835,10 +824,24 @@
         }
 
         document.addEventListener('keydown', event => {
-          if (event.key === 'Escape' && mobileQuery.matches && toc.classList.contains('is-open')) {
+          if (
+            !event.defaultPrevented &&
+            event.key === 'Escape' &&
+            mobileQuery.matches &&
+            toc.classList.contains('is-open') &&
+            toc.contains(document.activeElement)
+          ) {
+            event.preventDefault();
             toc.classList.remove('is-open');
             syncTocToggle();
+            if (tocToggle && tocToggle.isConnected) tocToggle.focus();
           }
+        });
+
+        mobileQuery.addEventListener('change', () => {
+          applyResponsiveToc();
+          computeHeadingOffsets();
+          scheduleTocUpdate();
         });
 
         if (typeof ResizeObserver === 'function') {
@@ -861,7 +864,6 @@
 
         window.addEventListener('scroll', scheduleTocUpdate, { passive: true });
         window.addEventListener('resize', () => {
-          applyResponsiveToc();
           computeHeadingOffsets();
           scheduleTocUpdate();
         }, { passive: true });

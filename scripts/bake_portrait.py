@@ -14,10 +14,11 @@ PAPER_BG = (238, 242, 246)   # #eef2f6
 INK_FG = (200, 212, 230)     # #c8d4e6
 INK_BG = (13, 19, 34)        # #0d1322
 
-ASCII_COLS = 50
-ASCII_ROWS = 40
-ASCII_RAMP_SIZE = 11
-ASCII_CANDIDATES = " .,:;-~=+*#%@"
+ASCII_COLS = 96
+ASCII_ROWS = 76
+ASCII_RAMP_SIZE = 17
+ASCII_PALETTE_LEVELS = 16
+ASCII_CANDIDATES = " .,:;-~=+*xnmw#M@"
 
 DEFAULT_FONT_CANDIDATES = (
     r"C:\Windows\Fonts\consola.ttf",
@@ -37,10 +38,10 @@ EXPECTED_SPECS = {
     "portrait-dither-paper-800.webp": (800, 1000, 90_000),
     "portrait-dither-ink-400.webp": (400, 500, 45_000),
     "portrait-dither-ink-800.webp": (800, 1000, 90_000),
-    "portrait-ascii-paper-400.webp": (400, 500, 45_000),
-    "portrait-ascii-paper-800.webp": (800, 1000, 90_000),
-    "portrait-ascii-ink-400.webp": (400, 500, 45_000),
-    "portrait-ascii-ink-800.webp": (800, 1000, 90_000),
+    "portrait-ascii-paper-400.webp": (400, 500, 55_000),
+    "portrait-ascii-paper-800.webp": (800, 1000, 115_000),
+    "portrait-ascii-ink-400.webp": (400, 500, 55_000),
+    "portrait-ascii-ink-800.webp": (800, 1000, 115_000),
 }
 
 
@@ -238,40 +239,151 @@ def build_calibrated_ascii_ramp(font_path: Path, count: int = ASCII_RAMP_SIZE) -
     return "".join(ch for _, ch in selected)
 
 
-def build_4level_palette(
+def build_tonal_palette(
     bg_color: tuple[int, int, int],
     fg_color: tuple[int, int, int],
+    levels: int = ASCII_PALETTE_LEVELS,
 ) -> list[int]:
     palette: list[int] = []
-    for level in range(4):
-        alpha = level / 3.0
+    denom = float(levels - 1)
+    for level in range(levels):
+        alpha = level / denom
         r = int(round(bg_color[0] * (1.0 - alpha) + fg_color[0] * alpha))
         g = int(round(bg_color[1] * (1.0 - alpha) + fg_color[1] * alpha))
         b = int(round(bg_color[2] * (1.0 - alpha) + fg_color[2] * alpha))
         palette.extend([r, g, b])
-    return palette + [0, 0, 0] * 252
+    return palette + [0, 0, 0] * (256 - levels)
 
 
-def render_ascii_image(
-    gray: Image.Image,
+def compute_sobel_edges(grid: list[float], cols: int, rows: int) -> list[float]:
+    mags = [0.0] * (cols * rows)
+    max_mag = 0.0
+    for r in range(1, rows - 1):
+        row = r * cols
+        up = (r - 1) * cols
+        dn = (r + 1) * cols
+        for c in range(1, cols - 1):
+            gx = (
+                -grid[up + c - 1]
+                + grid[up + c + 1]
+                - 2.0 * grid[row + c - 1]
+                + 2.0 * grid[row + c + 1]
+                - grid[dn + c - 1]
+                + grid[dn + c + 1]
+            )
+            gy = (
+                -grid[up + c - 1]
+                - 2.0 * grid[up + c]
+                - grid[up + c + 1]
+                + grid[dn + c - 1]
+                + 2.0 * grid[dn + c]
+                + grid[dn + c + 1]
+            )
+            mag = math.hypot(gx, gy)
+            mags[row + c] = mag
+            if mag > max_mag:
+                max_mag = mag
+    if max_mag <= 1e-6:
+        return mags
+    inv_max = 1.0 / max_mag
+    return [m * inv_max for m in mags]
+
+
+def face_mask_weight(nx: float, ny: float) -> float:
+    # 以面部 (0.49, 0.37) 为中心、半轴 (0.14, 0.14) 的柔和椭圆权重，用于精细增强五官可读性
+    d = math.hypot((nx - 0.49) / 0.14, (ny - 0.37) / 0.14)
+    if d <= 0.75:
+        return 1.0
+    if d >= 1.35:
+        return 0.0
+    t = (d - 0.75) / 0.60
+    return 1.0 - t * t * (3.0 - 2.0 * t)
+
+
+def prepare_ascii_luma_paper(rgb_image: Image.Image) -> Image.Image:
+    # ASCII Paper 专用亮度图：轻度局部锐化 + 面部椭圆区域温和增强局部对比度（保持脸颊洁净）
+    gray = ImageOps.grayscale(rgb_image)
+    gray = ImageOps.autocontrast(gray, cutoff=0.5)
+    sharpened = gray.filter(ImageFilter.UnsharpMask(radius=1.4, percent=125, threshold=2))
+    w, h = sharpened.size
+    src_px = list(sharpened.get_flattened_data())
+    out_px = [0] * (w * h)
+    for y in range(h):
+        ny = y / float(h)
+        row = y * w
+        for x in range(w):
+            v = float(src_px[row + x])
+            fm = face_mask_weight(x / float(w), ny)
+            if fm > 0.0:
+                v = 165.0 + (v - 165.0) * (1.0 + 0.18 * fm)
+            out_px[row + x] = max(0, min(255, int(round(v))))
+    out = Image.new("L", (w, h))
+    out.putdata(out_px)
+    return out
+
+
+def prepare_ascii_luma_ink(rgb_image: Image.Image) -> Image.Image:
+    # ASCII Ink 专用暗房亮度图：主体聚光 + 顶部亮天空（含 y < 0.25 额外压暗）平滑衰减 + 面部 +10% 提亮分离
+    gray = ImageOps.grayscale(rgb_image)
+    gray = ImageOps.autocontrast(gray, cutoff=0.5)
+    w, h = gray.size
+    src_px = list(gray.get_flattened_data())
+
+    cx = 0.50 * w
+    cy = 0.42 * h
+    rx = 0.56 * w
+    ry = 0.52 * h
+
+    out_px = [0] * (w * h)
+    for y in range(h):
+        ny = y / float(h)
+        dy = (y - cy) / ry
+        dy2 = dy * dy
+        if ny < 0.30:
+            sky_t = (0.30 - ny) / 0.30
+            sky_rolloff = 1.0 - 0.78 * (sky_t * sky_t * (3.0 - 2.0 * sky_t))
+        else:
+            sky_rolloff = 1.0
+        if ny < 0.25:
+            top_t = (0.25 - ny) / 0.25
+            sky_rolloff *= 1.0 - 0.22 * (top_t * top_t * (3.0 - 2.0 * top_t))
+        row = y * w
+        for x in range(w):
+            nx = x / float(w)
+            dx = (x - cx) / rx
+            dist = math.sqrt(dx * dx + dy2)
+            t = max(0.0, min(1.0, (dist - 0.24) / 0.96))
+            smooth = t * t * (3.0 - 2.0 * t)
+            spotlight = 1.0 - 0.62 * smooth
+            base = (src_px[row + x] / 255.0) ** 1.30
+            shouldered = base / (1.0 + 0.28 * base)
+            fm = face_mask_weight(nx, ny)
+            face_gain = 1.0 + 0.10 * fm
+            val = max(0.0, min(1.0, shouldered * spotlight * sky_rolloff * face_gain))
+            out_px[row + x] = int(round(val * 255.0))
+
+    toned = Image.new("L", (w, h))
+    toned.putdata(out_px)
+    return toned.filter(ImageFilter.UnsharpMask(radius=1.4, percent=125, threshold=2))
+
+
+def render_ascii_canvas(
+    gray_800: Image.Image,
     font_path: Path,
     ramp: str,
-    fg_color: tuple[int, int, int],
-    bg_color: tuple[int, int, int],
-    invert_luminance: bool,
+    is_ink: bool,
 ) -> Image.Image:
-    w, h = gray.size
-    # 400x500 与 800x1000 共用 50 列 × 40 行网格，保证 1:1 像素对位
+    w, h = gray_800.size
     cell_w = w / ASCII_COLS
     cell_h = h / ASCII_ROWS
 
-    sampled = gray.resize((ASCII_COLS, ASCII_ROWS), Image.Resampling.BOX)
-    pixels = list(sampled.get_flattened_data())
+    sampled = gray_800.resize((ASCII_COLS, ASCII_ROWS), Image.Resampling.BOX)
+    pixels = [float(p) for p in sampled.get_flattened_data()]
+    edges = compute_sobel_edges(pixels, ASCII_COLS, ASCII_ROWS)
 
-    font_size = max(8, int(round(cell_h * 0.92)))
+    font_size = max(10, int(round(cell_h * 0.94)))
     font = ImageFont.truetype(str(font_path), font_size)
 
-    # 在抗锯齿灰度画布居中绘制字符，再量化为 4 级调色板兼顾清晰度与体积
     canvas = Image.new("L", (w, h), 0)
     draw = ImageDraw.Draw(canvas)
     ramp_len = len(ramp) - 1
@@ -280,20 +392,61 @@ def render_ascii_image(
         cy = (r + 0.5) * cell_h
         row_offset = r * ASCII_COLS
         for c in range(ASCII_COLS):
-            val = pixels[row_offset + c]
-            if invert_luminance:
-                val = 255 - val
-            ch = ramp[int(round((val / 255.0) * ramp_len))]
-            if ch == " ":
-                continue
+            idx = row_offset + c
+            raw_val = pixels[idx]
+            edge = edges[idx]
+            if not is_ink:
+                fm = face_mask_weight((c + 0.5) / ASCII_COLS, (r + 0.5) / ASCII_ROWS)
+                edge_gain = 48.0 * (1.0 + 0.35 * fm)
+                val = max(0.0, raw_val - edge_gain * edge)
+                if val >= 238.0:
+                    continue
+                darkness = 1.0 - (val / 255.0)
+                ch = ramp[int(round((val / 255.0) * ramp_len))]
+                if ch == " ":
+                    continue
+                ink = int(round(255.0 * (0.28 + 0.72 * darkness)))
+            else:
+                val = min(255.0, raw_val + 36.0 * edge)
+                if val <= 20.0:
+                    continue
+                brightness = val / 255.0
+                inv_val = 255.0 - val
+                ch = ramp[int(round((inv_val / 255.0) * ramp_len))]
+                if ch == " ":
+                    continue
+                ink = int(round(255.0 * (0.18 + 0.82 * brightness)))
             cx = (c + 0.5) * cell_w
-            draw.text((cx, cy), ch, fill=255, font=font, anchor="mm")
+            draw.text((cx, cy), ch, fill=ink, font=font, anchor="mm")
 
-    out = Image.new("P", (w, h))
-    out.putpalette(build_4level_palette(bg_color, fg_color))
-    quantized = [int((px * 3 + 127) // 255) for px in canvas.get_flattened_data()]
+    return canvas
+
+
+def quantize_ascii_canvas(
+    canvas_l: Image.Image,
+    bg_color: tuple[int, int, int],
+    fg_color: tuple[int, int, int],
+    levels: int = ASCII_PALETTE_LEVELS,
+) -> Image.Image:
+    out = Image.new("P", canvas_l.size)
+    out.putpalette(build_tonal_palette(bg_color, fg_color, levels))
+    max_idx = levels - 1
+    quantized = [int((px * max_idx + 127) // 255) for px in canvas_l.get_flattened_data()]
     out.putdata(quantized)
     return out
+
+
+def save_ascii_webp(
+    canvas_l: Image.Image,
+    bg_color: tuple[int, int, int],
+    fg_color: tuple[int, int, int],
+    out_path: Path,
+    max_bytes: int,
+) -> None:
+    quantized = quantize_ascii_canvas(canvas_l, bg_color, fg_color)
+    quantized.save(out_path, format="WEBP", lossless=True, method=6)
+    if out_path.stat().st_size > max_bytes:
+        quantized.convert("RGB").save(out_path, format="WEBP", quality=88, method=6)
 
 
 def bake_all(
@@ -356,25 +509,48 @@ def bake_all(
             method=6,
         )
 
-        ascii_paper = render_ascii_image(
-            luma_paper, font_path, ramp, PAPER_FG, PAPER_BG, invert_luminance=False
-        )
-        ascii_paper.save(
-            out_dir / f"portrait-ascii-paper-{width}.webp",
-            format="WEBP",
-            lossless=True,
-            method=6,
-        )
+    # ASCII 在 800x1000 原生渲染，400x500 由 800x1000 高质量 LANCZOS 缩图并轻锐化生成
+    resized_800 = base_rgb.resize((800, 1000), Image.Resampling.LANCZOS)
+    ascii_luma_paper_800 = prepare_ascii_luma_paper(resized_800)
+    ascii_luma_ink_800 = prepare_ascii_luma_ink(resized_800)
 
-        ascii_ink = render_ascii_image(
-            luma_ink, font_path, ramp, INK_FG, INK_BG, invert_luminance=True
-        )
-        ascii_ink.save(
-            out_dir / f"portrait-ascii-ink-{width}.webp",
-            format="WEBP",
-            lossless=True,
-            method=6,
-        )
+    canvas_paper_800 = render_ascii_canvas(ascii_luma_paper_800, font_path, ramp, is_ink=False)
+    canvas_paper_400 = canvas_paper_800.resize((400, 500), Image.Resampling.LANCZOS).filter(
+        ImageFilter.UnsharpMask(radius=0.6, percent=55, threshold=2)
+    )
+    save_ascii_webp(
+        canvas_paper_800,
+        PAPER_BG,
+        PAPER_FG,
+        out_dir / "portrait-ascii-paper-800.webp",
+        EXPECTED_SPECS["portrait-ascii-paper-800.webp"][2],
+    )
+    save_ascii_webp(
+        canvas_paper_400,
+        PAPER_BG,
+        PAPER_FG,
+        out_dir / "portrait-ascii-paper-400.webp",
+        EXPECTED_SPECS["portrait-ascii-paper-400.webp"][2],
+    )
+
+    canvas_ink_800 = render_ascii_canvas(ascii_luma_ink_800, font_path, ramp, is_ink=True)
+    canvas_ink_400 = canvas_ink_800.resize((400, 500), Image.Resampling.LANCZOS).filter(
+        ImageFilter.UnsharpMask(radius=0.6, percent=55, threshold=2)
+    )
+    save_ascii_webp(
+        canvas_ink_800,
+        INK_BG,
+        INK_FG,
+        out_dir / "portrait-ascii-ink-800.webp",
+        EXPECTED_SPECS["portrait-ascii-ink-800.webp"][2],
+    )
+    save_ascii_webp(
+        canvas_ink_400,
+        INK_BG,
+        INK_FG,
+        out_dir / "portrait-ascii-ink-400.webp",
+        EXPECTED_SPECS["portrait-ascii-ink-400.webp"][2],
+    )
 
 
 def verify_outputs(out_dir: Path) -> None:

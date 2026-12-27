@@ -19,7 +19,7 @@ Tengyu Ma posted a tweet:
 >
 > But .., one needs to believe this task is feasible, and this job itself is not replaceable by AI ...
 
-![Tengyu Ma's tweet](/figures/ai_divide/tengyuma.png)
+![Tengyu Ma's tweet](/figures/ai_divide/tengyuma.png){: width="599" height="235" loading="lazy" decoding="async"}
 
 Tengyu Ma is an assistant professor of computer science at Stanford, working on machine learning theory. This is not the lament of an outsider. It is the judgment of someone standing at the frontier of technology.
 
@@ -77,7 +77,7 @@ That is the ultimate question of the AI age.
 
 ## Three Levels of Displacement
 
-![Three Layers of Replacement](/figures/ai_divide/01_three_layers_en.png)
+![Three Layers of Replacement](/figures/ai_divide/01_three_layers_en.png){: width="2560" height="1720" loading="lazy" decoding="async"}
 
 AI's displacement of human beings is not a single, uniform process. It has three levels, each deeper and more hidden than the last.
 
@@ -267,7 +267,7 @@ This is the deepest level of displacement in the age of AI. Not displacing your 
 
 ## The True Divide
 
-![The True Divide](/figures/ai_divide/03_true_divide_en.png)
+![The True Divide](/figures/ai_divide/03_true_divide_en.png){: width="2640" height="1840" loading="lazy" decoding="async"}
 
 So what is the ultimate divide of the AI age?
 
@@ -377,7 +377,7 @@ The gap is not narrowing. It is accelerating.
 
 ## A History of Outsourcing
 
-![History of Outsourcing](/figures/ai_divide/02_outsourcing_history_en.png)
+![History of Outsourcing](/figures/ai_divide/02_outsourcing_history_en.png){: width="1760" height="1960" loading="lazy" decoding="async"}
 
 Placing the AI age within a longer historical arc reveals an interesting pattern.
 
@@ -581,7 +581,7 @@ The question is: that "wanting": is it yours, or the algorithm's?
 
 ## Becoming an Anomaly
 
-![Become the Anomaly](/figures/ai_divide/04_become_anomaly_en.png)
+![Become the Anomaly](/figures/ai_divide/04_become_anomaly_en.png){: width="2320" height="1720" loading="lazy" decoding="async"}
 
 If a frictionless world dissolves choice, then the only way out is to deliberately create friction.
 

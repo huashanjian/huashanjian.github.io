@@ -75,12 +75,14 @@
   </div>
   {% if optic_ready %}
     <p class="portrait-telemetry" data-portrait-telemetry aria-hidden="true">Hover or click to inspect</p>
-    <button type="button" class="portrait-lock-btn" data-portrait-lock aria-pressed="false" hidden>Lock lens</button>
-    <div class="portrait-controls" role="radiogroup" aria-label="Portrait rendering mode" data-portrait-controls>
-      <span class="portrait-controls__pill" data-segmented-pill aria-hidden="true"></span>
-      <button type="button" role="radio" class="portrait-mode-btn" data-portrait-mode="photo" aria-checked="false" tabindex="-1">Photo</button>
-      <button type="button" role="radio" class="portrait-mode-btn" data-portrait-mode="dither" aria-checked="true" tabindex="0">Dither</button>
-      <button type="button" role="radio" class="portrait-mode-btn" data-portrait-mode="ascii" aria-checked="false" tabindex="-1">ASCII</button>
+    <div class="portrait-toolbar">
+      <div class="portrait-controls" role="radiogroup" aria-label="Portrait rendering mode" data-portrait-controls>
+        <span class="portrait-controls__pill" data-segmented-pill aria-hidden="true"></span>
+        <button type="button" role="radio" class="portrait-mode-btn" data-portrait-mode="photo" aria-checked="false" tabindex="-1">Photo</button>
+        <button type="button" role="radio" class="portrait-mode-btn" data-portrait-mode="dither" aria-checked="true" tabindex="0">Dither</button>
+        <button type="button" role="radio" class="portrait-mode-btn" data-portrait-mode="ascii" aria-checked="false" tabindex="-1">ASCII</button>
+      </div>
+      <button type="button" class="portrait-lock-btn" data-portrait-lock aria-pressed="false" aria-label="Lock inspection lens" hidden>Lock</button>
     </div>
   {% endif %}
 </div>

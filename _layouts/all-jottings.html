@@ -15,7 +15,10 @@ layout: null
     <div class="editorial-shell">
       <header class="editorial-hero editorial-hero--archive">
         <h1 class="section-title"><span>Writing</span><span class="section-title__translation" lang="zh-CN">文章</span></h1>
-        <p class="section-lede">{{ page.excerpt | escape }}</p>
+        <div class="archive-hero__bar">
+          <p class="section-lede">{{ page.excerpt | escape }}</p>
+          <a class="archive-rss-link" href="{{ '/feed.xml' | relative_url }}">RSS feed <span aria-hidden="true">↗</span></a>
+        </div>
       </header>
 
       <section class="editorial-content">

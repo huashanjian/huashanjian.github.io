@@ -82,14 +82,14 @@
   }
 
   function syncBaseImage(decodeFirst = false) {
+    swapSeq += 1;
+    const mySeq = swapSeq;
     const asset = buildAssetSource(mode, theme);
     if (!decodeFirst || (baseImg.getAttribute('src') === asset.src && baseImg.getAttribute('srcset') === asset.srcset)) {
       commitBaseImage(asset);
       return;
     }
 
-    swapSeq += 1;
-    const mySeq = swapSeq;
     const preloader = new Image();
     preloader.sizes = portraitSizes;
     preloader.srcset = asset.srcset;
@@ -101,10 +101,9 @@
     };
 
     if (typeof preloader.decode === 'function') {
-      preloader.decode().then(applyIfLatest, applyIfLatest);
+      preloader.decode().then(applyIfLatest, () => {});
     } else {
       preloader.addEventListener('load', applyIfLatest, { once: true });
-      preloader.addEventListener('error', applyIfLatest, { once: true });
     }
   }
 
@@ -165,7 +164,8 @@
     const canShow = mode !== 'photo' && lensAllowed();
     lockBtn.hidden = !canShow;
     lockBtn.setAttribute('aria-pressed', locked ? 'true' : 'false');
-    lockBtn.textContent = locked ? 'Unlock lens' : 'Lock lens';
+    lockBtn.setAttribute('aria-label', locked ? 'Unlock inspection lens' : 'Lock inspection lens');
+    lockBtn.textContent = locked ? 'Unlock' : 'Lock';
   }
 
   function updateTelemetry(nx, ny) {

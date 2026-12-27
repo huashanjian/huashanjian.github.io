@@ -188,7 +188,7 @@ export function mountInstrument(root, options = {}) {
   const reducedQuery = typeof window !== 'undefined' && typeof window.matchMedia === 'function'
     ? window.matchMedia('(prefers-reduced-motion: reduce)')
     : null;
-  const isReducedMotion = () => Boolean(options.reducedMotion) || Boolean(reducedQuery && reducedQuery.matches);
+  const isReducedMotion = () => Boolean(reducedQuery && reducedQuery.matches);
 
   let mode = 'diffusion';
   let batch = 1;

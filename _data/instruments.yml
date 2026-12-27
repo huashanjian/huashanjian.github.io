@@ -42,8 +42,8 @@ rsi-clock:
   spec_tag: "FIG. 04 · WALL-CLOCK FLOOR"
   title: "Compute speedup vs. the physical wall-clock floor"
   caption: "Illustrative simulation (1.5 min/trial robot wall clock, 10,000 parallel 10s digital rollouts, 6% planning overhead). Scaling compute collapses digital RL time, while real-robot evaluation hits Amdahl's physical floor."
-  caption_html: "<strong>Illustrative simulation</strong> (1.5 min/trial robot wall clock, 10,000 parallel 10s digital rollouts, 6% planning overhead). Scaling compute collapses digital RL time, while real-robot evaluation hits Amdahl's physical floor <em>T</em><sub>phys</sub> = <em>N</em>(<em>τ</em><sub>ep</sub> + <em>τ</em><sub>reset</sub>) / <em>R</em>."
-  initial_readout: "1× compute · 8 robots · p = 1% (N = 4,600) · LLM RL 4.6s vs. Robot 15.2h (94% physics-bound)"
+  caption_html: "<strong>Illustrative simulation</strong> (1.5 min/trial robot wall clock, 10,000 parallel 10s digital rollouts, 6% planning overhead). Scaling compute collapses digital RL time, while real-robot evaluation hits Amdahl's physical floor <em>T</em><sub>phys</sub> = ⌈<em>N</em> / <em>R</em>⌉(<em>τ</em><sub>ep</sub> + <em>τ</em><sub>reset</sub>)."
+  initial_readout: "1× compute · 8 robots · p = 1% (N = 4,600) · LLM RL 10s vs. Robot 15.2h (94% physics-bound)"
   module: "/assets/js/instruments/rsi-clock.js"
   aria_label: "Interactive simulator comparing digital compute-clock speedup against physical robot wall-clock evaluation limits."
   controls:

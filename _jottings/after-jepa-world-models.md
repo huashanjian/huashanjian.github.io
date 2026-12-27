@@ -22,7 +22,7 @@ Discussions of robot world models often conflate two very different roles. One i
 
 These two roles occupy different places in a system and carry vastly different compute costs. Under a JEPA-style training objective, the model only predicts high-level features of future observations without reconstructing every pixel. Teaching a robot to grasp a cup works the same way: during training, the network can learn two things at once from manipulation footage, predicting how the arm should move next and predicting how the scene features will change after that motion. Predicting subsequent changes supplies dense supervision, encouraging internal representations to retain information about contact, object motion, and task progress. At deployment time, as long as the action pathway does not depend on generating future features first, we can drop the second head and let the policy output continuous actions directly. That is the division of labor π₁ uses between training and execution.
 
-![Division of labor for future prediction during training versus deployment](/figures/after-jepa-world-models/after_jepa_01_train_vs_deploy.webp)
+![Division of labor for future prediction during training versus deployment](/figures/after-jepa-world-models/after_jepa_01_train_vs_deploy.webp){: width="2820" height="1060" loading="lazy" decoding="async"}
 
 *Figure 1: During training, the backbone learns both continuous actions and future feature prediction. At deployment, the base policy outputs actions directly, reserving online rollout for cases where comparing options can improve the decision.*
 
@@ -56,7 +56,7 @@ Picture a sealed cardboard box resting on a table. The arm reaches down, lifts t
 
 If we now ask the robot to move that box, we want it to behave differently than on its first blind attempt, perhaps choosing a steadier grip or preparing more force from the start. Yet the current camera frame and joint configuration show no difference whatsoever. Where is the knowledge from that brief test stored?
 
-![Updating internal state across identical visual observations](/figures/after-jepa-world-models/after_jepa_02_hidden_state_belief.webp)
+![Updating internal state across identical visual observations](/figures/after-jepa-world-models/after_jepa_02_hidden_state_belief.webp){: width="2700" height="1050" loading="lazy" decoding="async"}
 
 *Figure 2: The cardboard box and arm return to their exact starting poses, so the current image and joint angles look unchanged. The resistance felt when lifting the right corner has to live in an updated internal state.*
 
@@ -78,7 +78,7 @@ Is the cost of making a mistake enough to decide when to plan online? I doubt th
 
 Situations that genuinely merit spending compute to compare options before acting usually meet two conditions at once. First, the immediate choices lead to sharply different downstream states, sometimes deciding whether any valid continuation remains. Second, the system already holds enough information to tell those futures apart before moving. Suppose we need to push the box in Figure 3 into the green goal zone on the right. Pushing straight right knocks over a full glass of water. Routing above the glass looks smooth at first, yet once the box reaches the upper-right corner where the arm must switch to pushing downward, the box is wedged against two walls and the gripper can no longer fit behind it. That kind of trap, where early steps succeed and leave no way forward a few steps later, is exactly what a robot should avoid before its first push.
 
-![Adjusting via visual feedback versus comparing paths before acting](/figures/after-jepa-world-models/after_jepa_03_feedback_vs_planning.webp)
+![Adjusting via visual feedback versus comparing paths before acting](/figures/after-jepa-world-models/after_jepa_03_feedback_vs_planning.webp){: width="2715" height="1055" loading="lazy" decoding="async"}
 
 *Figure 3: On the left, a missed grasp on crumpled cloth can be released and retried immediately. On the right, pushing the box above the glass leaves it wedged in a corner the gripper can no longer get behind.*
 

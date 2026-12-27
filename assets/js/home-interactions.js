@@ -6,7 +6,6 @@
     try {
       return window.sessionStorage.getItem(key);
     } catch (error) {
-      if (error && error.name !== 'SecurityError') throw error;
       return null;
     }
   }
@@ -15,7 +14,7 @@
     try {
       window.sessionStorage.setItem(key, value);
     } catch (error) {
-      if (error && error.name !== 'SecurityError') throw error;
+      // Ignore storage quota or privacy-mode errors
     }
   }
 
@@ -96,9 +95,20 @@
   const researchField = document.querySelector('[data-research-field]');
   let selectResearchGroup = null;
 
+  function updateResearchUrl(groupId, push = true) {
+    if (!groupId || !push) return;
+    const nextHash = `#research-${groupId}`;
+    if (window.location.hash === nextHash) return;
+    try {
+      window.history.pushState(null, '', nextHash);
+    } catch (error) {
+      // Ignore history restriction in opaque origins
+    }
+  }
+
   if (researchField) {
     const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const facetedApi = setupFacetedInspector(researchField, reducedMotionQuery);
+    const facetedApi = setupFacetedInspector(researchField, reducedMotionQuery, updateResearchUrl);
     const viewApi = setupResearchViewSwitch(researchField, facetedApi, reducedMotionQuery);
     setupMatrixFilters(researchField);
     setupMatrixCrosshair(researchField);
@@ -106,18 +116,8 @@
     selectResearchGroup = (groupId, { scroll = false, pushUrl = false } = {}) => {
       if (!groupId) return;
       if (viewApi) viewApi.setView('faceted', { persist: true, instantPill: false });
-      if (facetedApi) facetedApi.selectGroup(groupId, true);
-      if (pushUrl) {
-        const nextHash = `#research-${groupId}`;
-        if (window.location.hash !== nextHash) {
-          try {
-            window.history.pushState(null, '', nextHash);
-          } catch (error) {
-            // Ignore history restriction in opaque origins
-          }
-        }
-        selectSection('research');
-      }
+      if (facetedApi) facetedApi.selectGroup(groupId, true, pushUrl);
+      if (pushUrl) selectSection('research');
       if (scroll) {
         const target = document.getElementById('research');
         if (target) {
@@ -250,7 +250,7 @@
     return { setView };
   }
 
-  function setupFacetedInspector(field, reducedMotionQuery) {
+  function setupFacetedInspector(field, reducedMotionQuery, onUrlSync) {
     const fallback = field.querySelector('[data-rf-fallback]');
     const interactive = field.querySelector('[data-rf-interactive]');
     if (!fallback || !interactive) return null;
@@ -362,6 +362,7 @@
           activeIndex = idx;
           activateLazyImages(group);
           writeSession(RF_TAB_KEY, groupId);
+          if (typeof onUrlSync === 'function') onUrlSync(groupId, true);
         }
       });
     });
@@ -394,17 +395,20 @@
       syncRail(instantRail);
     }
 
-    function activateTab(nextIndex, moveFocus = false, persist = true) {
+    function activateTab(nextIndex, moveFocus = false, persist = true, pushUrl = true) {
       const normalized = ((nextIndex % tabs.length) + tabs.length) % tabs.length;
       applyDesktopSelection(normalized, false);
       if (persist && activeGroupId) {
         writeSession(RF_TAB_KEY, activeGroupId);
       }
+      if (pushUrl && activeGroupId && typeof onUrlSync === 'function') {
+        onUrlSync(activeGroupId, true);
+      }
       if (moveFocus) tabs[activeIndex].focus();
     }
 
     tabs.forEach((tab, idx) => {
-      tab.addEventListener('click', () => activateTab(idx, false, true));
+      tab.addEventListener('click', () => activateTab(idx, false, true, true));
     });
 
     tablist.addEventListener('keydown', event => {
@@ -420,7 +424,7 @@
       }
       if (targetIndex !== null) {
         event.preventDefault();
-        activateTab(targetIndex, true, true);
+        activateTab(targetIndex, true, true, true);
       }
     });
 
@@ -460,13 +464,13 @@
 
     return {
       syncRail,
-      selectGroup(groupId, persist = true) {
+      selectGroup(groupId, persist = true, pushUrl = false) {
         const idx = tabs.findIndex(tab => tab.dataset.rfGroupId === groupId);
         if (idx === -1) return;
         activeGroupId = groupId;
         activeIndex = idx;
         if (desktopQuery.matches) {
-          activateTab(idx, false, persist);
+          activateTab(idx, false, persist, pushUrl);
         } else {
           syncingMobileToggle = true;
           groups.forEach((group, i) => {
@@ -476,6 +480,7 @@
           });
           syncingMobileToggle = false;
           if (persist) writeSession(RF_TAB_KEY, groupId);
+          if (pushUrl && typeof onUrlSync === 'function') onUrlSync(groupId, true);
         }
       }
     };

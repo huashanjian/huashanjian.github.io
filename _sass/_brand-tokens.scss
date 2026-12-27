@@ -92,6 +92,8 @@
   --on-accent: #f8f9fb;
   --border-ui: #68768f;
   --rule: #c2cddc;
+  --signal-hazard: #a63412;
+  --signal-safe: #156648;
   --stage-dark: #141b2d;
   --stage-ink: #eef2f8;
   --stage-muted: #9aa7bf;
@@ -122,6 +124,8 @@ html[data-theme="dark"] {
   --on-accent: #0d1322;
   --border-ui: #6b7da3;
   --rule: #253352;
+  --signal-hazard: #ff9c78;
+  --signal-safe: #5fd6a8;
   --stage-dark: #060911;
 }
 

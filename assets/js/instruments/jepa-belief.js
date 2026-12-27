@@ -1,6 +1,6 @@
 const SVG_NS = 'http://www.w3.org/2000/svg';
-const SAFE = '#1f7a5a';
-const HAZARD = '#c4552d';
+const SAFE = 'var(--signal-safe)';
+const HAZARD = 'var(--signal-hazard)';
 const ANIM_MS = 950;
 const BAR_X = 404;
 const BAR_W = 208;
@@ -22,7 +22,7 @@ const SHORT_TRAP = {
   safe: false,
   route: 'Greedy upper route',
   note: 'Blocked by walls',
-  pts: [[72, 152, 0], [142, 92, 0], [244, 80, 0], [326, 82, 0]],
+  pts: [[72, 152, 0], [142, 92, 0], [244, 80, 0], [330, 75, 0]],
   clip: false,
   wedge: true
 };
@@ -142,7 +142,7 @@ export function mountInstrument(rootEl, options = {}) {
   const mq = typeof window !== 'undefined' && typeof window.matchMedia === 'function'
     ? window.matchMedia('(prefers-reduced-motion: reduce)')
     : null;
-  const isReducedMotion = () => Boolean(options.reducedMotion) || Boolean(mq && mq.matches);
+  const isReducedMotion = () => Boolean(mq && mq.matches);
 
   let mode = 'belief';
   let rightHeavy = true;
@@ -195,7 +195,7 @@ export function mountInstrument(rootEl, options = {}) {
 
   // Ghost candidate corridors
   svg.append(
-    el('path', { d: 'M72 152 L142 92 L244 80 L326 82', fill: 'none', stroke: 'var(--border-ui)', 'stroke-width': '1.2', 'stroke-dasharray': '3 4', opacity: '0.65' }),
+    el('path', { d: 'M72 152 L142 92 L244 80 L330 75', fill: 'none', stroke: 'var(--border-ui)', 'stroke-width': '1.2', 'stroke-dasharray': '3 4', opacity: '0.65' }),
     el('path', { d: 'M72 152 L128 220 L228 240 L326 228', fill: 'none', stroke: 'var(--border-ui)', 'stroke-width': '1.2', 'stroke-dasharray': '3 4', opacity: '0.65' })
   );
 
@@ -228,24 +228,6 @@ export function mountInstrument(rootEl, options = {}) {
   const activeTrace = el('path', { fill: 'none', stroke: 'var(--accent)', 'stroke-width': '2.3', 'stroke-linecap': 'round', 'stroke-linejoin': 'round', d: '' });
   svg.appendChild(activeTrace);
 
-  // Wedge and clip alerts
-  const impactRing = el('path', {
-    d: 'M179 140 L185 146 L179 152 M191 140 L185 146 L191 152',
-    fill: 'none',
-    stroke: HAZARD,
-    'stroke-width': '2.2',
-    'stroke-linecap': 'round',
-    opacity: '0'
-  });
-  const wedgeLock = el('path', {
-    d: 'M298 61 H351 V105',
-    fill: 'none',
-    stroke: HAZARD,
-    'stroke-width': '2.6',
-    opacity: '0'
-  });
-  svg.append(impactRing, wedgeLock);
-
   // Sealed box group with hidden COM marker and gripper
   const boxGroup = el('g');
   const boxBody = el('rect', { x: -24, y: -17, width: 48, height: 34, rx: 2, fill: 'var(--reading-paper)', stroke: 'var(--ink)', 'stroke-width': '1.6' });
@@ -258,6 +240,25 @@ export function mountInstrument(rootEl, options = {}) {
   const probePulse = el('path', { d: 'M14 -21 V-31 M10 -27 L14 -32 L18 -27', fill: 'none', stroke: 'var(--accent)', 'stroke-width': '2', 'stroke-linecap': 'round', 'stroke-linejoin': 'round', opacity: '0' });
   boxGroup.append(boxBody, boxSeam, boxTag, comUnknown, comCross, comDot, gripper, probePulse);
   svg.appendChild(boxGroup);
+
+  // Wedge and clip alerts (rendered above box so wall-contact lock stays crisp)
+  const impactRing = el('path', {
+    d: 'M179 140 L185 146 L179 152 M191 140 L185 146 L191 152',
+    fill: 'none',
+    stroke: HAZARD,
+    'stroke-width': '2.2',
+    'stroke-linecap': 'round',
+    opacity: '0'
+  });
+  const wedgeLock = el('path', {
+    d: 'M304 58 H354 V94',
+    fill: 'none',
+    stroke: HAZARD,
+    'stroke-width': '2.6',
+    'stroke-linecap': 'square',
+    opacity: '0'
+  });
+  svg.append(impactRing, wedgeLock);
 
   const probeBadge = txt(28, 266, '', { fill: 'var(--accent)', 'font-size': '10.5', 'font-weight': '600' });
   svg.appendChild(probeBadge);

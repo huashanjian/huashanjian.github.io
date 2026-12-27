@@ -1,6 +1,6 @@
 const SVG_NS = 'http://www.w3.org/2000/svg';
-const SAFE = '#1f7a5a';
-const HAZARD = '#c4552d';
+const SAFE = 'var(--signal-safe)';
+const HAZARD = 'var(--signal-hazard)';
 const ANIM_MS = 180;
 const BAR_X = 28;
 const BAR_W = 584;
@@ -90,7 +90,7 @@ export function mountInstrument(rootEl, options = {}) {
   const mq = typeof window !== 'undefined' && typeof window.matchMedia === 'function'
     ? window.matchMedia('(prefers-reduced-motion: reduce)')
     : null;
-  const isReducedMotion = () => Boolean(options.reducedMotion) || Boolean(mq && mq.matches);
+  const isReducedMotion = () => Boolean(mq && mq.matches);
 
   const state = { hazard: 60, speed: 35, cf: 65 };
   let target = evaluate(state.hazard, state.speed, state.cf);

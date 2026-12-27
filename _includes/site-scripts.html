@@ -7,7 +7,6 @@
 <script type="module">
   const targets = [...document.querySelectorAll('[data-instrument][data-instrument-module]')];
   if (targets.length) {
-    const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
     const handles = new WeakMap();
     const loading = new WeakSet();
     const isVisible = new WeakMap();
@@ -22,7 +21,6 @@
         if (typeof mod.mountInstrument === 'function') {
           const statusEl = el.querySelector('[data-instrument-status]');
           const handle = mod.mountInstrument(el, {
-            reducedMotion: motionQuery.matches,
             onStatusChange: text => {
               if (statusEl) statusEl.textContent = text;
             }

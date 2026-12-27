@@ -13,6 +13,7 @@
       <nav class="site-footer__links" aria-label="Footer">
         <a href="{{ '/all-jottings/' | relative_url }}">All notes <span aria-hidden="true">↗</span></a>
         <a href="{{ '/resources/' | relative_url }}">Resources <span aria-hidden="true">↗</span></a>
+        <a href="{{ '/feed.xml' | relative_url }}">RSS <span aria-hidden="true">↗</span></a>
         {% for link in footer_contact.links %}
           {% unless link.label == 'Email' %}
             <a href="{{ link.url | escape }}">{% case link.label %}{% when 'Github' %}GitHub{% when 'Google Scholar' %}Scholar{% else %}{{ link.label | escape }}{% endcase %} <span aria-hidden="true">↗</span></a>

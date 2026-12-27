@@ -11,15 +11,23 @@
   {% assign is_noindex = true %}
 {% endif %}
 
-{% assign seo_title = page.title | default: site.title %}
-{% assign seo_title = seo_title | markdownify | strip_html | strip_newlines | escape_once %}
+{% assign seo_title_raw = page.title | default: site.title | strip_html | strip_newlines | strip %}
+{% assign seo_title = seo_title_raw | escape_once %}
 
-<title>{% if page.layout == 'landing' %}{{ site.title }} | Research &amp; writing{% elsif page.title %}{{ seo_title }} | {{ site.title }}{% else %}{{ site.title }}{% endif %}</title>
+<title>{% if page.layout == 'landing' %}{{ site.title | escape_once }} | Research &amp; writing{% elsif page.title %}{{ seo_title }} | {{ site.title | escape_once }}{% else %}{{ site.title | escape_once }}{% endif %}</title>
 <link rel="alternate" type="application/atom+xml" title="{{ site.title | escape_once }}" href="{{ '/feed.xml' | absolute_url }}">
 
-{% assign seo_description = page.description | default: page.excerpt | default: site.description %}
-{% if seo_description %}
-  {% assign seo_description = seo_description | markdownify | strip_html | strip_newlines | escape_once %}
+{% if page.collection == 'jottings' %}
+  {% capture jotting_summary %}{% include jotting-summary.html article=page %}{% endcapture %}
+  {% assign seo_description_raw = jotting_summary | strip %}
+{% else %}
+  {% assign seo_description_raw = page.description | default: page.excerpt | default: site.description %}
+  {% if seo_description_raw %}
+    {% assign seo_description_raw = seo_description_raw | strip_html | strip_newlines | strip %}
+  {% endif %}
+{% endif %}
+{% if seo_description_raw %}
+  {% assign seo_description = seo_description_raw | escape_once %}
 {% endif %}
 
 {% assign seo_author = page.author | default: page.author[0] | default: site.author[0] %}
@@ -129,7 +137,7 @@
           "@id": {{ canonical_url | append: "#website" | jsonify }},
           "name": {{ site.title | jsonify }},
           "url": {{ canonical_url | jsonify }},
-          "description": {{ seo_description | jsonify }},
+          "description": {{ seo_description_raw | jsonify }},
           "author": {
             "@id": {{ canonical_url | append: "#person" | jsonify }}
           }
@@ -140,7 +148,7 @@
           "name": "Junhua Yao",
           "alternateName": "姚俊华",
           "url": {{ canonical_url | jsonify }},
-          "description": {{ seo_description | jsonify }},
+          "description": {{ seo_description_raw | jsonify }},
           "sameAs": {{ same_as | jsonify }}
         }
       ]
@@ -151,8 +159,8 @@
     {
       "@context": "https://schema.org",
       "@type": "BlogPosting",
-      "headline": {{ seo_title | jsonify }},
-      "description": {{ seo_description | jsonify }},
+      "headline": {{ seo_title_raw | jsonify }},
+      "description": {{ seo_description_raw | jsonify }},
       "author": {
         "@type": "Person",
         "name": {{ site.author.name | jsonify }}

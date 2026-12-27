@@ -123,7 +123,7 @@ export function mountInstrument(rootEl, options = {}) {
   const mq = typeof window !== 'undefined' && typeof window.matchMedia === 'function'
     ? window.matchMedia('(prefers-reduced-motion: reduce)')
     : null;
-  const isReducedMotion = () => Boolean(options.reducedMotion) || Boolean(mq && mq.matches);
+  const isReducedMotion = () => Boolean(mq && mq.matches);
 
   let selectedMode = 'locked';
   let stateIdx = 0;

@@ -77,7 +77,7 @@ An extra $\lambda$ enters the exponent. Whenever $\lambda > \beta$, meaning retu
 
 Looked at this way, the label RSI bundles two distinct claims. One is a mechanism: the system improves its own method of improvement, a hint of which ENPIRE shows when carrying notes to a new task. The other is the growth regime that mechanism produces, governed by whether the exponent clears 1. Above 1, each doubling takes less time than the last, giving true acceleration. At exactly 1, every doubling takes the same time, giving steady exponential growth. Below 1, progress continues and may even speed up briefly at the start, yet each subsequent doubling takes longer. Yudkowsky's original RSI tied both halves together: an improved system improves itself better, making the next cycle faster. The language-model story claims both, and Anthropic's forecast that robotics will follow "a similar path" of increasing returns points beyond the mechanism alone. Embodied AI can have the first half while lacking the second, and the first half alone is not RSI.
 
-![Figure 1: Doubling time across successive doublings](/figures/embodied-no-rsi/embodied_no_rsi_01_doubling_time.webp)
+![Figure 1: Doubling time across successive doublings](/figures/embodied-no-rsi/embodied_no_rsi_01_doubling_time.webp){: width="1600" height="960" loading="lazy" decoding="async"}
 
 ## The Experimental Bottleneck
 
@@ -111,7 +111,7 @@ In simulation, every term belongs to compute. In 2021, Nikita Rudin and colleagu
 
 Put numbers on it. Run one robot 24 hours a day non-stop. At two minutes combined for one fold and one reset, it completes 720 shirts a day. One hundred robots running around the clock for a full year produce 26.28 million folds, every single one needing a person or mechanism to crumple it again. In LLM reinforcement learning, running unit tests on a coding problem takes seconds; run 10,000 problems in parallel at 10 seconds each and you clear 3.6 million trials per hour. The workload of 100 robots running for a year finishes in 7.3 hours.
 
-![Figure 2: Time to complete 26.28 million trials](/figures/embodied-no-rsi/embodied_no_rsi_02_throughput.webp)
+![Figure 2: Time to complete 26.28 million trials](/figures/embodied-no-rsi/embodied_no_rsi_02_throughput.webp){: width="1600" height="800" loading="lazy" decoding="async"}
 
 {% include instrument.html id='rsi-clock' %}
 
@@ -231,7 +231,7 @@ Comparing two checkpoints drives the numbers higher still. By a standard two-sam
 
 Proving a policy rarely fails hits the same wall from the opposite direction. By the statistical rule of three, observing $n$ consecutive trials with zero failures gives 95% confidence that the failure rate lies below $3/n$. Confirming a failure rate below 0.1% takes about 3,000 consecutive clean runs, or over two days non-stop at one minute per trial. Adding one more nine (below 0.01%) takes 30,000 runs, or three full weeks. Intermediate development checkpoints can skip that gauntlet, yet shipping a checkpoint as demonstrably more reliable cannot. As reliability targets climb, verification stretches out until release cadence matches verification cadence.
 
-![Figure 3: Trials required for evaluation vs. target failure rate](/figures/embodied-no-rsi/embodied_no_rsi_03_eval_cost.webp)
+![Figure 3: Trials required for evaluation vs. target failure rate](/figures/embodied-no-rsi/embodied_no_rsi_03_eval_cost.webp){: width="1600" height="1000" loading="lazy" decoding="async"}
 
 Every trial also needs a verdict. ENPIRE lets the coding agent watch a few minutes of success and failure clips and write its own success detector. Checking whether a peg entered a hole is straightforward; judging whether a shirt counts as neatly folded can divide two human observers.
 
@@ -245,7 +245,7 @@ Here, AI has already replaced the human researcher generating ideas.
 
 Next, the team scaled from 1 robot to 8 robots, pairing one agent with each robot. Time to reach near-perfect success on peg insertion fell from over 1.5 hours to around 40 minutes; Push-T dropped from roughly 5 hours to 2 hours. Eight times as many robots delivered a little over twice the speedup, while token usage grew superlinearly. Robot idle time actually *increased*, because the eight agents spent growing fractions of their time reading one another's branches. Eight robots sat waiting beside the table while eight agents compared notes.
 
-![Figure 4: Fleet size vs. time to reach target success rate](/figures/embodied-no-rsi/embodied_no_rsi_04_fleet_scaling.webp)
+![Figure 4: Fleet size vs. time to reach target success rate](/figures/embodied-no-rsi/embodied_no_rsi_04_fleet_scaling.webp){: width="1600" height="960" loading="lazy" decoding="async"}
 
 At first glance, the bottleneck looks like the agents. Yet even with a single robot, the hardware sat idle for long stretches while its agent read logs, edited code, and waited on LLM responses. Faster, better-coordinated agents can squeeze out those idle gaps; relative to today's half-idle single robot, eight robots could even exceed an $8\times$ speedup simply by filling dead time. Once utilization hits full saturation, however, holding the required number of real trials fixed, eight robots top out at $8\times$ the speed of one saturated robot. Better experiment selection that cuts the required trial count itself is a separate ledger.
 

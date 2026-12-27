@@ -15,7 +15,7 @@ Let's begin with a scene every graduate student knows too well. It's late at nig
 
 The method is clever. But admiring it isn't really why you're here. You're scanning for gaps, for some overlooked corner you can pry open into a follow-up paper. And somewhere in the back of your mind, your advisor's deceptively mild question from last week is still running on loop: *"So, do you have any new ideas lately?"* It lands less like curiosity and more like a system alert: **Warning: your publication gradient is vanishing.**
 
-![Late-night research anxiety: staring at a fresh state-of-the-art paper while wondering where the next idea will come from](/figures/from-gradient-descent-to-rl/7160a145ad571893945ff0fe838b6f1a_MD5.jpeg)
+![Late-night research anxiety: staring at a fresh state-of-the-art paper while wondering where the next idea will come from](/figures/from-gradient-descent-to-rl/7160a145ad571893945ff0fe838b6f1a_MD5.jpeg){: width="1536" height="1024" loading="lazy" decoding="async"}
 
 The word "idea" carries a kind of mythology. We tend to imagine it as a bolt of inspiration, something that arrives through talent, intuition, or sheer luck. This framing reduces research to a lottery: you either draw the winning ticket, or you spend your career waiting for one. It is a miserable way to do science.
 
@@ -33,7 +33,7 @@ where the local derivative continuously reduces $L$. Given enough iterations, it
 
 But here lies an inherent limitation. Gradient descent tells you *how* to move, not *where* to go. It assumes you already have a map (the loss function) and tasks you with finding the lowest point on it. What if the map itself is wrong? Or what if it captures only a small, irrelevant corner of a much larger world? You could spend your entire career descending with exquisite precision into a valley that was never worth entering in the first place.
 
-![Gradient descent finds the lowest point on a known landscape, but it cannot tell you whether the landscape itself is worth exploring](/figures/from-gradient-descent-to-rl/38751623e9d32fd381afb6607807f19d_MD5.jpeg)
+![Gradient descent finds the lowest point on a known landscape, but it cannot tell you whether the landscape itself is worth exploring](/figures/from-gradient-descent-to-rl/38751623e9d32fd381afb6607807f19d_MD5.jpeg){: width="1536" height="1024" loading="lazy" decoding="async"}
 
 This unease, the suspicion that you might be optimizing your way toward the wrong destination, forces you to lift your eyes from the path and look beyond the lit terrain toward the periphery.
 
@@ -77,7 +77,7 @@ This framing maps with surprising precision onto Thomas Kuhn's argument in *The 
 
 These two states correspond precisely to the two mental models above. "Normal science" is quintessential **exploitation**: within the lit region, you perform gradient descent along the known loss function, methodically filling in every corner. A "paradigm shift" is radical **exploration**: driven by RL-style thinking, someone decides the lit region has been exhausted, or that the map itself is flawed, and pushes into the surrounding unknown to chart a new continent. The task is no longer to optimize an existing loss function, but to illuminate an entirely new region and define a new one, $L'$.
 
-![Normal science versus paradigm shifts: one brightens the existing map, the other pushes into the unknown](/figures/from-gradient-descent-to-rl/c142cf93275478df1adeff4b82731a96_MD5.jpeg)
+![Normal science versus paradigm shifts: one brightens the existing map, the other pushes into the unknown](/figures/from-gradient-descent-to-rl/c142cf93275478df1adeff4b82731a96_MD5.jpeg){: width="1536" height="1024" loading="lazy" decoding="async"}
 
 Understanding this distinction clarifies where you and your work currently sit. It explains why some people are making the existing light brighter, while others are busy **building** an entirely new lamp.
 
@@ -113,7 +113,7 @@ So how do you find the gradients worth following?
 
 As a field matures, most gradients flatten. A serious researcher deliberately seeks out the corners that existing theory struggles most to explain, because those corners are where the gradient is still steep.
 
-![Probe the steepest remaining terrain by targeting edge cases and the hardest problems in an otherwise mature field](/figures/from-gradient-descent-to-rl/8d2984f93dcc1b3bb98ee85ded8c8f7d_MD5.jpeg)
+![Probe the steepest remaining terrain by targeting edge cases and the hardest problems in an otherwise mature field](/figures/from-gradient-descent-to-rl/8d2984f93dcc1b3bb98ee85ded8c8f7d_MD5.jpeg){: width="1536" height="1024" loading="lazy" decoding="async"}
 
 One approach is to probe the boundaries and target the hardest problems. Scientific revolutions have often begun exactly this way. In the late nineteenth century, the physics community largely believed Newtonian mechanics was nearly complete. In our terms, the loss $L$, representing the gap between theory and observation, was essentially zero for almost everything.
 
@@ -121,7 +121,7 @@ But at a few boundary cases, most famously the precession of Mercury's perihelio
 
 A second approach is to probe adversarial environments and **expose** hidden vulnerabilities. Many SOTA models resemble hothouse flowers: impressive under controlled conditions, fragile when the environment turns hostile. Your task is to engineer the storm. Standard benchmarks paint too clean a picture. Design a "hell-mode" evaluation setting. Transform the loss from $L_{\text{task}}$ to $L_{\text{new}} = L_{\text{task}} \mid \text{adversarial conditions}$. When a model performs radically differently under these two regimes, you have found a legitimate direction in robustness research.
 
-![Manufacture a harsher evaluation regime to expose vulnerabilities that standard benchmarks hide](/figures/from-gradient-descent-to-rl/4e7e557be5ca7d1c47036268ab9a320e_MD5.jpeg)
+![Manufacture a harsher evaluation regime to expose vulnerabilities that standard benchmarks hide](/figures/from-gradient-descent-to-rl/4e7e557be5ca7d1c47036268ab9a320e_MD5.jpeg){: width="1536" height="1024" loading="lazy" decoding="async"}
 
 **Technique two: manufacture the gradients that others have overlooked.**
 
@@ -149,7 +149,7 @@ $$
 
 That single change opened a dense new landscape of gradients no one had previously considered.
 
-![Question hidden assumptions, because a buried premise can conceal the field's steepest overlooked gradient](/figures/from-gradient-descent-to-rl/bd809af21384fa808944bc9552e70883_MD5.jpeg)
+![Question hidden assumptions, because a buried premise can conceal the field's steepest overlooked gradient](/figures/from-gradient-descent-to-rl/bd809af21384fa808944bc9552e70883_MD5.jpeg){: width="1536" height="1024" loading="lazy" decoding="async"}
 
 Another method is to redefine what "good" means. Normal science carries a quiet danger: everyone becomes so focused on optimizing a score within a given game that they lose sight of what the game was meant to measure. Some of the most compelling ideas emerge from changing the ruler rather than the runner. Instead of $L = L_{\text{performance}}$, try
 
@@ -159,7 +159,7 @@ $$
 
 Measured against this new composite standard, yesterday's champions may look surprisingly ordinary. Being the first to seriously optimize the new objective is equivalent to opening a new research subfield.
 
-![Redefining what counts as good can create a new objective and open a fresh research direction](/figures/from-gradient-descent-to-rl/abc2c0326eecd5bb309b17abe6dcb498_MD5.jpeg)
+![Redefining what counts as good can create a new objective and open a fresh research direction](/figures/from-gradient-descent-to-rl/abc2c0326eecd5bb309b17abe6dcb498_MD5.jpeg){: width="1536" height="1024" loading="lazy" decoding="async"}
 
 **Technique three: find the most cost-effective descent path.**
 
@@ -167,11 +167,11 @@ In practice, we all work under constraints. Cost is the most persistent one, and
 
 You might optimize your data recipe. A SOTA model may require enormous quantities of expensive labeled data. Ask whether cheaper data could substitute. This reframes the problem as optimizing $L = L_{\text{performance}} + \lambda \cdot \mathrm{Cost}(\text{data})$, a constraint the original work likely never considered.
 
-![Adding data cost into the objective can turn efficiency itself into a source of strong research ideas](/figures/from-gradient-descent-to-rl/a05bfc9dc040010303d97e6b618443a8_MD5.jpeg)
+![Adding data cost into the objective can turn efficiency itself into a source of strong research ideas](/figures/from-gradient-descent-to-rl/a05bfc9dc040010303d97e6b618443a8_MD5.jpeg){: width="1536" height="1024" loading="lazy" decoding="async"}
 
 Alternatively, you might target a specific algorithmic module. A pipeline assembled years ago may be carrying outdated components. Replacing one of them with a more efficient modern alternative is equivalent to upgrading your optimizer: same destination, fraction of the cost.
 
-![Replacing one outdated module with a better one is often the most cost-effective descent path](/figures/from-gradient-descent-to-rl/2f19d8ebeec50edca2db69352daf1913_MD5.jpeg)
+![Replacing one outdated module with a better one is often the most cost-effective descent path](/figures/from-gradient-descent-to-rl/2f19d8ebeec50edca2db69352daf1913_MD5.jpeg){: width="1536" height="1024" loading="lazy" decoding="async"}
 
 Once you have internalized these techniques, you no longer need to wait anxiously for inspiration. Ideas can be worked out methodically, one step at a time.
 
@@ -191,7 +191,7 @@ The good news is that, like a Value Function, Taste can be decomposed into a set
 
 And, crucially, it can be trained. In RL, a value function does not descend from heaven. It is updated through repeated interaction with the environment. Academic Taste works the same way. You read widely to observe the state space. You reproduce papers and run ablations to take actions. You pursue ideas that stall and collect negative reward. You notice which questions continue to generate signal, and which ones collapse on contact with reality. Over time, your internal estimate of what is worth doing becomes less romantic and more calibrated. Taste is not a gift. It is a learned research model.
 
-![Academic taste works like a value function, estimating the long-term return of pursuing a research direction](/figures/from-gradient-descent-to-rl/d739213dc533f2b7bc445dec925f1a46_MD5.jpeg)
+![Academic taste works like a value function, estimating the long-term return of pursuing a research direction](/figures/from-gradient-descent-to-rl/d739213dc533f2b7bc445dec925f1a46_MD5.jpeg){: width="1536" height="1024" loading="lazy" decoding="async"}
 
 **Slope: how much potential does this idea carry?**
 
@@ -201,7 +201,7 @@ How significant is the payoff? Is this a 0.1% lift on a mature leaderboard, or c
 
 Some ideas have steep apparent slopes but are shallow pits: once filled, the story ends. Ask yourself whether you are addressing a surface symptom or a load-bearing assumption. Treating symptoms means applying a stronger optimizer to the same $L$. Treating causes means interrogating whether $L$ itself is fundamentally mistaken, quietly pulling an entire field toward a false prosperity. Deep problems tend to point directly at the foundational assumptions of a field.
 
-![A deep idea treats root causes rather than symptoms, pointing at the assumptions that hold a field together](/figures/from-gradient-descent-to-rl/68d98016481994b493b187b032aad8fd_MD5.jpeg)
+![A deep idea treats root causes rather than symptoms, pointing at the assumptions that hold a field together](/figures/from-gradient-descent-to-rl/68d98016481994b493b187b032aad8fd_MD5.jpeg){: width="1536" height="1024" loading="lazy" decoding="async"}
 
 **Extensibility: is this idea a door or a wall?**
 
@@ -211,13 +211,13 @@ This measures generative potential. When you solve the problem, does it open ont
 
 This is a reality check on all grand ambitions. Taste does not live in the clouds. Many incoming graduate students make the mistake of setting their sights immediately on questions like "how do we achieve AGI?" A mature Taste finds the ideal balance point between ambition and execution: choosing, within your actual capacity, the gradient that is simultaneously steepest, deepest, and most extensible.
 
-![Executability matters: the best idea balances ambition with a path you can actually reach](/figures/from-gradient-descent-to-rl/7c522939c45a10b7b699d2f76901ca57_MD5.jpeg)
+![Executability matters: the best idea balances ambition with a path you can actually reach](/figures/from-gradient-descent-to-rl/7c522939c45a10b7b699d2f76901ca57_MD5.jpeg){: width="1536" height="1024" loading="lazy" decoding="async"}
 
 **Personal fit: does this problem genuinely excite you?**
 
 Research is a long, grinding marathon, typically marked by more failure than success. If a problem does not genuinely interest you at some deep level, you are unlikely to sustain the effort required to see it through. A strong personal fit provides the reserves to keep searching for a faint downhill direction when $\nabla L \approx 0$ and all obvious paths seem exhausted. What ultimately carries you through is something close to stubborn passion for the climb itself, independent of how slowly the summit approaches.
 
-![Personal fit matters because genuine excitement is what sustains research when progress feels flat](/figures/from-gradient-descent-to-rl/0af018fd08513851205541e819165245_MD5.jpeg)
+![Personal fit matters because genuine excitement is what sustains research when progress feels flat](/figures/from-gradient-descent-to-rl/0af018fd08513851205541e819165245_MD5.jpeg){: width="1536" height="1024" loading="lazy" decoding="async"}
 
 ---
 
@@ -273,7 +273,7 @@ The second is the **revolutionary**: someone who poses an entirely new, more val
 
 Both roles are indispensable, and neither is subordinate to the other. In a healthy research ecosystem, they are symbiotic. Exploration without disciplined optimization dissipates into vague ambition. Optimization without exploratory courage collapses into sterile incrementalism. Great research often requires both moves in sequence: first the RL mindset to find or redefine the problem, then the GD mindset to solve it with rigor.
 
-![Two kinds of scientists: the solver who pushes an existing paradigm deeper, and the question-setter who opens a new one](/figures/from-gradient-descent-to-rl/5bbcf030387e907cbaa84ed474dc606f_MD5.jpeg)
+![Two kinds of scientists: the solver who pushes an existing paradigm deeper, and the question-setter who opens a new one](/figures/from-gradient-descent-to-rl/5bbcf030387e907cbaa84ed474dc606f_MD5.jpeg){: width="1536" height="1024" loading="lazy" decoding="async"}
 
 So, having read this far, it is worth sitting with a question of your own: do you find more satisfaction in pushing an existing paradigm toward its limits as a solver, or does your pulse quicken at the thought of lighting the next revolution as a question-setter?
 

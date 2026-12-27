@@ -58,13 +58,13 @@ $$
 
 More precisely, this loss corresponds to score matching on the noise-perturbed distribution, i.e., learning the score function at different noise levels, written as $\nabla_{x_t} \log p_t(x_t)$. This will come up again later.
 
-![Diffusion denoising process: restoring an action from pure noise step by step](/figures/diffusion-policy-meets-rl/diffusion-denoising.png)
+![Diffusion denoising process: restoring an action from pure noise step by step](/figures/diffusion-policy-meets-rl/diffusion-denoising.png){: width="1605" height="1278" loading="lazy" decoding="async"}
 
 In robotics, the "photograph" is a sequence of actions. During training, you show the model a collection of human demonstrations and let it learn to "denoise": starting from pure noise, it progressively recovers a reasonable action.
 
 How exactly? Diffusion Policy takes the current observation (images, joint angles, etc.) as input and outputs an action sequence over a future time horizon. The implementation in Chi et al. (2023) features a clever design called action chunking: instead of predicting one action per step, it predicts an entire action sequence and executes it smoothly. This captures temporal dependencies between actions. Think about it: grasping a cup is not a single action but a series of them, reach, open fingers, approach, close, lift. These actions have strong interdependencies. Predicting them one at a time tends to result in jittery motion; predicting them together gives a much smoother result.
 
-![Action Chunking: predicting an entire action sequence rather than a single action](/figures/diffusion-policy-meets-rl/action-chunking.png)
+![Action Chunking: predicting an entire action sequence rather than a single action](/figures/diffusion-policy-meets-rl/action-chunking.png){: width="2041" height="978" loading="lazy" decoding="async"}
 
 Chi et al. (2023) made this idea work well in practice. But it has one fundamental limitation: it can only imitate, not improve. Actions not found in the demonstration data simply won't appear.
 
@@ -86,7 +86,7 @@ A robot's action space easily has dozens of dimensions. In such a high-dimension
 
 How bad is this problem? Let's do the math. A 7-DOF robotic arm, if each joint has 10 possible velocities, gives $10^7 = 10$ million combinations. With random noise exploration, the probability of finding a good action decreases exponentially with dimensionality. Worse, in high-dimensional spaces, "good actions" are typically concentrated on a low-dimensional manifold. Imagine a 10-million-dimensional space where good actions might occupy only a 100-dimensional thin slice. The probability of random sampling hitting this slice is essentially negligible.
 
-![Low-dimensional manifold in high-dimensional action space: good actions concentrated on a thin slice](/figures/diffusion-policy-meets-rl/action-manifold.png)
+![Low-dimensional manifold in high-dimensional action space: good actions concentrated on a thin slice](/figures/diffusion-policy-meets-rl/action-manifold.png){: width="1920" height="1266" loading="lazy" decoding="async"}
 
 This is why traditional RL has always struggled with robotics. Sample efficiency is too low; real robots simply can't afford it.
 
@@ -114,7 +114,7 @@ The word "manifold" here is literal. Suppose training data (human demonstrations
 
 This is what I mean by "structured exploration": you are still trying different possibilities, but the range of trying is implicitly constrained to "reasonable" territory. The direction of exploration is no longer random.
 
-![Structured exploration vs. random exploration: traditional RL wanders blindly in a fog, most samples falling outside the manifold; Diffusion + RL moves along valley riverbeds, the score function pulling samples back toward the manifold](/figures/diffusion-policy-meets-rl/structured-exploration.png)
+![Structured exploration vs. random exploration: traditional RL wanders blindly in a fog, most samples falling outside the manifold; Diffusion + RL moves along valley riverbeds, the score function pulling samples back toward the manifold](/figures/diffusion-policy-meets-rl/structured-exploration.png){: width="1480" height="882" loading="lazy" decoding="async"}
 
 {% include instrument.html id='dp-manifold' %}
 
@@ -138,7 +138,7 @@ Stanczuk et al. (2022, whose original discussion concerns manifold dimension est
 
 In plain language: Diffusion doesn't just know "what the data looks like"; it also knows "what direction is away from the data." Imagine a sphere: every point on the surface has a direction perpendicular to the surface, pointing outward. What Diffusion learns is these "outward deviation" directions, so it can pull deviated points back.
 
-![Score function pointing toward the manifold: arrows indicate the direction of the score function](/figures/diffusion-policy-meets-rl/score-to-manifold.png)
+![Score function pointing toward the manifold: arrows indicate the direction of the score function](/figures/diffusion-policy-meets-rl/score-to-manifold.png){: width="1950" height="1308" loading="lazy" decoding="async"}
 
 This result sounds dense, but its practical meaning is clear: when the noise level is small, denoising steps tend to pull samples back toward high-probability territory, i.e., closer to the data manifold.
 
@@ -226,7 +226,7 @@ The solution is index flattening.
 
 Flatten the two-level MDP into one long episode. If the outer level has $T$ steps and the inner denoising has $K$ steps, the whole episode is $T \times K$ steps. Then use standard GAE (Generalized Advantage Estimation) to estimate the advantage at each step.
 
-![DPPO two-level MDP flattening: a T×K super-long chain, with red arrows marking the difficulty of advantage credit propagation](/figures/diffusion-policy-meets-rl/dppo-two-layer-mdp.png)
+![DPPO two-level MDP flattening: a T×K super-long chain, with red arrows marking the difficulty of advantage credit propagation](/figures/diffusion-policy-meets-rl/dppo-two-layer-mdp.png){: width="1170" height="1020" loading="lazy" decoding="async"}
 
 What is GAE? Simply put, it's a method for "assigning credit." You received a reward at the end, but that reward was the result of many prior actions. GAE estimates how much each step contributed to the final reward. It uses a decay factor $\lambda$ to balance "short-term influence" and "long-term influence": steps closer to the reward get more credit, those farther away get less, but are not ignored entirely.
 
@@ -320,7 +320,7 @@ $$
 
 Integrating from $t=0$ (noise) to $t=1$ (data) traces a continuous generation trajectory. The key difference is that Diffusion's path is stochastic (SDE), while Flow Matching's is deterministic (ODE). Deterministic paths mean fewer sampling steps are needed to obtain high-quality results.
 
-![Diffusion vs Flow Matching: stochastic paths vs. deterministic paths](/figures/diffusion-policy-meets-rl/diffusion-vs-flow.png)
+![Diffusion vs Flow Matching: stochastic paths vs. deterministic paths](/figures/diffusion-policy-meets-rl/diffusion-vs-flow.png){: width="1745" height="1320" loading="lazy" decoding="async"}
 
 This speed advantage is especially important in robot control. In systems like $\pi_0$, the authors use approximately 10 Flow Matching steps to predict an action chunk, in principle making high-frequency control feasible. But the model being able to output action chunks quickly is one thing; real-time execution at the system level is another. Black et al. (2025) subsequently proposed the RTC (Real-Time Chunking) algorithm specifically to address the real-time execution of action chunking flow policies.
 

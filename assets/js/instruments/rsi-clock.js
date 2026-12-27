@@ -31,7 +31,7 @@ const TICKS = [
   { min: 1440, label: '1d' },
   { min: 144000, label: '100d' }
 ];
-const FLOOR_COLOR = '#c4552d';
+const FLOOR_COLOR = 'var(--signal-hazard)';
 const ANIM_MS = 180;
 
 function svgEl(tag, attrs = {}) {
@@ -64,9 +64,9 @@ function computeMetrics(speedupIdx, fleetIdx, rateIdx) {
   const rate = FAILURE_RATES[rateIdx];
   const n = rate.n;
 
-  // Digital LLM RL compute clock vs. real-robot wall clock (physical floor + shrinking compute slice)
-  const tLlmMin = ((n * LLM_TRIAL_SEC) / 60 / LLM_WORKERS) / speedup;
-  const tPhysMin = (n * TRIAL_MIN) / fleet;
+  // Discrete batch wall-clock time: digital LLM RL batches vs. real-robot physical floor + shrinking compute slice
+  const tLlmMin = ((Math.ceil(n / LLM_WORKERS) * LLM_TRIAL_SEC) / 60) / speedup;
+  const tPhysMin = Math.ceil(n / fleet) * TRIAL_MIN;
   const tPlanMin = (PLAN_OVERHEAD * tPhysMin) / speedup;
   const tRobotMin = tPhysMin + tPlanMin;
   const netSpeedup = ((1 + PLAN_OVERHEAD) * tPhysMin) / tRobotMin;
@@ -108,7 +108,7 @@ export function mountInstrument(rootEl, options = {}) {
   const reducedQuery = typeof window !== 'undefined' && typeof window.matchMedia === 'function'
     ? window.matchMedia('(prefers-reduced-motion: reduce)')
     : null;
-  const isReducedMotion = () => Boolean(options.reducedMotion) || Boolean(reducedQuery && reducedQuery.matches);
+  const isReducedMotion = () => Boolean(reducedQuery && reducedQuery.matches);
 
   // Default: 1x compute, ENPIRE (8) robots, p = 1% (N = 4,600)
   let speedupIdx = 0;
@@ -297,7 +297,7 @@ export function mountInstrument(rootEl, options = {}) {
   const floorLabel = svgEl('text', {
     x: CHART.x0 + 8,
     y: 144,
-    fill: '#f8f9fb',
+    fill: 'var(--reading-paper)',
     'font-family': 'var(--font-mono)',
     'font-size': '12',
     'font-weight': '600'
@@ -318,11 +318,11 @@ export function mountInstrument(rootEl, options = {}) {
   // Compact inline legend beneath Bar 2
   svg.appendChild(svgEl('rect', { x: CHART.x0, y: 168, width: 10, height: 10, rx: 1, fill: FLOOR_COLOR }));
   const leg1 = svgEl('text', { x: CHART.x0 + 16, y: 177, fill: 'var(--muted)', 'font-family': 'var(--font-mono)', 'font-size': '12' });
-  leg1.textContent = 'Physical floor (N · 1.5m / R)';
+  leg1.textContent = 'Physical floor (⌈N/R⌉ · 1.5m)';
   svg.appendChild(leg1);
 
-  svg.appendChild(svgEl('rect', { x: 268, y: 168, width: 10, height: 10, rx: 1, fill: 'var(--accent)', 'fill-opacity': '0.78' }));
-  const leg2 = svgEl('text', { x: 284, y: 177, fill: 'var(--muted)', 'font-family': 'var(--font-mono)', 'font-size': '12' });
+  svg.appendChild(svgEl('rect', { x: 274, y: 168, width: 10, height: 10, rx: 1, fill: 'var(--accent)', 'fill-opacity': '0.78' }));
+  const leg2 = svgEl('text', { x: 290, y: 177, fill: 'var(--muted)', 'font-family': 'var(--font-mono)', 'font-size': '12' });
   leg2.textContent = 'Compute slice (shrinks with speedup)';
   svg.appendChild(leg2);
 
@@ -389,7 +389,7 @@ export function mountInstrument(rootEl, options = {}) {
 
     if (physW >= 118) {
       floorLabel.setAttribute('x', String(CHART.x0 + 8));
-      floorLabel.setAttribute('fill', '#f8f9fb');
+      floorLabel.setAttribute('fill', 'var(--reading-paper)');
     } else {
       floorLabel.setAttribute('x', (CHART.x0 + physW + planW + 8).toFixed(1));
       floorLabel.setAttribute('fill', 'var(--ink)');
@@ -501,7 +501,7 @@ export function mountInstrument(rootEl, options = {}) {
     if (rateValEl) rateValEl.textContent = FAILURE_RATES[rateIdx].label;
   }
 
-  function makeSlider(labelText, max, initIdx, onChange) {
+  function makeSlider(labelText, max, initIdx, onUpdate) {
     const wrap = document.createElement('label');
     wrap.className = 'instrument-slider';
     wrap.style.display = 'grid';
@@ -538,9 +538,14 @@ export function mountInstrument(rootEl, options = {}) {
     input.style.width = '100%';
     input.style.minHeight = '44px';
 
-    const handler = () => onChange(Number(input.value));
-    input.addEventListener('input', handler);
-    cleanupFns.push(() => input.removeEventListener('input', handler));
+    const onInput = () => onUpdate(Number(input.value), false);
+    const onChange = () => onUpdate(Number(input.value), true);
+    input.addEventListener('input', onInput);
+    input.addEventListener('change', onChange);
+    cleanupFns.push(() => {
+      input.removeEventListener('input', onInput);
+      input.removeEventListener('change', onChange);
+    });
 
     wrap.append(top, input);
     return { wrap, input, val };
@@ -580,23 +585,23 @@ export function mountInstrument(rootEl, options = {}) {
     sliderGrid.style.rowGap = '0.75rem';
     sliderGrid.style.width = '100%';
 
-    const s1 = makeSlider('Compute speedup', SPEEDUPS.length - 1, speedupIdx, v => {
+    const s1 = makeSlider('Compute speedup', SPEEDUPS.length - 1, speedupIdx, (v, announce) => {
       speedupIdx = v;
-      applyUpdate(true);
+      applyUpdate(announce);
     });
     speedupSlider = s1.input;
     speedupValEl = s1.val;
 
-    const s2 = makeSlider('Robot fleet R', FLEETS.length - 1, fleetIdx, v => {
+    const s2 = makeSlider('Robot fleet R', FLEETS.length - 1, fleetIdx, (v, announce) => {
       fleetIdx = v;
-      applyUpdate(true);
+      applyUpdate(announce);
     });
     fleetSlider = s2.input;
     fleetValEl = s2.val;
 
-    const s3 = makeSlider('Target failure rate p', FAILURE_RATES.length - 1, rateIdx, v => {
+    const s3 = makeSlider('Target failure rate p', FAILURE_RATES.length - 1, rateIdx, (v, announce) => {
       rateIdx = v;
-      applyUpdate(true);
+      applyUpdate(announce);
     });
     rateSlider = s3.input;
     rateValEl = s3.val;

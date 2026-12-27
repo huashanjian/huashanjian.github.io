@@ -39,7 +39,7 @@ A clean API call does not make physical execution simple. To a language model is
 
 Zoom out across the full arc of human evolution. Written language and mathematics, the symbolic systems we point to as proof of human intelligence, occupy only the tip of the iceberg. Across the long pre-symbolic era before writing existed, our ancestors spent eons mastering non-symbolic manipulation skills just to survive: grasping, flipping objects, and crafting tools. Even on tabletop pick-and-place, the task general-purpose foundation models handle best today, a young child with minimal guidance can work faster and more reliably through tactile feedback and motor coordination alone.
 
-![The Evolutionary Iceberg of the Pre-Symbolic Era](/figures/where-does-embodied-ai-go/fig1_presymbolic_iceberg.webp)
+![The Evolutionary Iceberg of the Pre-Symbolic Era](/figures/where-does-embodied-ai-go/fig1_presymbolic_iceberg.webp){: width="1600" height="900" loading="lazy" decoding="async"}
 
 *Figure 1: Moravec's paradox and the "pre-symbolic iceberg" of human intelligence. Explicit symbols above the waterline, such as writing, mathematics, board games, and code, form only a tiny peak in human evolutionary history. Beneath the surface lies a far deeper foundation of sensorimotor and bodily manipulation instincts forged over millions of years in the pre-symbolic era.*
 
@@ -49,7 +49,7 @@ Philosopher of science Michael Polanyi opened *The Tacit Dimension* with a famou
 
 Manipulation know-how that cannot be written into text can only be mastered by applying force firsthand and bearing the physical consequences of the action. In *Democracy and Education*, John Dewey split experience into two sides: active *trying* and passive *undergoing*. A child reaches a finger toward a flame and feels a burn. Only by connecting the reach to the pain does the child grasp what the motion means. Pulling a paperback from the middle of a tightly packed bookshelf works the same way. Looking at passive video alone, nobody can tell whether a plastic cover has stuck to its neighbor or how tightly the adjacent books clamp it in place. Your fingers have to hook the top of the spine gently, feel how resistance changes, and adjust force direction and magnitude along that resistance to slide the book out cleanly.
 
-![Passive Video vs. Active Tactile Probing](/figures/where-does-embodied-ai-go/fig2_tacit_probing.webp)
+![Passive Video vs. Active Tactile Probing](/figures/where-does-embodied-ai-go/fig2_tacit_probing.webp){: width="1600" height="900" loading="lazy" decoding="async"}
 
 *Figure 2: Passive video versus active contact probing. An external camera sees only a neat, static row of books and cannot tell how tightly adjacent volumes clamp a book in place. Only by applying force to probe (trying) and sensing the resulting reaction force (undergoing), like a blind person's cane or a finger tugging a book spine, can a system uncover physical resistance outside the camera frame.*
 
@@ -95,7 +95,7 @@ For non-contact motion in free space, calling tools this way is crisp and clean.
 
 Yet a simulator can freeze the physics clock at every step and wait in place while a cloud model deliberates. Across thousands of valid requests in the evaluation, median full API response latency stood at 14.0 seconds and 90th-percentile (P90) latency climbed to 44.0 seconds, with vision-only runs slower still (15.4 seconds median, 46.3 seconds P90). Worse, reading a tactile image is not the same as possessing the physical intuition to correct motion. In one failed HDMI insertion episode, the model saw from the camera and tactile images that the plug was catching on the socket rim, yet it made 120 consecutive high-level decisions across 600 action steps, oscillating back and forth between two opposite pitch directions until the step limit ran out without ever seating the plug. Simulation can pause time for 14 or 44 seconds while the model thinks. Part slip, surging contact force, and loss of balance on real hardware will not pause for a single millisecond.
 
-![Pausable Resettable Compute vs. Irreversible Physical Time](/figures/where-does-embodied-ai-go/fig3_chess_vs_gravity.webp)
+![Pausable Resettable Compute vs. Irreversible Physical Time](/figures/where-does-embodied-ai-go/fig3_chess_vs_gravity.webp){: width="1600" height="900" loading="lazy" decoding="async"}
 
 *Figure 3: Pausable, resettable compute and simulation environments versus irreversible real-world physics. Board games and simulators can freeze the clock for tens of seconds of slow deliberation and reset at zero cost. During real physical contact, gravity, frictional slip, and tipping never pause for a single millisecond.*
 
@@ -119,7 +119,7 @@ Even if training logs retain the difference between commanded targets and measur
 
 The simulation benchmark RoboTwin-Phys measures the fallout of this lost information. Five mainstream VLAs and WAMs achieved high success rates of 76.76% to 92.80% under standard visual and layout randomization. Once evaluation varied 13 physical parameters including friction, mass, center of mass, joint damping, and part dimensions, measured success rates dropped to between 31.60% and 44.24%. All three convenient shortcuts fail for a single shared reason: each tries to bypass real force interaction and get by on replaying surface trajectories from successful runs.
 
-![Two Types of 1-mm Retreat in Vision-Only Distillation](/figures/where-does-embodied-ai-go/fig4_screen_shadows.webp)
+![Two Types of 1-mm Retreat in Vision-Only Distillation](/figures/where-does-embodied-ai-go/fig4_screen_shadows.webp){: width="1600" height="900" loading="lazy" decoding="async"}
 
 *Figure 4: Causal confounding behind a "1 mm retreat" in offline vision-only distillation. In this simplified mechanical illustration, "actively pulling back 1 mm in free air under zero load" and "pushing forward hard while a stiff spring forces a 1 mm retreat" correspond to opposite mechanical states. Viewed through the screen of vision-only observations, both cast identical surface displacement shadows, leaving a trajectory-fitting student policy unable to tell them apart.*
 
@@ -151,7 +151,7 @@ Piece three is force-calibrated real-robot data collection. No matter how rich h
 
 Even so, there is no getting around this threshold. Whether seating rigid parts on a benchtop, letting fabric edges slip controllably past fingertips while folding laundry, or keeping a bipedal humanoid balanced on uneven ground via foot ground-reaction forces, whenever field execution relies on force and tactile feedback, data collection rigs must mount matching sensors and log synchronized camera frames, joint states, force readings, and action commands together. Human video supplies everyday manipulation common sense, abnormal simulation resets drill recovery motions from stalls, and force-calibrated real-robot logs provide genuine contact responses. Fitted together, these three streams form the data foundation for training physical intuition.
 
-![Three Complementary Data Streams for Physical Intuition](/figures/where-does-embodied-ai-go/fig5_three_streams.webp)
+![Three Complementary Data Streams for Physical Intuition](/figures/where-does-embodied-ai-go/fig5_three_streams.webp){: width="1600" height="900" loading="lazy" decoding="async"}
 
 *Figure 5: Three complementary puzzle pieces for building physical intuition. High-fidelity simulation provides thousands of recovery drills from abnormal jamming states, egocentric human video supplies deformable-fabric and everyday household priors, and force-calibrated real-robot collection grounds authentic contact mechanics.*
 
@@ -165,7 +165,7 @@ How do we patch that blind spot? For rigid-body contact tasks, simulators can re
 
 What works is keeping an unbroken log before and after human takeover, labeling control ownership and takeover reason at every moment. From that single intervention record, you can slice out two distinct training samples with complementary jobs. Before takeover, the stretch where the autonomous policy drifts further off course until stalling teaches the model to recognize anomalies early and ask for help, while also preventing evaluations from counting human rescues as autonomous policy successes. From the exact instant of stalling onward, the operator's gentle lift, pullback, and realignment, paired with the clean completion at the end, form the exact training sample needed to teach the policy how to recover from deep jamming.
 
-![Teleop Data Distribution and Human Takeover Slicing](/figures/where-does-embodied-ai-go/fig6_path_and_helping_hand.webp)
+![Teleop Data Distribution and Human Takeover Slicing](/figures/where-does-embodied-ai-go/fig6_path_and_helping_hand.webp){: width="1600" height="900" loading="lazy" decoding="async"}
 
 *Figure 6: The skilled-teleoperator blind spot and dual-sample slicing of on-site human interventions. Skilled teleoperators stay clustered along the flat, safe center path. When an autonomous policy drifts toward the edge of instability, an unbroken takeover log splits into two lessons: the red trajectory sliding toward trouble trains when to stop and request help, while the cyan trajectory where an operator pulls the system back onto course trains how to recover from jamming.*
 
@@ -205,7 +205,7 @@ Keeping those fleeting mechanical cues intact requires fitting continuous sensor
 
 Tens of seconds of sensorimotor short-term memory do more than get a model working on a new task from a single demonstration. They also let it calibrate specific hardware wear and unit-to-unit differences online mid-run. Send the exact same action command to two different machines of the same model, or to the same arm fresh from the factory versus six months into service, and the resulting displacement and force will differ. Gear backlash is the classic example: once control commands reverse direction to pull back, the motor has to turn through a brief deadband before the distal tip starts moving backward. Keeping the past several seconds of commanded actions, measured displacements, and resistance changes together in context leaves the signature of that deadband and response lag right inside the window. As long as training data preserves real physical units, coordinate transforms, and sensor mounting poses, a deployed model can draw on those few seconds of continuous short-term memory to calibrate motions in real time, crossing the hurdle of unit-to-unit hardware variance and long-term wear.
 
-![Text Summary Notes vs. Continuous Sensor Context](/figures/where-does-embodied-ai-go/fig7_paper_tag_vs_tactile_strings.webp)
+![Text Summary Notes vs. Continuous Sensor Context](/figures/where-does-embodied-ai-go/fig7_paper_tag_vs_tactile_strings.webp){: width="1600" height="900" loading="lazy" decoding="async"}
 
 *Figure 7: Verbal summary logs versus continuous sensor context. A single symbolic tag reading "won't budge" flattens underlying physical differences. Retaining continuous force and displacement trajectories across the contact window separates a locked sharp resistance spike, rail-misalignment springback, and damp high-friction drag, guiding the robot to unlock with a key, push back to square up, or increase pulling force.*
 
@@ -237,7 +237,7 @@ After three shifts, the gap from pretraining scale was clear. Sage (100,000 hour
 
 Watching MTBI climb in isolation on a production line can still invite another trap: if a team raises the help-request threshold artificially high just to stretch nominal intervention intervals, forcing the robot to keep pushing after jamming starts and on the verge of crushing a part, surface MTBI will lengthen right alongside equipment crashes and scrapped parts. Rigorous continuous evaluation must therefore separate *proactive, well-timed help requests initiated by the robot* from *emergency forced human takeovers when an operator spots danger*, weighing them jointly alongside downtime spent waiting for remote assistance, missed anomalies, and final production yield. Under identical on-site adaptation time budgets, cycle-time targets, and safety redlines, faced with unknown physical properties and contact anomalies, whichever system delivers higher autonomous recovery rates and longer effective MTBI is the Intuitive AI system that has earned its footing on the line.
 
-![Cherry-Picked Demo vs. Continuous MTBI Evaluation](/figures/where-does-embodied-ai-go/fig8_greenhouse_vs_sisyphus.webp)
+![Cherry-Picked Demo vs. Continuous MTBI Evaluation](/figures/where-does-embodied-ai-go/fig8_greenhouse_vs_sisyphus.webp){: width="1600" height="900" loading="lazy" decoding="async"}
 
 *Figure 8: A single cherry-picked demo under studio spotlights versus continuous MTBI evaluation up a long mountain trail. Behind a single glossy clip often lies a pile of filtered-out failures. Real production-line validation and embodied AI research mean pushing the boulder uphill through changing weather across continuous time, stretching autonomous intervals ever longer from small streams of human assistance.*
 

@@ -77,6 +77,30 @@ layout: null
             </div>
           {% endif %}
 
+          {% assign cite_canonical = page.url | absolute_url | replace: ' ', '%20' %}
+          {% assign cite_year = page.date | date: '%Y' %}
+          {% assign cite_month = page.date | date: '%b' %}
+          {% assign cite_slug = page.url | split: '/' | compact | last | url_decode | slugify | remove: '-' | slice: 0, 20 %}
+          {% assign cite_key = 'yao' | append: cite_year | append: cite_slug %}
+          <details class="article-cite">
+            <summary class="article-cite__summary">Cite this note</summary>
+            <div class="article-cite__body">
+              <pre class="article-cite__code"><code id="article-bibtex">@misc&#123;{{ cite_key }},
+  author       = &#123;Junhua Yao&#125;,
+  title        = &#123;&#123;{{ page.title | escape }}&#125;&#125;,
+  year         = &#123;{{ cite_year }}&#125;,
+  month        = &#123;{{ cite_month }}&#125;,
+  howpublished = &#123;\url&#123;{{ cite_canonical | escape }}&#125;&#125;,
+  url          = &#123;{{ cite_canonical | escape }}&#125;
+&#125;</code></pre>
+              <p class="article-cite__plain" id="article-plain-cite">Junhua Yao ({{ cite_year }}). &ldquo;{{ page.title | escape }}.&rdquo; {{ cite_canonical | escape }}</p>
+              <div class="article-cite__actions">
+                <button type="button" class="button-link" data-copy-target="article-bibtex">Copy BibTeX</button>
+                <button type="button" class="button-link" data-copy-target="article-plain-cite">Copy citation</button>
+              </div>
+            </div>
+          </details>
+
           {% assign sorted_jottings = site.jottings | sort: 'date' %}
           {% for jotting in sorted_jottings %}
             {% if jotting.url == page.url %}

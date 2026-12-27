@@ -1,0 +1,41 @@
+---
+permalink: /llms.txt
+layout: null
+---
+{%- assign home = site.data.home -%}
+# Junhua Yao / 姚俊华
+
+> {{ home.homepage.about }}
+
+- Canonical site: {{ site.url }}
+- Focus: {{ home.hero.observatory_focus }}
+- Atom feed: {{ '/feed.xml' | absolute_url }}
+- Resources: {{ '/resources/' | absolute_url }}
+- Writing archive: {{ '/all-jottings/' | absolute_url }}
+
+## Research Questions
+
+{% for q in home.research_field.questions -%}
+- **{{ q.id | upcase }} ({{ q.title }})**: {{ q.question }}
+{% endfor %}
+## Essays & Research Notes
+
+{% assign ordered_jottings = site.jottings | sort: 'date' | reverse -%}
+{% for article in ordered_jottings -%}
+{%- assign q_tags = '' -%}
+{%- if article.questions and article.questions.size > 0 -%}
+  {%- capture q_tags -%} [{{ article.questions | join: ', ' | upcase }}]{%- endcapture -%}
+{%- elsif article.track -%}
+  {%- capture q_tags -%} [{{ article.track | upcase }}]{%- endcapture -%}
+{%- endif -%}
+{%- assign summary = article.description | default: article.preview.ref | strip_html | strip_newlines | strip -%}
+- [{{ article.title }}]({{ article.url | absolute_url }}) ({{ article.date | date: '%Y-%m-%d' }}){{ q_tags }}: {{ summary }}
+{% endfor %}
+## Open Resources
+
+{% for item in home.featured_outputs -%}
+{%- if item.id == 'ai101' or item.id == 'world-models-slides' -%}
+- [{{ item.title }}]({{ item.url }}) ({{ item.type }}): {{ item.description }}
+{% endif -%}
+{% endfor -%}
+- [All Public Resources]({{ '/resources/' | absolute_url }}): Teaching materials, talks, and public notes on AI, embodied intelligence, and world models.
