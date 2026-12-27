@@ -135,13 +135,10 @@
                 {% include instrument.html id='wm-rollout' mode='interactive' show_spec=true %}
               </div>
               <div class="hp-featured-copy hp-work-copy">
-                <div class="hp-work-meta-row">
-                  <p class="hp-work-type">01 / {{ featured.type }}</p>
-                  {% if featured.interactive_demo == true %}<span class="hp-work-badge">Interactive bench</span>{% endif %}
-                </div>
+                <p class="hp-work-type">01 / {{ featured.type }}</p>
                 <h3 id="featured-work-title" style="view-transition-name: article-{{ featured_href | slugify }}"><a href="{{ featured_href }}">{{ featured.homepage_title | default: featured.title }}</a></h3>
                 <p class="hp-work-description">{{ featured.homepage_description | default: featured.description }}</p>
-                <a class="hp-reading-link" href="{{ featured_href }}">Read the essay <svg class="hp-arrow" aria-hidden="true"><use href="#hp-arrow-out"/></svg></a>
+                <a class="hp-reading-link" href="{{ featured_href }}">Read essay <svg class="hp-arrow" aria-hidden="true"><use href="#hp-arrow-out"/></svg></a>
               </div>
             </div>
           </article>
@@ -178,13 +175,10 @@
                   {% include instrument.html id=diagram_id mode='interactive' show_spec=true %}
                 </div>
                 <div class="hp-work-copy">
-                  <div class="hp-work-meta-row">
-                    <p class="hp-work-type">0{{ work_number }} / {{ work.type }}</p>
-                    {% if work.interactive_demo == true or item.interactive_demo == true %}<span class="hp-work-badge">Interactive bench</span>{% endif %}
-                  </div>
+                  <p class="hp-work-type">0{{ work_number }} / {{ work.type }}</p>
                   <h3 id="selected-work-{{ work_number }}"{% if work.jotting %} style="view-transition-name: article-{{ item_href | slugify }}"{% endif %}><a href="{{ item_href }}"{% if item_external %} target="_blank" rel="noopener noreferrer"{% endif %}>{{ work.homepage_title | default: work.title }}</a></h3>
                   <p class="hp-work-description">{{ work.homepage_description | default: work.description }}</p>
-                  <a class="hp-reading-link" href="{{ item_href }}"{% if item_external %} target="_blank" rel="noopener noreferrer"{% endif %}>{{ item.link_label | default: 'Read the essay' }} <svg class="hp-arrow" aria-hidden="true"><use href="#hp-arrow-out"/></svg></a>
+                  <a class="hp-reading-link" href="{{ item_href }}"{% if item_external %} target="_blank" rel="noopener noreferrer"{% endif %}>{{ item.link_label | default: 'Read essay' }} <svg class="hp-arrow" aria-hidden="true"><use href="#hp-arrow-out"/></svg></a>
                 </div>
               </div>
             </article>
@@ -258,7 +252,7 @@
       <section class="hp-shell hp-section hp-writing" id="jottings" aria-labelledby="writing-title" data-nav-section>
         <div class="hp-section-heading hp-writing-heading">
           <h2 id="writing-title">Writing</h2>
-          <a class="hp-reading-link" href="{{ '/all-jottings/' | relative_url }}">All notes <svg class="hp-arrow" aria-hidden="true"><use href="#hp-arrow-out"/></svg></a>
+          <a class="hp-reading-link" href="{{ '/all-jottings/' | relative_url }}">All writing <svg class="hp-arrow" aria-hidden="true"><use href="#hp-arrow-out"/></svg></a>
         </div>
         {% assign shown = 0 %}
         {% capture recent_rows %}

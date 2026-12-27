@@ -23,10 +23,6 @@ research_field:
       index: "03"
       title: "Genuine progress"
       question: "What do existing benchmarks actually measure, and how does the definition of a problem shape the direction of an entire field?"
-      open_inquiry_note: "Currently collecting benchmark failure modes and problem-formulation case studies before publishing a first note."
-      sub_questions:
-        - "When does a high score on an embodied or reasoning benchmark reflect genuine generalization rather than dataset shortcuts?"
-        - "How do problem definitions quietly steer an entire subfield toward narrow evaluation proxies?"
     - id: "q4"
       index: "04"
       title: "Self-developing systems"
@@ -73,20 +69,19 @@ featured_outputs:
     homepage_description: "How world models anticipate action outcomes, comparing video generation, latent prediction, and dynamics built on pretrained visual features."
     jotting: "World Model Musings 1 On the Primal Impulse of Intelligence"
     url: "/jottings/World%20Model%20Musings%201%20On%20the%20Primal%20Impulse%20of%20Intelligence/"
-    type: "Writing series"
+    type: "Essay series"
     status: "Ongoing"
     track: "research"
     questions: ["q1", "q2"]
     preview:
       kind: "svg_static"
       ref: "wm-rollout"
-    interactive_demo: true
     description: "A series of essays where I test ideas in public before they harden into claims."
     links:
-      - label: "Read the latest jotting"
+      - label: "Read essay"
         url: "/jottings/World%20Model%20Musings%201%20On%20the%20Primal%20Impulse%20of%20Intelligence/"
         external: false
-      - label: "Browse all jottings"
+      - label: "All writing"
         url: "/all-jottings/"
         external: false
 
@@ -110,19 +105,19 @@ resources:
         - label: "View slides"
           url: "https://drive.google.com/file/d/1yH8hOjfyds6W3SHeAAYI1DIiWDWfywqI/view?usp=sharing"
           external: true
-    - title: "Jottings archive"
+    - title: "Writing archive"
       type: "Essays"
       audience: "Readers who like ideas in progress"
       preview: "Research notes"
       description: "Short essays, reading notes, and argument sketches written while questions are still alive."
       links:
-        - label: "Browse archive"
+        - label: "All writing"
           url: "/all-jottings/"
           external: false
 
 contact:
   title: "Open to conversations"
-  summary: "If you think about foundations of intelligence, world models, meaningful benchmarks, continual self-improvement, or careful teaching, I would be glad to hear from you."
+  summary: "Working on world models, contact-rich manipulation, robot evaluation, or open AI education? Feel free to write."
   links:
     - label: "Email"
       url: "mailto:junhuayao41@gmail.com"
@@ -144,28 +139,17 @@ homepage:
         url: "/jottings/diffusion-policy-meets-rl/"
         description: "Exploration near demonstrated actions, viewed through the geometry of denoising."
         visual: "diffusion"
-        link_label: "Read the note"
-        interactive_demo: true
+        link_label: "Read note"
       - title: "Where Does Embodied AI Go from Here?"
         type: "Flagship essay"
         jotting: "where-does-embodied-ai-go"
         url: "/jottings/where-does-embodied-ai-go/"
-        description: "Why passive video and general models miss physical contact forces, and why embodied AI must build Intuitive AI through probing and recovery."
+        description: "Why passive video misses contact forces, and why physical agents need active probing and recovery."
         visual: "contact-probe"
-        link_label: "Read the essay"
-        interactive_demo: true
-  research_intro: "I study how intelligence arises"
-  research_coda: "and learns to grow beyond its training."
-  questions:
-    - title: "How intelligence arises"
-      question: "How can a system acquire generalizable knowledge from limited experience, recognize what it does not know, and act to learn?"
-    - title: "Unified principles"
-      question: "What deeper theoretical unity connects learning, memory, reasoning, planning, and action under scaling laws and the bitter lesson?"
-    - title: "Genuine progress"
-      question: "What do existing benchmarks actually measure, and how does the definition of a problem shape the direction of an entire field?"
-    - title: "Self-developing systems"
-      question: "Through active exploration, intervention, and continual learning, can an agent acquire new capabilities when facing an unfamiliar world?"
-  about: "I study how intelligence arises, unifies, and develops on its own, using embodied agents as an experimental lens."
+        link_label: "Read essay"
+  research_intro: "Four open questions"
+  research_coda: "that anchor my notes and experiments."
+  about: "I study world models, physical interaction, and continual learning—asking what embodied agents actually need beyond passive video and imitation."
   teaching: "I build AI101, an open AI curriculum for secondary students, and write about research ideas in AI."
   workflow_summary: "A personal workflow combining LLMs, Obsidian, and Zotero for studying computer science."
   milestone:

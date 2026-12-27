@@ -13,7 +13,7 @@ og_image: /assets/images/og/resources.png
 {% assign ai101 = home.featured_outputs | where: "id", "ai101" | first %}
 {% assign slides = home.resources.items | where: "title", "World models slide deck" | first %}
 {% assign musings = home.featured_outputs | where: "id", "world-model-musings" | first %}
-{% assign archive = home.resources.items | where: "title", "Jottings archive" | first %}
+{% assign archive = home.resources.items | where: "title", "Writing archive" | first %}
 
 <div class="resource-intro">
   <div class="editorial-copy">
