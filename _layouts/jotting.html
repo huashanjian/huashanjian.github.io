@@ -80,8 +80,8 @@ layout: null
           {% assign cite_canonical = page.url | absolute_url | replace: ' ', '%20' %}
           {% assign cite_year = page.date | date: '%Y' %}
           {% assign cite_month = page.date | date: '%b' %}
-          {% assign cite_slug = page.url | split: '/' | compact | last | url_decode | slugify | remove: '-' | slice: 0, 20 %}
-          {% assign cite_key = 'yao' | append: cite_year | append: cite_slug %}
+          {% assign cite_slug = page.url | split: '/' | compact | last | url_decode | slugify %}
+          {% assign cite_key = 'yao' | append: cite_year | append: '-' | append: cite_slug %}
           <details class="article-cite">
             <summary class="article-cite__summary">Cite this note</summary>
             <div class="article-cite__body">
