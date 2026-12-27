@@ -6,35 +6,51 @@ layout: null
 <html lang="en" class="no-js">
 <head>
   {% include head.html %}
-  {% include head/custom.html %}
 </head>
 
 <body class="page-shell page-shell--editorial page-shell--article">
-  <a class="skip-link" href="#main-content">Skip to main content</a>
   {% include site-header.html %}
 
   <main id="main-content" class="editorial-page editorial-page--article">
-    <div class="editorial-shell editorial-shell--article">
-      <article class="editorial-article">
-        <header class="editorial-hero editorial-hero--article">
-          <p class="section-kicker">Jotting</p>
-          <h1 class="section-title">{{ page.title }}</h1>
-          {% if page.date %}
-            <p class="editorial-hero__meta">{{ page.date | date: "%B %d, %Y" }}</p>
-          {% endif %}
-        </header>
+    <article class="editorial-article">
+      {% assign article_href = page.url | relative_url %}
+      {% assign world_models = site.data.home.featured_outputs | where: 'id', 'world-model-musings' | first %}
+      {% assign world_series = world_models.title | default: 'World Model Musings' %}
+      {% if page.series == world_series or page.path contains world_models.jotting %}
+        {% assign fallback_series = world_series %}
+      {% endif %}
+      <header class="editorial-shell editorial-hero editorial-hero--article">
+        <a class="article-return" href="{{ '/all-jottings/' | relative_url }}"><span aria-hidden="true">←</span> Writing</a>
+        <p class="editorial-hero__meta">
+          {% include jotting-meta.html article=page fallback_series=fallback_series %}
+        </p>
+        <h1 class="section-title" style="view-transition-name: article-{{ article_href | slugify }}">{{ page.title | escape }}</h1>
+        {% if page.questions and page.questions.size > 0 %}
+          <div class="article-questions" aria-label="Related research questions">
+            {% for qid in page.questions %}
+              {% assign q = site.data.home.research_field.questions | where: 'id', qid | first %}
+              {% if q %}
+                <a class="article-question-chip" href="{{ '/#research-' | append: qid | relative_url }}">{{ q.index }} {{ q.title | escape }}</a>
+              {% endif %}
+            {% endfor %}
+          </div>
+        {% endif %}
+      </header>
 
-        <div class="editorial-content editorial-content--article" data-article-layout data-has-toc="{{ page.toc | default: 'auto' }}">
+      <div class="article-reading">
+        <div class="editorial-shell editorial-content editorial-content--article" data-article-layout data-has-toc="{% if page.toc == false %}false{% else %}{{ page.toc | default: 'auto' }}{% endif %}">
           <div class="editorial-copy editorial-copy--article" data-article-copy>
             {{ content }}
           </div>
 
-          <aside class="article-toc" data-article-toc aria-labelledby="article-toc-title">
+          <aside class="article-toc" data-article-toc aria-label="Contents" hidden>
             <div class="article-toc__inner">
-              <p class="article-toc__eyebrow">On this page</p>
-              <h2 class="article-toc__title" id="article-toc-title">Contents</h2>
-              <button class="article-toc__toggle" type="button" data-article-toc-toggle aria-expanded="true" aria-controls="article-toc-nav">
-                Hide contents
+              <div class="article-toc__header">
+                <h2 class="article-toc__title">Contents</h2>
+                <span class="article-toc__progress" data-toc-progress aria-hidden="true">0%</span>
+              </div>
+              <button class="article-toc__toggle" type="button" data-article-toc-toggle aria-expanded="false" aria-controls="article-toc-nav">
+                Open contents
               </button>
               <nav class="article-toc__nav" id="article-toc-nav" aria-label="Table of contents">
                 <ol class="article-toc__list" data-article-toc-list></ol>
@@ -43,7 +59,24 @@ layout: null
           </aside>
         </div>
 
-        <footer class="article-footer">
+        <footer class="editorial-shell article-footer">
+          {% assign article_path = page.url | url_decode %}
+          {% capture related_papers -%}
+            {% for paper in site.data.publications.items -%}
+              {% assign paper_article = paper.related_blog.url | url_decode -%}
+              {% if paper_article == article_path -%}
+                <li><a class="button-link button-link--ghost" href="{{ '/#paper-' | append: paper.id | relative_url | escape }}">{{ paper.title | escape }} <span aria-hidden="true">↗</span></a></li>
+              {% endif -%}
+            {% endfor -%}
+          {%- endcapture %}
+          {% assign related_papers = related_papers | strip %}
+          {% if related_papers != '' %}
+            <div class="article-related">
+              <h2>Related papers</h2>
+              <ul>{{ related_papers }}</ul>
+            </div>
+          {% endif %}
+
           {% assign sorted_jottings = site.jottings | sort: 'date' %}
           {% for jotting in sorted_jottings %}
             {% if jotting.url == page.url %}
@@ -80,13 +113,23 @@ layout: null
           </nav>
           {% endif %}
 
-          <div class="button-row button-row--center">
-            <a class="button-link button-link--ghost" href="{{ '/all-jottings/' | relative_url }}">All Jottings</a>
-          </div>
         </footer>
-      </article>
-    </div>
+      </div>
+    </article>
   </main>
+
+  <dialog class="figure-lightbox" id="figure-lightbox" aria-label="Figure inspector">
+    <div class="figure-lightbox__bar">
+      <p class="figure-lightbox__caption" data-lightbox-caption></p>
+      <div class="figure-lightbox__actions">
+        <button type="button" class="site-tool" data-lightbox-zoom aria-pressed="false">1× / 1.5×</button>
+        <button type="button" class="site-tool" data-lightbox-close aria-label="Close figure inspector"><kbd>Esc</kbd></button>
+      </div>
+    </div>
+    <div class="figure-lightbox__stage" data-lightbox-stage>
+      <img class="figure-lightbox__img" data-lightbox-img alt="">
+    </div>
+  </dialog>
 
   {% include site-footer.html %}
   {% include site-scripts.html %}

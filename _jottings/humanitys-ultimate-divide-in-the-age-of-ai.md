@@ -2,6 +2,11 @@
 title: "Humanity's Ultimate Divide in the Age of AI"
 date: 2026-03-16
 description: "The central question of the AI age is not how humans become more like AI, but how humans remain unlike AI."
+track: discourse
+questions: []
+preview:
+  kind: figure
+  ref: /figures/ai_divide/03_true_divide_en.png
 ---
 ## Prologue
 

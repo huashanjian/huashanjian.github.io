@@ -2,6 +2,13 @@
 title: "Diffusion Policy + RL: An Underrated Insight"
 date: 2026-03-12
 description: "Why diffusion policies fine-tuned with reinforcement learning work better than expected, through the lens of structured exploration, on-manifold search, and the geometry behind DPPO."
+track: research
+questions: [q1, q4]
+preview:
+  kind: svg_static
+  ref: dp-manifold
+instrument: dp-manifold
+math: true
 ---
 
 # Diffusion Policy + RL: An Underrated Insight
@@ -107,6 +114,8 @@ The word "manifold" here is literal. Suppose training data (human demonstrations
 This is what I mean by "structured exploration": you are still trying different possibilities, but the range of trying is implicitly constrained to "reasonable" territory. The direction of exploration is no longer random.
 
 ![Structured exploration vs. random exploration: traditional RL wanders blindly in a fog, most samples falling outside the manifold; Diffusion + RL moves along valley riverbeds, the score function pulling samples back toward the manifold](/figures/diffusion-policy-meets-rl/structured-exploration.png)
+
+{% include instrument.html id='dp-manifold' %}
 
 An analogy: traditional RL exploration is like being dropped into a fog-covered mountain range with no map and no landmarks, stumbling around blindly, spending most of the time in dead ends. Diffusion + RL exploration is more like walking along the bottom of a valley. You can still probe left and right, but the steep slopes on either side (the gradient from the score function) exert a constant pull that keeps drawing you back toward a reasonable path. You don't stray far; each probe lands in territory with a path.
 

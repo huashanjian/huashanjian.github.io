@@ -6,10 +6,16 @@
   {% assign canonical_url = canonical_path | prepend: seo_baseurl | prepend: seo_url %}
 {% endif %}
 
+{% assign is_noindex = false %}
+{% if page.noindex == true or page.url == '/404.html' %}
+  {% assign is_noindex = true %}
+{% endif %}
+
 {% assign seo_title = page.title | default: site.title %}
 {% assign seo_title = seo_title | markdownify | strip_html | strip_newlines | escape_once %}
 
 <title>{% if page.layout == 'landing' %}{{ site.title }} | Research &amp; writing{% elsif page.title %}{{ seo_title }} | {{ site.title }}{% else %}{{ site.title }}{% endif %}</title>
+<link rel="alternate" type="application/atom+xml" title="{{ site.title | escape_once }}" href="{{ '/feed.xml' | absolute_url }}">
 
 {% assign seo_description = page.description | default: page.excerpt | default: site.description %}
 {% if seo_description %}
@@ -22,13 +28,16 @@
     {% assign seo_author_twitter = seo_author.twitter %}
   {% else %}
     {% if site.data.authors and site.data.authors[seo_author] %}
-      {% assign seo_author_twitter = site.data.authors[seo_author].twitter  %}
+      {% assign seo_author_twitter = site.data.authors[seo_author].twitter %}
     {% else %}
-      {% assign seo_author_twitter = seo_author  %}
+      {% assign seo_author_twitter = seo_author %}
     {% endif %}
   {% endif %}
   {% assign seo_author_twitter = seo_author_twitter | replace: "@", "" %}
 {% endif %}
+
+{% assign twitter_handle = site.twitter.username | default: site.author.twitter | replace: "@", "" %}
+{% assign twitter_creator = seo_author_twitter | default: site.author.twitter | replace: "@", "" %}
 
 {% assign og_type = "website" %}
 {% if page.collection == "jottings" or page.date %}
@@ -40,7 +49,9 @@
 <meta property="og:title" content="{{ seo_title }}">
 <meta property="og:type" content="{{ og_type }}">
 
-{% if seo_url %}
+{% if is_noindex %}
+  <meta name="robots" content="noindex">
+{% elsif seo_url %}
   <link rel="canonical" href="{{ canonical_url }}">
   <meta property="og:url" content="{{ canonical_url }}">
 {% endif %}
@@ -64,14 +75,15 @@
   <meta property="article:modified_time" content="{{ seo_modified | date_to_xmlschema }}">
 {% endif %}
 
-{% if site.twitter.username %}
-  <meta name="twitter:site" content="@{{ site.twitter.username | replace: "@", "" }}">
+{% if twitter_handle and twitter_handle != "" %}
+  <meta name="twitter:site" content="@{{ twitter_handle }}">
   <meta name="twitter:title" content="{{ seo_title }}">
   <meta name="twitter:description" content="{{ seo_description }}">
-  <meta name="twitter:url" content="{{ canonical_url }}">
-
-  {% if seo_author_twitter %}
-    <meta name="twitter:creator" content="@{{ seo_author_twitter }}">
+  {% if canonical_url and is_noindex == false %}
+    <meta name="twitter:url" content="{{ canonical_url }}">
+  {% endif %}
+  {% if twitter_creator and twitter_creator != "" %}
+    <meta name="twitter:creator" content="@{{ twitter_creator }}">
   {% endif %}
 {% endif %}
 
@@ -95,7 +107,46 @@
   <meta name="baidu-site-verification" content="{{ site.baidu_site_verification }}" />
 {% endif %}
 
-{% if page.collection == "jottings" and canonical_url %}
+{% if page.layout == "landing" and canonical_url %}
+  {% assign same_as = "" | split: "," %}
+  {% if site.author.github and site.author.github != "" %}
+    {% assign github_url = "https://github.com/" | append: site.author.github %}
+    {% assign same_as = same_as | push: github_url %}
+  {% endif %}
+  {% if site.author.googlescholar and site.author.googlescholar != "" %}
+    {% assign same_as = same_as | push: site.author.googlescholar %}
+  {% endif %}
+  {% if twitter_handle and twitter_handle != "" %}
+    {% assign x_url = "https://x.com/" | append: twitter_handle %}
+    {% assign same_as = same_as | push: x_url %}
+  {% endif %}
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebSite",
+          "@id": {{ canonical_url | append: "#website" | jsonify }},
+          "name": {{ site.title | jsonify }},
+          "url": {{ canonical_url | jsonify }},
+          "description": {{ seo_description | jsonify }},
+          "author": {
+            "@id": {{ canonical_url | append: "#person" | jsonify }}
+          }
+        },
+        {
+          "@type": "Person",
+          "@id": {{ canonical_url | append: "#person" | jsonify }},
+          "name": "Junhua Yao",
+          "alternateName": "姚俊华",
+          "url": {{ canonical_url | jsonify }},
+          "description": {{ seo_description | jsonify }},
+          "sameAs": {{ same_as | jsonify }}
+        }
+      ]
+    }
+  </script>
+{% elsif page.collection == "jottings" and canonical_url %}
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",

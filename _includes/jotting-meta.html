@@ -1,0 +1,6 @@
+{%- assign reading_words = include.article.content | strip_html | number_of_words: 'auto' -%}
+{%- assign reading_minutes = reading_words | plus: 199 | divided_by: 200 | at_least: 1 -%}
+{%- assign article_series = include.article.series | default: include.fallback_series -%}
+<time datetime="{{ include.article.date | date: '%Y-%m-%d' }}">{{ include.article.date | date: '%Y.%m.%d' }}</time>
+<span class="reading-time">{{ reading_minutes }} min read</span>
+{% if article_series and article_series != '' %}<span class="article-series">{{ article_series | escape }}</span>{% endif %}

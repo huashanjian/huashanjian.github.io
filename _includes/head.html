@@ -6,6 +6,8 @@
 <meta name="MobileOptimized" content="320">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
+{% include head/custom.html %}
+
 <script>
   document.documentElement.className = document.documentElement.className.replace(/\bno-js\b/g, '') + ' js ';
 </script>
@@ -44,9 +46,15 @@
 <script>
   if (window.__siteLocalRoot) {
     document.write('<link rel="stylesheet" href="' + window.__siteLocalRoot + '/assets/css/main.css">');
+    {% if page.layout == 'landing' %}
+    document.write('<link rel="stylesheet" href="' + window.__siteLocalRoot + '/assets/css/home.css">');
+    {% endif %}
   }
 </script>
 <link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}">
+{% if page.layout == 'landing' %}
+<link rel="stylesheet" href="{{ '/assets/css/home.css' | relative_url }}">
+{% endif %}
 
 <meta http-equiv="cleartype" content="on">
 
@@ -54,8 +62,12 @@
 {% if page.og_image %}
   <meta property="og:image" content="{{ page.og_image | absolute_url }}">
 {% else %}
-  <meta property="og:image" content="{{ '/images/og-default.png' | absolute_url }}">
+  <meta property="og:image" content="{{ '/images/self.jpg' | absolute_url }}">
 {% endif %}
-<meta property="og:image:width" content="{{ page.og_image_width | default: 1200 }}">
-<meta property="og:image:height" content="{{ page.og_image_height | default: 630 }}">
+{% if page.og_image_width %}
+  <meta property="og:image:width" content="{{ page.og_image_width }}">
+{% endif %}
+{% if page.og_image_height %}
+  <meta property="og:image:height" content="{{ page.og_image_height }}">
+{% endif %}
 <meta name="twitter:card" content="summary_large_image">

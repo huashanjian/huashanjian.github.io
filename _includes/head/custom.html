@@ -1,43 +1,75 @@
+<meta name="theme-color" content="#eef2f6">
+<script>
+  (() => {
+    let theme = 'light';
+    try {
+      if (localStorage.getItem('site-theme') === 'dark') theme = 'dark';
+    } catch (error) {
+      if (error && error.name !== 'SecurityError') throw error;
+    }
+    const root = document.documentElement;
+    root.dataset.theme = theme;
+    const themeMeta = document.querySelector('meta[name="theme-color"]');
+    if (themeMeta) themeMeta.content = theme === 'dark' ? '#0d1322' : '#eef2f6';
+    {% if page.layout == 'landing' %}
+    {% assign portrait_cfg = site.data.home.hero.portrait %}
+    const opticReady = {% if portrait_cfg.optic_ready == true %}true{% else %}false{% endif %};
+    const bakedBase = {{ portrait_cfg.baked_base | default: '/assets/images/portrait/portrait' | relative_url | jsonify }};
+    const fallbackSrc = {{ portrait_cfg.fallback_src | default: site.data.home.hero.avatar | default: '/images/self.jpg' | relative_url | jsonify }};
+    const portraitSizes = '(min-width: 80rem) 400px, 320px';
+    const portraitTheme = theme === 'dark' ? 'ink' : 'paper';
+    const finePointer = Boolean(window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches);
+    const reducedMotion = Boolean(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+    const portraitMode = (opticReady && finePointer && !reducedMotion) ? 'dither' : 'raw';
+    let portraitSrc = fallbackSrc;
+    let portraitSrcset = '';
+    if (opticReady) {
+      if (portraitMode === 'dither') {
+        portraitSrc = `${bakedBase}-dither-${portraitTheme}-800.webp`;
+        portraitSrcset = `${bakedBase}-dither-${portraitTheme}-400.webp 400w, ${bakedBase}-dither-${portraitTheme}-800.webp 800w`;
+      } else {
+        portraitSrc = `${bakedBase}-raw-800.webp`;
+        portraitSrcset = `${bakedBase}-raw-400.webp 400w, ${bakedBase}-raw-800.webp 800w`;
+      }
+    }
+    root.dataset.portraitMode = portraitMode;
+    root.dataset.portraitTheme = portraitTheme;
+    root.dataset.portraitSrc = portraitSrc;
+    root.dataset.portraitSrcset = portraitSrcset;
+    root.dataset.portraitSizes = portraitSizes;
+    const preload = document.createElement('link');
+    preload.rel = 'preload';
+    preload.as = 'image';
+    preload.href = portraitSrc;
+    if (portraitSrcset) {
+      preload.setAttribute('imagesrcset', portraitSrcset);
+      preload.setAttribute('imagesizes', portraitSizes);
+    }
+    preload.setAttribute('fetchpriority', 'high');
+    document.head.appendChild(preload);
+    {% endif %}
+  })();
+</script>
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-{% if page.layout == "landing" %}
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;1,8..60,400;1,8..60,500&display=swap" rel="stylesheet">
-{% else %}
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-{% endif %}
-
-<script>
-  if (window.__siteLocalRoot) {
-    document.write('<link rel="apple-touch-icon" sizes="180x180" href="' + window.__siteLocalRoot + '/images/apple-touch-icon.png">');
-    document.write('<link rel="icon" type="image/png" sizes="32x32" href="' + window.__siteLocalRoot + '/images/favicon-32x32.png">');
-    document.write('<link rel="icon" type="image/png" sizes="16x16" href="' + window.__siteLocalRoot + '/images/favicon-16x16.png">');
-    document.write('<link rel="manifest" href="' + window.__siteLocalRoot + '/images/site.webmanifest">');
-    document.write('<link rel="stylesheet" href="' + window.__siteLocalRoot + '/assets/css/academicons.css">');
-  }
-</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=Manrope:wght@400;500;600&amp;family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600&amp;display=swap">
+{% assign chinese_type = '姚俊华文章资源' | append: site.data.home.hero.chinese_line | uri_escape %}
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@500;600&amp;text={{ chinese_type }}&amp;display=swap">
 
 <link rel="apple-touch-icon" sizes="180x180" href="{{ '/images/apple-touch-icon.png' | relative_url }}">
 <link rel="icon" type="image/png" sizes="32x32" href="{{ '/images/favicon-32x32.png' | relative_url }}">
 <link rel="icon" type="image/png" sizes="16x16" href="{{ '/images/favicon-16x16.png' | relative_url }}">
 <link rel="manifest" href="{{ '/images/site.webmanifest' | relative_url }}">
 
-<meta name="msapplication-TileColor" content="#000000">
-<meta name="msapplication-TileImage" content="{{ '/images/mstile-144x144.png?v=M44lzPylqQ' | relative_url }}">
-<meta name="msapplication-config" content="{{ '/images/browserconfig.xml?v=M44lzPylqQ' | relative_url }}">
-<meta name="theme-color" content="#ffffff">
-<link rel="stylesheet" href="{{ '/assets/css/academicons.css' | relative_url }}"/>
+<meta name="msapplication-TileColor" content="#eef2f6">
 
-{% unless page.layout == "landing" %}
-<script type="text/x-mathjax-config"> MathJax.Hub.Config({ TeX: { equationNumbers: { autoNumber: "all" } } }); </script>
+{% if page.math == true %}
 <script type="text/x-mathjax-config">
   MathJax.Hub.Config({
-    tex2jax: {
-      inlineMath: [ ['$','$'], ["\\(","\\)"] ],
-      processEscapes: true
-    }
+    TeX: { equationNumbers: { autoNumber: "all" } },
+    tex2jax: { inlineMath: [['$', '$'], ['\\(', '\\)']], processEscapes: true }
   });
 </script>
-<script src='https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.4/latest.js?config=TeX-MML-AM_CHTML' async></script>
-
-{% endunless %}
-<!-- end custom head snippets -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.4/latest.js?config=TeX-MML-AM_CHTML" async></script>
+{% endif %}

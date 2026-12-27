@@ -1,29 +1,24 @@
-{% assign contact = site.data.home.contact %}
-
+{% assign footer_contact = site.data.home.contact %}
 <footer class="site-footer">
   <div class="site-shell__inner site-footer__inner">
     <div class="site-footer__copy">
-      <p class="section-kicker">Contact</p>
-      <h2 class="site-footer__title">{{ contact.title }}</h2>
-      <p class="site-footer__summary">{{ contact.summary }}</p>
+      <h2 class="site-footer__title">{{ footer_contact.title | escape }}</h2>
+      <p class="site-footer__summary">{{ footer_contact.summary | escape }}</p>
+      {% assign footer_email = footer_contact.links | where: 'label', 'Email' | first %}
+      <a class="site-footer__email" href="{{ footer_email.url | escape }}">{{ footer_email.url | remove_first: 'mailto:' | escape }} <span aria-hidden="true">↗</span></a>
     </div>
 
-    <div class="site-footer__links">
-      {% for link in contact.links %}
-        {% if link.external %}
-          {% assign footer_href = link.url %}
-        {% else %}
-          {% assign footer_href = link.url | relative_url %}
-        {% endif %}
-        <a
-          class="button-link button-link--ghost"
-          href="{{ footer_href }}"
-          {% if link.external %}target="_blank" rel="noopener noreferrer"{% endif %}
-        >
-          {% include link-glyph.html url=footer_href icon_class='button-link__icon' %}
-          <span class="button-link__label">{{ link.label }}</span>
-        </a>
-      {% endfor %}
+    <div class="site-footer__profile">
+      <p class="site-footer__signature">Junhua Yao <span lang="zh-CN">姚俊华</span></p>
+      <nav class="site-footer__links" aria-label="Footer">
+        <a href="{{ '/all-jottings/' | relative_url }}">All notes <span aria-hidden="true">↗</span></a>
+        <a href="{{ '/resources/' | relative_url }}">Resources <span aria-hidden="true">↗</span></a>
+        {% for link in footer_contact.links %}
+          {% unless link.label == 'Email' %}
+            <a href="{{ link.url | escape }}">{% case link.label %}{% when 'Github' %}GitHub{% when 'Google Scholar' %}Scholar{% else %}{{ link.label | escape }}{% endcase %} <span aria-hidden="true">↗</span></a>
+          {% endunless %}
+        {% endfor %}
+      </nav>
     </div>
   </div>
 </footer>

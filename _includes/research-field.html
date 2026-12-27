@@ -1,0 +1,468 @@
+{%- assign home = site.data.home -%}
+{%- assign content = home.homepage -%}
+{%- assign rf = home.research_field -%}
+{%- assign layout_mode = rf.layout | default: 'faceted' -%}
+{%- assign rf_questions = rf.questions -%}
+{%- assign pub_items = site.data.publications.items -%}
+{%- assign sorted_jottings = site.jottings | sort: 'date' | reverse -%}
+
+{%- comment -%} Build canonical relative URL set from jottings and papers so featured_outputs never duplicate an existing essay. {%- endcomment -%}
+{%- assign seen_urls = '|' -%}
+{%- for article in sorted_jottings -%}
+  {%- assign norm_url = article.url | relative_url | url_decode | strip | downcase -%}
+  {%- assign seen_urls = seen_urls | append: norm_url | append: '|' -%}
+{%- endfor -%}
+{%- if pub_items and pub_items.size > 0 -%}
+  {%- for paper in pub_items -%}
+    {%- assign p_norm = '/#paper-' | append: paper.id | relative_url | url_decode | strip | downcase -%}
+    {%- assign seen_urls = seen_urls | append: p_norm | append: '|' -%}
+  {%- endfor -%}
+{%- endif -%}
+
+{%- assign unique_featured = '' | split: ',' -%}
+{%- assign has_mapped_slides = false -%}
+{%- for feat in home.featured_outputs -%}
+  {%- assign f_raw = feat.url | default: '' -%}
+  {%- if f_raw contains '://' -%}
+    {%- assign f_norm = f_raw | url_decode | strip | downcase -%}
+  {%- else -%}
+    {%- assign f_norm = f_raw | relative_url | url_decode | strip | downcase -%}
+  {%- endif -%}
+  {%- assign f_needle = '|' | append: f_norm | append: '|' -%}
+  {%- assign is_dup = false -%}
+  {%- if seen_urls contains f_needle -%}
+    {%- assign is_dup = true -%}
+  {%- elsif feat.jotting and feat.jotting != '' -%}
+    {%- for article in sorted_jottings -%}
+      {%- if article.path contains feat.jotting -%}
+        {%- assign is_dup = true -%}
+        {%- break -%}
+      {%- endif -%}
+    {%- endfor -%}
+  {%- endif -%}
+  {%- unless is_dup -%}
+    {%- assign unique_featured = unique_featured | push: feat -%}
+    {%- assign seen_urls = seen_urls | append: f_norm | append: '|' -%}
+    {%- if feat.questions and feat.questions.size > 0 -%}
+      {%- assign has_mapped_slides = true -%}
+    {%- endif -%}
+  {%- endunless -%}
+{%- endfor -%}
+
+{%- comment -%} Collect descending year list across mapped papers, jottings, and unique featured outputs for Matrix view. {%- endcomment -%}
+{%- assign raw_years = '' | split: ',' -%}
+{%- if pub_items and pub_items.size > 0 -%}
+  {%- for paper in pub_items -%}
+    {%- if paper.questions and paper.questions.size > 0 -%}
+      {%- assign py = paper.year | default: 0 | append: '' -%}
+      {%- unless raw_years contains py -%}{%- assign raw_years = raw_years | push: py -%}{%- endunless -%}
+    {%- endif -%}
+  {%- endfor -%}
+{%- endif -%}
+{%- for article in sorted_jottings -%}
+  {%- if article.questions and article.questions.size > 0 -%}
+    {%- assign ay = article.date | date: '%Y' -%}
+    {%- unless raw_years contains ay -%}{%- assign raw_years = raw_years | push: ay -%}{%- endunless -%}
+  {%- endif -%}
+{%- endfor -%}
+{%- for feat in unique_featured -%}
+  {%- if feat.questions and feat.questions.size > 0 -%}
+    {%- assign fy = feat.year | default: '2025' | append: '' -%}
+    {%- unless raw_years contains fy -%}{%- assign raw_years = raw_years | push: fy -%}{%- endunless -%}
+  {%- endif -%}
+{%- endfor -%}
+{%- assign sorted_years = raw_years | sort | reverse -%}
+
+<section
+  class="hp-section hp-research"
+  id="research"
+  aria-labelledby="research-title"
+  data-nav-section
+  data-research-field
+  data-research-layout="{{ layout_mode | escape }}"
+>
+  <div class="hp-shell">
+    <div class="hp-research-top">
+      <div class="hp-research-header">
+        <p class="hp-research-kicker">Research field</p>
+        <h2 class="hp-research-statement" id="research-title">{{ content.research_intro }} <span>{{ content.research_coda }}</span></h2>
+      </div>
+      <div class="rf-view-switch" role="group" aria-label="Research field view" data-rf-view-switch>
+        <span class="rf-view-switch__pill" data-segmented-pill aria-hidden="true"></span>
+        <button type="button" data-rf-view="faceted" aria-pressed="{% if layout_mode == 'matrix' %}false{% else %}true{% endif %}">Inspector</button>
+        <button type="button" data-rf-view="matrix" aria-pressed="{% if layout_mode == 'matrix' %}true{% else %}false{% endif %}">Matrix</button>
+      </div>
+    </div>
+
+    <div class="rf-view-panel" data-rf-view-panel="faceted"{% if layout_mode == 'matrix' %} hidden{% endif %}>
+      <div class="rf-fallback" data-rf-fallback>
+        {% for q in rf_questions %}
+          {% assign q_count = 0 %}
+          {% if pub_items and pub_items.size > 0 %}
+            {% for paper in pub_items %}
+              {% if paper.questions contains q.id %}{% assign q_count = q_count | plus: 1 %}{% endif %}
+            {% endfor %}
+          {% endif %}
+          {% for article in sorted_jottings %}
+            {% if article.questions contains q.id %}{% assign q_count = q_count | plus: 1 %}{% endif %}
+          {% endfor %}
+          {% for feat in unique_featured %}
+            {% if feat.questions contains q.id %}{% assign q_count = q_count | plus: 1 %}{% endif %}
+          {% endfor %}
+
+          <details
+            class="rf-group"
+            data-rf-group-id="{{ q.id | escape }}"
+            data-rf-index="{{ q.index | escape }}"
+            data-rf-label="{{ q.title | escape }}"
+            data-rf-count="{{ q_count }}"
+            {% if forloop.first %}open{% endif %}
+          >
+            <summary>
+              <span class="rf-group__index" aria-hidden="true">{{ q.index }}</span>
+              <span class="rf-group__title">{{ q.title | escape }}</span>
+              <span class="rf-group__count">
+                {% if q_count == 0 %}
+                  <span class="rf-open-ring" aria-hidden="true"></span><span>Open inquiry</span>
+                {% else %}
+                  <span class="rf-status-dot" aria-hidden="true"></span><span>{% if q_count == 1 %}1 item{% else %}{{ q_count }} items{% endif %}</span>
+                {% endif %}
+              </span>
+            </summary>
+
+            <div class="rf-panel-source" data-rf-panel-source>
+              <p class="rf-question-copy">{{ q.question | escape }}</p>
+
+              {% if q_count == 0 %}
+                <div class="rf-open-inquiry">
+                  <p class="rf-open-inquiry__note">{{ q.open_inquiry_note | default: 'Currently collecting benchmark failure modes and problem-formulation case studies before publishing a first note.' | escape }}</p>
+                  {% if q.sub_questions and q.sub_questions.size > 0 %}
+                    <ul class="rf-open-inquiry__questions">
+                      {% for sq in q.sub_questions %}
+                        <li>{{ sq | escape }}</li>
+                      {% endfor %}
+                    </ul>
+                  {% endif %}
+                </div>
+              {% else %}
+                <ul class="rf-item-list">
+                  {% if pub_items and pub_items.size > 0 %}
+                    {% for paper in pub_items %}
+                      {% if paper.questions contains q.id %}
+                        <li class="rf-item">
+                          <div class="rf-item__meta">
+                            <span>Paper</span>
+                            {% if paper.year %}<span>{{ paper.year }}</span>{% endif %}
+                            {% if paper.venue and paper.venue != '' %}<span>{{ paper.venue | escape }}</span>{% endif %}
+                          </div>
+                          <a class="rf-item__link-row" href="{{ '/#paper-' | append: paper.id | relative_url | escape }}">
+                            <span class="rf-item__title">{{ paper.title | escape }}</span>
+                            <span class="rf-item__arrow" aria-hidden="true">→</span>
+                          </a>
+                          {% if paper.preview.kind == 'figure' and paper.preview.ref %}
+                            <div class="rf-preview rf-preview--figure">
+                              <img class="rf-lazy-img" data-lazy-src="{{ paper.preview.ref | relative_url | escape }}" alt="{{ paper.title | escape }}" decoding="async">
+                              <noscript><img src="{{ paper.preview.ref | relative_url | escape }}" alt="{{ paper.title | escape }}"></noscript>
+                            </div>
+                          {% endif %}
+                          <p class="rf-item__summary">{% if paper.preview.kind == 'excerpt' and paper.preview.ref %}{{ paper.preview.ref | strip | escape }}{% else %}{{ paper.tldr | default: paper.description | strip | escape }}{% endif %}</p>
+                        </li>
+                      {% endif %}
+                    {% endfor %}
+                  {% endif %}
+
+                  {% for article in sorted_jottings %}
+                    {% if article.questions contains q.id %}
+                      {% capture summary %}{% include jotting-summary.html article=article %}{% endcapture %}
+                      <li class="rf-item">
+                        <div class="rf-item__meta">
+                          <span>Essay</span>
+                          <span>{{ article.date | date: '%Y.%m' }}</span>
+                        </div>
+                        <a class="rf-item__link-row" href="{{ article.url | relative_url }}">
+                          <span class="rf-item__title">{{ article.title | escape }}</span>
+                          <span class="rf-item__arrow" aria-hidden="true">→</span>
+                        </a>
+                        {% if article.preview.kind == 'figure' and article.preview.ref %}
+                          <div class="rf-preview rf-preview--figure">
+                            <img class="rf-lazy-img" data-lazy-src="{{ article.preview.ref | relative_url | escape }}" alt="{{ article.title | escape }}" decoding="async">
+                            <noscript><img src="{{ article.preview.ref | relative_url | escape }}" alt="{{ article.title | escape }}"></noscript>
+                          </div>
+                        {% endif %}
+                        <p class="rf-item__summary">{% if article.preview.kind == 'excerpt' and article.preview.ref %}{{ article.preview.ref | strip | escape }}{% else %}{{ article.description | default: summary | strip | escape }}{% endif %}</p>
+                      </li>
+                    {% endif %}
+                  {% endfor %}
+
+                  {% for feat in unique_featured %}
+                    {% if feat.questions contains q.id %}
+                      {% assign f_external = false %}
+                      {% assign f_href = feat.url %}
+                      {% if feat.url contains '://' %}
+                        {% assign f_external = true %}
+                      {% else %}
+                        {% assign f_href = feat.url | relative_url %}
+                      {% endif %}
+                      <li class="rf-item">
+                        <div class="rf-item__meta">
+                          <span>{{ feat.type | escape }}</span>
+                          {% if feat.status %}<span>{{ feat.status | escape }}</span>{% endif %}
+                        </div>
+                        <a class="rf-item__link-row" href="{{ f_href | escape }}"{% if f_external %} target="_blank" rel="noopener noreferrer"{% endif %}>
+                          <span class="rf-item__title">{{ feat.title | escape }}</span>
+                          <span class="rf-item__arrow" aria-hidden="true">{% if f_external %}↗{% else %}→{% endif %}</span>
+                        </a>
+                        {% if feat.preview.kind == 'figure' and feat.preview.ref %}
+                          <div class="rf-preview rf-preview--figure">
+                            <img class="rf-lazy-img" data-lazy-src="{{ feat.preview.ref | relative_url | escape }}" alt="{{ feat.title | escape }}" decoding="async">
+                            <noscript><img src="{{ feat.preview.ref | relative_url | escape }}" alt="{{ feat.title | escape }}"></noscript>
+                          </div>
+                        {% endif %}
+                        <p class="rf-item__summary">{% if feat.preview.kind == 'excerpt' and feat.preview.ref %}{{ feat.preview.ref | strip | escape }}{% else %}{{ feat.homepage_description | default: feat.description | strip | escape }}{% endif %}</p>
+                      </li>
+                    {% endif %}
+                  {% endfor %}
+                </ul>
+              {% endif %}
+            </div>
+          </details>
+        {% endfor %}
+
+        {%- assign pp_count = 0 -%}
+        {%- for article in sorted_jottings -%}
+          {%- unless article.questions and article.questions.size > 0 -%}{%- assign pp_count = pp_count | plus: 1 -%}{%- endunless -%}
+        {%- endfor -%}
+        {%- for feat in unique_featured -%}
+          {%- unless feat.questions and feat.questions.size > 0 -%}{%- assign pp_count = pp_count | plus: 1 -%}{%- endunless -%}
+        {%- endfor -%}
+
+        <details
+          class="rf-group"
+          data-rf-group-id="practice-perspectives"
+          data-rf-index="—"
+          data-rf-label="Practice &amp; Perspectives"
+          data-rf-count="{{ pp_count }}"
+        >
+          <summary>
+            <span class="rf-group__index" aria-hidden="true">—</span>
+            <span class="rf-group__title">Practice &amp; Perspectives</span>
+            <span class="rf-group__count">
+              <span class="rf-status-dot" aria-hidden="true"></span><span>{% if pp_count == 1 %}1 item{% else %}{{ pp_count }} items{% endif %}</span>
+            </span>
+          </summary>
+
+          <div class="rf-panel-source" data-rf-panel-source>
+            <p class="rf-question-copy">Notes on research craft, human judgment in the AI era, open AI education, and personal study workflows.</p>
+            <ul class="rf-item-list">
+              {% for article in sorted_jottings %}
+                {% unless article.questions and article.questions.size > 0 %}
+                  {% capture summary %}{% include jotting-summary.html article=article %}{% endcapture %}
+                  <li class="rf-item">
+                    <div class="rf-item__meta">
+                      <span>{{ article.track | default: 'discourse' | capitalize }}</span>
+                      <span>{{ article.date | date: '%Y.%m' }}</span>
+                    </div>
+                    <a class="rf-item__link-row" href="{{ article.url | relative_url }}">
+                      <span class="rf-item__title">{{ article.title | escape }}</span>
+                      <span class="rf-item__arrow" aria-hidden="true">→</span>
+                    </a>
+                    {% if article.preview.kind == 'figure' and article.preview.ref %}
+                      <div class="rf-preview rf-preview--figure">
+                        <img class="rf-lazy-img" data-lazy-src="{{ article.preview.ref | relative_url | escape }}" alt="{{ article.title | escape }}" decoding="async">
+                        <noscript><img src="{{ article.preview.ref | relative_url | escape }}" alt="{{ article.title | escape }}"></noscript>
+                      </div>
+                    {% endif %}
+                    <p class="rf-item__summary">{% if article.preview.kind == 'excerpt' and article.preview.ref %}{{ article.preview.ref | strip | escape }}{% else %}{{ article.description | default: summary | strip | escape }}{% endif %}</p>
+                  </li>
+                {% endunless %}
+              {% endfor %}
+
+              {% for feat in unique_featured %}
+                {% unless feat.questions and feat.questions.size > 0 %}
+                  {% assign f_external = false %}
+                  {% assign f_href = feat.url %}
+                  {% if feat.url contains '://' %}
+                    {% assign f_external = true %}
+                  {% else %}
+                    {% assign f_href = feat.url | relative_url %}
+                  {% endif %}
+                  <li class="rf-item">
+                    <div class="rf-item__meta">
+                      <span>{{ feat.track | default: 'practice' | capitalize }}</span>
+                      <span>{{ feat.type | escape }}</span>
+                      {% if feat.status %}<span>{{ feat.status | escape }}</span>{% endif %}
+                    </div>
+                    <a class="rf-item__link-row" href="{{ f_href | escape }}"{% if f_external %} target="_blank" rel="noopener noreferrer"{% endif %}>
+                      <span class="rf-item__title">{{ feat.title | escape }}</span>
+                      <span class="rf-item__arrow" aria-hidden="true">{% if f_external %}↗{% else %}→{% endif %}</span>
+                    </a>
+                    {% if feat.preview.kind == 'figure' and feat.preview.ref %}
+                      <div class="rf-preview rf-preview--figure">
+                        <img class="rf-lazy-img" data-lazy-src="{{ feat.preview.ref | relative_url | escape }}" alt="{{ feat.title | escape }}" decoding="async">
+                        <noscript><img src="{{ feat.preview.ref | relative_url | escape }}" alt="{{ feat.title | escape }}"></noscript>
+                      </div>
+                    {% endif %}
+                    <p class="rf-item__summary">{% if feat.preview.kind == 'excerpt' and feat.preview.ref %}{{ feat.preview.ref | strip | escape }}{% else %}{{ feat.homepage_description | default: feat.description | strip | escape }}{% endif %}</p>
+                  </li>
+                {% endunless %}
+              {% endfor %}
+            </ul>
+          </div>
+        </details>
+      </div>
+      <div class="rf-interactive" data-rf-interactive hidden></div>
+    </div>
+
+    <div class="rf-view-panel" data-rf-view-panel="matrix"{% unless layout_mode == 'matrix' %} hidden{% endunless %}>
+      <div class="rf-filters" role="group" aria-label="Filter research outputs">
+        <button type="button" data-rf-filter="all" aria-pressed="true">All</button>
+        {% if pub_items and pub_items.size > 0 %}
+          <button type="button" data-rf-filter="paper" aria-pressed="false">Papers</button>
+        {% endif %}
+        <button type="button" data-rf-filter="essay" aria-pressed="false">Essays</button>
+        {% if has_mapped_slides %}
+          <button type="button" data-rf-filter="slide" aria-pressed="false">Slides</button>
+        {% endif %}
+      </div>
+      <p class="visually-hidden" aria-live="polite" data-rf-status></p>
+
+      <table class="rf-matrix-table">
+        <caption class="visually-hidden">Research outputs mapped to core research questions</caption>
+        <thead>
+          <tr>
+            <th scope="col">Output</th>
+            {% for q in rf_questions %}
+              <th scope="col">{{ q.index }} · {{ q.title | escape }}</th>
+            {% endfor %}
+          </tr>
+        </thead>
+        <tbody>
+          {% for y in sorted_years %}
+            {% if pub_items and pub_items.size > 0 %}
+              {% for paper in pub_items %}
+                {% assign py = paper.year | default: 0 | append: '' %}
+                {% if py == y and paper.questions and paper.questions.size > 0 %}
+                  <tr data-rf-kind="paper">
+                    <th scope="row">
+                      <a href="{{ '/#paper-' | append: paper.id | relative_url | escape }}">{{ paper.title | escape }}</a>
+                      <div class="rf-item__meta"><span>Paper</span><span>{{ paper.year }}</span>{% if paper.venue and paper.venue != '' %}<span>{{ paper.venue | escape }}</span>{% endif %}</div>
+                    </th>
+                    {% for q in rf_questions %}
+                      <td data-col-label="{{ q.index }} {{ q.title | escape }}">
+                        {% if paper.questions contains q.id %}
+                          <span class="rf-status-dot" aria-hidden="true"></span>
+                          <span class="visually-hidden">Mapped to {{ q.index }} {{ q.title | escape }}</span>
+                        {% else %}
+                          <span class="rf-status-ring" aria-hidden="true"></span>
+                          <span class="visually-hidden">Not mapped to {{ q.index }} {{ q.title | escape }}</span>
+                        {% endif %}
+                      </td>
+                    {% endfor %}
+                  </tr>
+                {% endif %}
+              {% endfor %}
+            {% endif %}
+
+            {% for article in sorted_jottings %}
+              {% assign ay = article.date | date: '%Y' %}
+              {% if ay == y and article.questions and article.questions.size > 0 %}
+                <tr data-rf-kind="essay">
+                  <th scope="row">
+                    <a href="{{ article.url | relative_url }}">{{ article.title | escape }}</a>
+                    <div class="rf-item__meta"><span>Essay</span><span>{{ article.date | date: '%Y.%m' }}</span></div>
+                  </th>
+                  {% for q in rf_questions %}
+                    <td data-col-label="{{ q.index }} {{ q.title | escape }}">
+                      {% if article.questions contains q.id %}
+                        <span class="rf-status-dot" aria-hidden="true"></span>
+                        <span class="visually-hidden">Mapped to {{ q.index }} {{ q.title | escape }}</span>
+                      {% else %}
+                        <span class="rf-status-ring" aria-hidden="true"></span>
+                        <span class="visually-hidden">Not mapped to {{ q.index }} {{ q.title | escape }}</span>
+                      {% endif %}
+                    </td>
+                  {% endfor %}
+                </tr>
+              {% endif %}
+            {% endfor %}
+
+            {% for feat in unique_featured %}
+              {% assign fy = feat.year | default: '2025' | append: '' %}
+              {% if fy == y and feat.questions and feat.questions.size > 0 %}
+                {% assign f_external = false %}
+                {% assign f_href = feat.url %}
+                {% if feat.url contains '://' %}
+                  {% assign f_external = true %}
+                {% else %}
+                  {% assign f_href = feat.url | relative_url %}
+                {% endif %}
+                <tr data-rf-kind="slide">
+                  <th scope="row">
+                    <a href="{{ f_href | escape }}"{% if f_external %} target="_blank" rel="noopener noreferrer"{% endif %}>{{ feat.title | escape }}</a>
+                    <div class="rf-item__meta"><span>{{ feat.type | escape }}</span>{% if feat.status %}<span>{{ feat.status | escape }}</span>{% endif %}</div>
+                  </th>
+                  {% for q in rf_questions %}
+                    <td data-col-label="{{ q.index }} {{ q.title | escape }}">
+                      {% if feat.questions contains q.id %}
+                        <span class="rf-status-dot" aria-hidden="true"></span>
+                        <span class="visually-hidden">Mapped to {{ q.index }} {{ q.title | escape }}</span>
+                      {% else %}
+                        <span class="rf-status-ring" aria-hidden="true"></span>
+                        <span class="visually-hidden">Not mapped to {{ q.index }} {{ q.title | escape }}</span>
+                      {% endif %}
+                    </td>
+                  {% endfor %}
+                </tr>
+              {% endif %}
+            {% endfor %}
+          {% endfor %}
+        </tbody>
+      </table>
+
+      <div class="rf-other-tracks">
+        <h3>Practice &amp; Perspectives</h3>
+        <ul class="rf-item-list">
+          {% for article in sorted_jottings %}
+            {% unless article.questions and article.questions.size > 0 %}
+              {% capture summary %}{% include jotting-summary.html article=article %}{% endcapture %}
+              <li class="rf-item">
+                <div class="rf-item__meta">
+                  <span>{{ article.track | default: 'discourse' | capitalize }}</span>
+                  <span>{{ article.date | date: '%Y.%m' }}</span>
+                </div>
+                <a class="rf-item__link-row" href="{{ article.url | relative_url }}">
+                  <span class="rf-item__title">{{ article.title | escape }}</span>
+                  <span class="rf-item__arrow" aria-hidden="true">→</span>
+                </a>
+                <p class="rf-item__summary">{% if article.preview.kind == 'excerpt' and article.preview.ref %}{{ article.preview.ref | strip | escape }}{% else %}{{ article.description | default: summary | strip | escape }}{% endif %}</p>
+              </li>
+            {% endunless %}
+          {% endfor %}
+          {% for feat in unique_featured %}
+            {% unless feat.questions and feat.questions.size > 0 %}
+              {% assign f_external = false %}
+              {% assign f_href = feat.url %}
+              {% if feat.url contains '://' %}
+                {% assign f_external = true %}
+              {% else %}
+                {% assign f_href = feat.url | relative_url %}
+              {% endif %}
+              <li class="rf-item">
+                <div class="rf-item__meta">
+                  <span>{{ feat.track | default: 'practice' | capitalize }}</span>
+                  <span>{{ feat.type | escape }}</span>
+                  {% if feat.status %}<span>{{ feat.status | escape }}</span>{% endif %}
+                </div>
+                <a class="rf-item__link-row" href="{{ f_href | escape }}"{% if f_external %} target="_blank" rel="noopener noreferrer"{% endif %}>
+                  <span class="rf-item__title">{{ feat.title | escape }}</span>
+                  <span class="rf-item__arrow" aria-hidden="true">{% if f_external %}↗{% else %}→{% endif %}</span>
+                </a>
+                <p class="rf-item__summary">{% if feat.preview.kind == 'excerpt' and feat.preview.ref %}{{ feat.preview.ref | strip | escape }}{% else %}{{ feat.homepage_description | default: feat.description | strip | escape }}{% endif %}</p>
+              </li>
+            {% endunless %}
+          {% endfor %}
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,86 @@
+{%- assign portrait = site.data.home.hero.portrait -%}
+{%- assign optic_ready = false -%}
+{%- if portrait.optic_ready == true -%}{%- assign optic_ready = true -%}{%- endif -%}
+{%- assign baked_base = portrait.baked_base | default: '/assets/images/portrait/portrait' | relative_url -%}
+{%- assign fallback_src = portrait.fallback_src | default: site.data.home.hero.avatar | default: '/images/self.jpg' | relative_url -%}
+{%- assign portrait_alt = portrait.alt | default: site.data.home.hero.avatar_alt | default: 'Portrait of Junhua Yao' -%}
+<div
+  class="portrait-optic"
+  data-portrait-optic
+  data-optic-ready="{% if optic_ready %}true{% else %}false{% endif %}"
+  data-baked-base="{{ baked_base | escape }}"
+  data-fallback-src="{{ fallback_src | escape }}"
+>
+  <div class="portrait-frame" data-portrait-frame>
+    <span class="portrait-frame__corner portrait-frame__corner--tl" aria-hidden="true"></span>
+    <span class="portrait-frame__corner portrait-frame__corner--tr" aria-hidden="true"></span>
+    <span class="portrait-frame__corner portrait-frame__corner--bl" aria-hidden="true"></span>
+    <span class="portrait-frame__corner portrait-frame__corner--br" aria-hidden="true"></span>
+    <div class="portrait-stage" data-portrait-stage></div>
+    <script>
+      (() => {
+        const script = document.currentScript;
+        const stage = script && script.previousElementSibling;
+        if (!stage || !stage.hasAttribute('data-portrait-stage')) return;
+        const ds = document.documentElement.dataset;
+        const img = document.createElement('img');
+        img.className = 'portrait-base';
+        img.setAttribute('data-portrait-base', '');
+        img.width = 400;
+        img.height = 500;
+        img.setAttribute('fetchpriority', 'high');
+        img.decoding = 'async';
+        img.alt = {{ portrait_alt | jsonify }};
+        if (ds.portraitSrcset) {
+          img.srcset = ds.portraitSrcset;
+          img.sizes = ds.portraitSizes || '(min-width: 80rem) 400px, 320px';
+        }
+        img.src = ds.portraitSrc || {{ fallback_src | jsonify }};
+        stage.appendChild(img);
+      })();
+    </script>
+    <noscript>
+      <picture>
+        <img
+          class="portrait-base"
+          src="{{ fallback_src | escape }}"
+          alt="{{ portrait_alt | escape }}"
+          width="400"
+          height="500"
+          fetchpriority="high"
+        >
+      </picture>
+    </noscript>
+    {% if optic_ready %}
+      <div class="portrait-lens" data-portrait-lens aria-hidden="true">
+        <picture class="portrait-lens__picture">
+          <source
+            type="image/webp"
+            data-srcset="{{ baked_base | escape }}-raw-400.webp 400w, {{ baked_base | escape }}-raw-800.webp 800w"
+            data-sizes="(min-width: 80rem) 400px, 320px"
+          >
+          <img
+            class="portrait-lens__raw"
+            data-portrait-lens-raw
+            data-src="{{ baked_base | escape }}-raw-800.jpg"
+            alt=""
+            width="400"
+            height="500"
+            decoding="async"
+          >
+        </picture>
+        <svg class="portrait-lens__reticle" viewBox="0 0 168 168" aria-hidden="true" focusable="false"><path d="M84 1v6M84 161v6M1 84h6M161 84h6" stroke="currentColor" stroke-width="1"/></svg>
+      </div>
+    {% endif %}
+  </div>
+  {% if optic_ready %}
+    <p class="portrait-telemetry" data-portrait-telemetry aria-hidden="true">Hover or click to inspect</p>
+    <button type="button" class="portrait-lock-btn" data-portrait-lock aria-pressed="false" hidden>Lock lens</button>
+    <div class="portrait-controls" role="radiogroup" aria-label="Portrait rendering mode" data-portrait-controls>
+      <span class="portrait-controls__pill" data-segmented-pill aria-hidden="true"></span>
+      <button type="button" role="radio" class="portrait-mode-btn" data-portrait-mode="photo" aria-checked="false" tabindex="-1">Photo</button>
+      <button type="button" role="radio" class="portrait-mode-btn" data-portrait-mode="dither" aria-checked="true" tabindex="0">Dither</button>
+      <button type="button" role="radio" class="portrait-mode-btn" data-portrait-mode="ascii" aria-checked="false" tabindex="-1">ASCII</button>
+    </div>
+  {% endif %}
+</div>

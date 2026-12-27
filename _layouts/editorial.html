@@ -2,18 +2,23 @@
 <html lang="en" class="no-js">
   <head>
     {% include head.html %}
-    {% include head/custom.html %}
   </head>
 
   <body class="page-shell page-shell--editorial">
     {% include site-header.html %}
 
-    <main class="editorial-page">
+    <main id="main-content" class="editorial-page">
       <div class="editorial-shell">
         <header class="editorial-hero">
-          {% if page.kicker %}<p class="section-kicker">{{ page.kicker }}</p>{% endif %}
-          <h1 class="section-title">{{ page.title }}</h1>
-          {% if page.lede %}<p class="section-lede">{{ page.lede }}</p>{% endif %}
+          <div>
+            {% if page.kicker %}<p class="section-kicker">{{ page.kicker | escape }}</p>{% endif %}
+            {% if page.title_zh %}
+              <h1 class="section-title"><span>{{ page.title | escape }}</span><span class="section-title__translation" lang="zh-CN">{{ page.title_zh | escape }}</span></h1>
+            {% else %}
+              <h1 class="section-title">{{ page.title | escape }}</h1>
+            {% endif %}
+            {% if page.lede %}<p class="section-lede">{{ page.lede | escape }}</p>{% endif %}
+          </div>
         </header>
 
         <section class="editorial-content">

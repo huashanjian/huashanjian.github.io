@@ -1,0 +1,12 @@
+{%- if include.article.description and include.article.description != '' -%}
+  {{- include.article.description | markdownify | strip_html | normalize_whitespace -}}
+{%- elsif include.article.path contains 'cs-learning-workflow' -%}
+  {{- site.data.home.homepage.workflow_summary -}}
+{%- else -%}
+  {%- assign musings = site.data.home.featured_outputs | where: 'id', 'world-model-musings' | first -%}
+  {%- if include.article.path contains musings.jotting -%}
+    {{- musings.homepage_description -}}
+  {%- else -%}
+    {{- include.article.excerpt | markdownify | strip_html | normalize_whitespace -}}
+  {%- endif -%}
+{%- endif -%}

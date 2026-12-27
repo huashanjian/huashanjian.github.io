@@ -1,6 +1,12 @@
 ---
 title: "World Models Musing 1: On the Origins of Thought and the Three Great Schools"
 date: 2025-09-13
+track: research
+questions: [q1, q2]
+preview:
+  kind: svg_static
+  ref: wm-rollout
+instrument: wm-rollout
 ---
 
 # **World Models: On the Origins of Thought and the Three Great Schools**
@@ -68,6 +74,8 @@ Led by **Yann LeCun** and **Meta AI**, this school criticizes the pixel-faithful
  _Motto: “Stand on the shoulders of giants. Don’t reinvent wheels.”_
 
 Straddling the extremes, this school finds a middle path. Instead of learning everything from scratch or modeling pixels directly, they **decouple perception from dynamics**. Pretrained visual encoders (like **DINOv2**) serve as frozen backbones, and the focus shifts to learning dynamics within these high-quality feature spaces. Projects like **DINO-world** and **DINO-WM** exemplify this route. It’s the engineer’s approach: buy the best engine, and focus on building the rest of the car.
+
+{% include instrument.html id='wm-rollout' %}
 
 ---
 

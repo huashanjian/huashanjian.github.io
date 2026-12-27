@@ -1,238 +1,118 @@
 ---
-name: "Junhua Yao · 个人学术网站"
-description: "以文字、真实照片和点阵几何呈现个人研究与教学材料。"
-colors:
-  ink: "#193b36"
-  accent: "#a33b28"
-  paper: "#f5f6f0"
-  muted: "#52655e"
-  rule: "#c9d2c8"
-  celadon: "#e4ece5"
-  diffusion-surface: "#edf0e9"
-  curriculum-surface: "#e3e8bb"
-  action-hover: "#2d5447"
-  research-text: "#405f53"
-  research-rule: "#b1c3b5"
-  inverse-muted: "#c9d8cb"
-  inverse-hover: "#e4e9bf"
-  scrollbar: "#84998c"
-  cover-copper: "#b27454"
-typography:
-  display:
-    fontFamily: '"Source Serif 4", "Noto Serif CJK SC", "Songti SC", "SimSun", Georgia, serif'
-    fontSize: "96px"
-    fontWeight: 400
-    lineHeight: "1.05"
-    letterSpacing: "-.04em"
-  featured-title:
-    fontFamily: '"Source Serif 4", "Noto Serif CJK SC", "Songti SC", "SimSun", Georgia, serif'
-    fontSize: "56px"
-    fontWeight: 400
-    lineHeight: "1.05"
-    letterSpacing: "-.035em"
-  headline:
-    fontFamily: '"Source Serif 4", "Noto Serif CJK SC", "Songti SC", "SimSun", Georgia, serif'
-    fontSize: "56px"
-    fontWeight: 400
-    lineHeight: "1.1"
-    letterSpacing: "-.03em"
-  title:
-    fontFamily: '"Source Serif 4", "Noto Serif CJK SC", "Songti SC", "SimSun", Georgia, serif'
-    fontSize: "36px"
-    fontWeight: 400
-    lineHeight: "40px"
-    letterSpacing: "-.025em"
-  body:
-    fontFamily: '"Manrope", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif'
-    fontSize: "16px"
-    fontWeight: 400
-    lineHeight: "24px"
-  intro:
-    fontFamily: '"Manrope", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif'
-    fontSize: "18px"
-    fontWeight: 400
-    lineHeight: "28px"
-  label:
-    fontFamily: '"Manrope", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif'
-    fontSize: "14px"
-    fontWeight: 500
-    lineHeight: "20px"
-  action:
-    fontFamily: '"Manrope", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif'
-    fontSize: "14px"
-    fontWeight: 600
-    lineHeight: "24px"
-spacing:
-  space-8: "8px"
-  space-12: "12px"
-  space-16: "16px"
-  space-24: "24px"
-  space-32: "32px"
-  space-40: "40px"
-  space-48: "48px"
-  space-64: "64px"
-  space-80: "80px"
-components:
-  primary-link:
-    backgroundColor: "{colors.ink}"
-    textColor: "{colors.paper}"
-    typography: "{typography.action}"
-    padding: "10px 16px"
-  primary-link-hover:
-    backgroundColor: "{colors.action-hover}"
-    textColor: "{colors.paper}"
-  section-navigation:
-    textColor: "{colors.muted}"
-    typography: "{typography.label}"
-  section-navigation-current:
-    textColor: "{colors.ink}"
-  world-model-cover:
-    backgroundColor: "{colors.celadon}"
-    width: "100%"
-  diffusion-cover:
-    backgroundColor: "{colors.diffusion-surface}"
-    width: "100%"
-  curriculum-cover:
-    backgroundColor: "{colors.curriculum-surface}"
-    width: "100%"
+tokens:
+  colors:
+    primary: "#2449db"
+    secondary: "#141b2d"
+    accent: "#2449db"
+  typography:
+    serif: "Source Serif 4"
+    body: "Manrope"
+    mono: "IBM Plex Mono"
+  spacing:
+    base: 4
 ---
 
-# Design System: Junhua Yao
+# 光学观测台 / 采样视场（Optical Field）
 
-## Overview
+## 色彩与表面
 
-**Creative North Star: "个人研究笔记"**
+| 变量 | Paper | Paper 对比度 | Ink | Ink 对比度 | 用途 |
+| --- | --- | --- | --- | --- | --- |
+| `--paper` | `#eef2f6` | 基准底色 | `#0d1322` | 基准底色 | 首页、外壳与浏览器主题色 |
+| `--reading-paper` | `#f8f9fb` | 阅读页底色 | `#111829` | 阅读页底色 | 文章正文与检查器底面 |
+| `--surface` | `#e2e8f0` | 次级底面 | `#162038` | 次级底面 | 卡片、代码底与搜索框底面 |
+| `--surface-strong` | `#d5deea` | 强化底面 | `#1e2b4a` | 强化底面 | 控件悬停与激活态底面 |
+| `--ink` | `#141b2d` | `15.25:1` / `16.28:1` | `#edf1f8` | `16.36:1` / `15.62:1` | 主标题与正文（`≥ 4.5:1`） |
+| `--muted` | `#44516a` | `7.10:1`（`--paper`） | `#9aa8c4` | `7.74:1`（`--paper`） | 元信息、时间与图注（`≥ 4.5:1`） |
+| `--accent` | `#2449db` | `6.12:1`（`--paper`） | `#7d9bff` | `7.06:1`（`--paper`） | 链接、焦点框与活跃刻度（`≥ 4.5:1`） |
+| `--accent-hover` | `#1b39b2` | `8.21:1`（`--paper`） | `#a1b8ff` | `9.54:1`（`--paper`） | 精确指针悬停反馈（`≥ 4.5:1`） |
+| `--on-accent` | `#f8f9fb` | `6.53:1`（`--accent`） | `#0d1322` | `7.06:1`（`--accent`） | 强调底色反白文字（`≥ 4.5:1`） |
+| `--border-ui` | `#68768f` | `4.08:1`（`--paper`） | `#6b7da3` | `4.49:1`（`--paper`） | 按钮边框、单选框与状态刻度（全表面 `≥ 3:1`） |
+| `--rule` | `#c2cddc` | 装饰分割线 | `#253352` | 装饰分割线 | `1px` 非交互版面细线 |
+| `--stage-dark` | `#141b2d` | 页脚底色 | `#070b14` | 页脚底色 | `.site-footer` 深色封底 |
+| `--stage-ink` | `#eef2f8` | `15.27:1` | `#eef2f8` | `17.52:1` | 页脚主文字（`≥ 4.5:1`） |
+| `--stage-muted` | `#9aa7bf` | `7.07:1` | `#9aa7bf` | `8.11:1` | 页脚辅助文字（`≥ 4.5:1`） |
+| `--stage-accent` | `#7a98ff` | `6.34:1` | `#7a98ff` | `7.28:1` | 页脚强调链接与焦点（`≥ 4.5:1`） |
+| `--stage-rule` | `rgb(232 237 242 / .18)` | 装饰细线 | `rgb(232 237 242 / .18)` | 装饰细线 | 页脚非交互分隔线 |
 
-首页以冷白纸色、深绿墨色和衬线标题组织个人介绍、研究文字与教学材料。真实照片保留 4:5 裁切框与既有取景；作品封面以精确的点阵几何呈现文章中的状态预测、去噪和课程名称。
+Paper 为默认主题。页头内联脚本在样式加载前读取 `site-theme`，同步写入 `html[data-theme]` 与 `theme-color`。主题切换派发 `site:themechange` 事件，驱动肖像双主题预烘焙图源与活图解配色同步更新。
 
-文字与图像共同形成个人研究笔记的气质。页面以留白、字号差别和浅色区域分开内容，正文始终可见。此文件记录当前源码中的视觉约定；产品事实与身份约束见 [PRODUCT.md](PRODUCT.md)。
+## 字体
 
-**Key Characteristics:**
+全站收敛为三套字体角色：
 
-- 冷白背景、深绿文字与少量朱红强调。
-- Source Serif 4 标题搭配 Manrope 正文。
-- 真实肖像、错落的作品版面与点阵封面。
-- 细线导航状态、清楚的文字链接和少量悬停动作。
+| 角色 | CSS 变量 | 字体族与加载范围 | 用途 |
+| --- | --- | --- | --- |
+| 编辑衬线 | `--font-serif` | `"Source Serif 4", "Noto Serif SC", "Songti SC", Georgia, serif` | 英文显示标题、首屏署名、文章主标题、页尾落款、归档与资源页中文副标题及固定格言；`Noto Serif SC` 静态子集覆盖「姚俊华」「文章」「资源」与固定格言 |
+| 界面无衬线 | `--font-body` | `"Manrope", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif` | 正文叙述、导航链接、按钮标签、研究问题说明与中文常规界面文字（`18px` 以下字重 `≥ 400`） |
+| 等宽刻度 | `--font-mono` | `"IBM Plex Mono", "SFMono-Regular", Consolas, monospace` | 日期、编号刻度（`01`–`04`）、活图解读数、代码块、命令面板快捷键与 BibTeX，全局启用 `tabular-nums` |
 
-### 实现入口
+## 顶部光学标尺栏与命令面板
 
-| 对象 | 维护入口 |
+首页与所有内页共用同一 `3.5rem`（`56px`）`position: sticky; top: 0` 顶栏，桌面宽屏外缘配 `6px` 十字准星刻度装饰。首页首屏顶栏透明融入视场，滚动离开首屏或键盘聚焦进入时仅过渡背景色与 `1px` 底线，零位移、零 CLS。
+
+- 左槽：双语署名 `Junhua Yao` / `姚俊华`。
+- 中槽：桌面端主导航（`≥ 48rem` 可见）；`Papers` 仅在 `_data/publications.yml` 非空时显示。
+- 右槽：`Search`（打开命令面板，快捷键 `/`、`⌘K`、`Ctrl+K`，支持即时筛选文章、资源与站点快捷指令）与 `Paper / Ink`（`aria-pressed`）独立按钮；窄屏（`< 48rem`）显示原生 `<details>/<summary>` `Menu` 抽屉，与桌面主导航在非激活断点互斥隐藏，无 JavaScript 时同样可用。
+
+## 肖像光学观测台与离线预烘焙
+
+肖像通过本地脚本 `scripts/bake_portrait.py` 确定性裁切为 `4:5` 竖幅并生成 12 个像素 `1:1` 重合的静态文件，存放于 `assets/images/portrait/`：
+
+- 原照：`portrait-raw-{400,800}.webp` 与 `.jpg` 回退；
+- Atkinson 1-bit Dither 双主题无损 WebP：`portrait-dither-{paper,ink}-{400,800}.webp`（Paper 与 Ink 独立影调曲线）；
+- 密度校准等宽符号光栅化 ASCII 双主题无损 WebP：`portrait-ascii-{paper,ink}-{400,800}.webp`（`50×40` 网格、4 级调色板）。
+
+首页头部防闪烁脚本结合 `site-theme`、`hero.portrait.optic_ready`、精确指针与减动效媒体查询计算唯一首帧图源并动态插入唯一 `<link rel="preload" as="image">`，画框内同步脚本直接落图，零双次请求与首帧闪切。
+
+桌面精确指针、非减动效且 `optic_ready: true` 时，指针移入 `.portrait-frame` 激活固定 `168px` 直径的 `.portrait-lens` 圆形光圈（外圈使用 `box-shadow: inset 0 0 0 1px var(--accent)`，不设 CSS `border`），采用一阶指数平滑（first-order exponential smoothing）驱动外层 `translate3d(dx, dy, 0)` 与内层反向 `translate3d(-dx, -dy, 0)`，局部显影与底层像素 `1:1` 重合，并支持点击画框或键盘按钮锁定 / 解除光圈位置（click-to-lock）。画框下方 `role="radiogroup"` 提供 `Photo`、`Dither`、`ASCII` 手动切换；触屏、减动效或 `.no-js` 环境直出清晰原照。
+
+## 首页构图与四档视口
+
+全部响应式断点使用 `rem` 定义，保障 `200%` 字体缩放下自然重排无截断：
+
+- `≥ 80rem`（标准宽屏）：12 列光学网格。左 4 列放双语署名、简介、联系链接与 `#experience` 完整实习行（`2025.06 — Intern researcher, TEA Lab, Tsinghua University`）；中 5 列放 `4:5` 肖像画框与切换条；右 3 列放 Observatory 索引（直链 `#research-q1..q4`）；底通栏放中文格言与向下锚点。`#outputs` 采用 3 幕精选陈列（`World Model Musings`、`Diffusion Policy Meets RL`、`Where Does Embodied AI Go from Here?`）直接挂载 3 项按需懒加载活图解（`wm-rollout`、`dp-manifold`、`contact-probe`），下方附 `#resources` 紧凑条带。
+- `≥ 80rem` 且 `max-height: 48rem`（矮桌面）：肖像高度收束至 `clamp(350px, 46svh, 420px)`，保证 `4:5` 显示宽度 `≥ 280px`，允许轻微下滚。
+- `48rem`–`79.99rem`（平板竖屏）：上区 2 列（左身份、右肖像），下区横向精选与格言。
+- `< 48rem`（手机竖屏）：单列纵向文档流，所有交互目标 `≥ 44×44px`，零横向溢出。
+
+## 研究观测台（Research Observatory）
+
+首页 `#research` 区块由 `_includes/research-field.html` 在构建期聚合 9 篇 `_jottings/` 文章、`_data/publications.yml` 与 `_data/home.yml` 的 `featured_outputs`，按规范相对 `url` 去重，并在桌面端提供实时 `Inspector | Matrix` 视图切换：
+
+- `Inspector`（默认，无 JS 自动退化为原生 `<details>` 列表）：左栏 `role="tablist"` 列出 `01`–`04` 研究问题与 `Practice & Perspectives` 分组，右栏独立 `role="tabpanel"` 展示关联条目与摘录/原图预览；四个研究问题（含 `03 Genuine progress` 下的 WAM 基准批判长文）均已映射对应文章。
+- `Matrix`：渲染语义化 `<table>`（恒定 `Q1–Q4` 四列、纵轴按年份倒序扩展），支持 `All / Papers / Essays` 筛选与 `aria-live="polite"` 播报；无研究问题映射的教学与思辨条目独立归于表下分组，窄屏退化为纵向列表。
+
+## 文章、活图解、图片灯箱与资源页
+
+- **文章（9 篇）**：正文阅读区使用 `--reading-paper`，宽度上限 `65ch`，行高 `1.78`；目录用 `1px` 细线与 `2px` 群青当前节标记；MathJax 按 front matter `math: true` 按需加载，块级公式为 `.MJXc-display` 与 `.MathJax_Display` 提供局部横滚保护；正文插图支持点击打开轻量图片灯箱（Figure Lightbox），提供 `Escape` 关闭与焦点恢复。
+- **活图解（4 项，均为示意性模拟 / Illustrative simulation）**：通过 `_data/instruments.yml` 注册与 `_includes/instrument.html` 挂载，首屏提供静态内联 SVG 与初始读数防 CLS，`IntersectionObserver` 距视口 `200px` 懒加载零依赖 Vanilla ES Module（单模块 gzip `< 6 KB`），离屏调用 `pause()` 停止动画帧，所有交互向单一 `.visually-hidden[data-instrument-status]`（`aria-live="polite"`）播报状态，减动效下瞬时切换确定帧。4 项活图解为：
+  1. `wm-rollout`（`FIG. 01 · LATENT ROLLOUT`，世界模型三学派多步推演）
+  2. `dp-manifold`（`FIG. 02 · SCORE MANIFOLD`，Diffusion + RL 动作流形探索）
+  3. `contact-probe`（`FIG. 03 · CONTACT PROBE`，被动视觉与主动微试探的后验收敛）
+  4. `rsi-clock`（`FIG. 04 · WALL-CLOCK FLOOR`，算力加速与物理真机墙钟时间下限）
+- **归档与资源**：`/all-jottings/` 以 Writing / 文章为题，提供 Editorial 与 Index 双视图及即时筛选；`/resources/` 以 Resources / 资源为题，顶部双栏 `.resource-feature` 主推 AI101 课程与核心规格，下方 `.resource-directory` 紧凑列出幻灯片、随笔系列与归档；`/404.html` 复用编辑页框架并标记 `noindex`。
+
+## 论文档案
+
+[_data/publications.yml](_data/publications.yml) 的 `items` 默认为 `[]`。添加公开条目后，首页 `#papers`、顶栏 `Papers` 与研究观测台自动纳入对应论文。字段包含 `id`、`title`、`authors`、`venue`、`year`、`status`、`track`、`questions`、`preview`、可选 `instrument`、`tldr`、`teaser`、`links`、`related_blog` 与 `bibtex`。
+
+## 交互与性能底线
+
+- Core Web Vitals：`LCP ≤ 2.5s`（桌面目标 `< 1.2s`）、`INP ≤ 200ms`、`CLS ≤ 0.1`。
+- 悬停态严格限定于 `@media (hover: hover) and (pointer: fine)`；所有可交互元素热区 `≥ 44×44px`；焦点环统一为 `2px solid var(--accent)` 与 `outline-offset: 3px`。
+- `prefers-reduced-motion: reduce` 下关闭光圈显影、持续动画与跨页过渡；`.no-js` 下隐藏依赖脚本的控件并保留原生导航与内容阅读。
+
+## 维护入口
+
+| 对象 | 文件 |
 | --- | --- |
-| 首页结构 | [_layouts/landing.html](_layouts/landing.html) |
-| 首页样式与编译入口 | [_sass/_homepage.scss](_sass/_homepage.scss)、[assets/css/home.scss](assets/css/home.scss) |
-| 介绍、作品和研究问题 | [_data/home.yml](_data/home.yml) |
-| 三种作品封面 | [_includes/home-work-visual.html](_includes/home-work-visual.html) |
-| 导航当前节 | [assets/js/home-interactions.js](assets/js/home-interactions.js) |
-| 简介文字测量 | [assets/js/home-text.js](assets/js/home-text.js)；[Pretext 许可](assets/js/pretext.LICENSE.txt) |
-| 字体加载 | [_includes/head/custom.html](_includes/head/custom.html) 的首页分支 |
-
-### 内页范围：沿用既有编辑式设计
-
-资源页、文章列表与文章继续使用原有字体、阅读宽度和组件。首页专用样式不覆盖它们；内页的搜索、目录、数学排版、图片与现有链接功能保留。
-
-| 维护对象 | 现有入口与适用范围 |
-| --- | --- |
-| 内页色彩、字号、间距变量 | [_sass/_brand-tokens.scss](_sass/_brand-tokens.scss) |
-| 公共页眉、页脚及阅读布局 | [_sass/_site-shell.scss](_sass/_site-shell.scss)、[_includes/site-header.html](_includes/site-header.html)、[_includes/site-footer.html](_includes/site-footer.html) |
-| 资源、文章列表等既有组件 | [_sass/_landing-editorial.scss](_sass/_landing-editorial.scss)，保留资源页共用规则 |
-| 文章正文 | [_sass/_jotting.scss](_sass/_jotting.scss)、[_layouts/jotting.html](_layouts/jotting.html) |
-| 内页字体与数学支持 | [_includes/head/custom.html](_includes/head/custom.html) 的非首页分支 |
-| 搜索与文章目录 | [_includes/site-scripts.html](_includes/site-scripts.html) |
-
-内页继续以文字阅读为中心，保持明确的标题层级、可辨引文、原图比例、适当阅读宽度与手机可用性。同时保留两项可用性要求：文章列表搜索的 hidden 状态须确实隐藏卡片、年份与空结果提示；MathJax 2 的 .MJXc-display 显示公式块在窄屏局部横向滚动，保留完整公式。内页视觉样式与文章正文沿用各自入口。
-
-## Colors
-
-### Primary
-
-深绿墨色承担标题、正文、操作背景和页尾深色区域。一般链接悬停时转为朱红；主要操作保留深绿底和浅色字。
-
-### Secondary
-
-朱红用于交互强调和封面的动作轨迹。封面中的浅铜色描绘去噪路径，不扩展为通用正文色。
-
-### Neutral
-
-冷白纸色是页面底色。灰绿色用于辅助文字和分隔线；青瓷浅绿铺满研究区域，也用于世界模型封面。扩散封面采用较冷的浅灰绿，AI101 封面采用浅黄绿。页尾反白文字与其悬停色另有对应颜色，取值以文件开头的 token 为准。
-
-## Typography
-
-标题使用 Source Serif 4，正文、导航、日期和操作使用 Manrope；中文与字体加载失败时沿用各自的后备字体栈。姓名中的 Yao 和研究主句的后半句使用同一衬线字体的斜体。
-
-| 用途 | 桌面排版 | 窄屏变化 |
-| --- | --- | --- |
-| 姓名 | 96px，行高 1.05，字距 -.04em | 依断点改为 80、72、64、52、44px；767px 及以下行高 1.02 |
-| 主精选标题 | 56px，行高 1.05，字距 -.035em，最大 12ch | 1023px 及以下 44px；767px 及以下最大 16ch；379px 及以下 40px |
-| 章节与次精选标题 | 36px/40px，字距 -.025em | 章节标题 32px/36px；次精选标题 30px/36px |
-| 研究主句 | 56px，行高 1.1，最大 800px | 767px 及以下 40px、行高 1.12；379px 及以下 36px |
-| 简介与主作品摘要 | 18px/28px，最大 66ch | 简介在 767px 及以下为 16px/26px；主作品摘要在 1023px 及以下采用该尺寸 |
-| 次作品摘要与普通段落 | 16px/26px | 保持相同正文尺度 |
-| 文章列表标题 | 28px/36px，字距 -.02em | 767px 及以下 26px/34px |
-| 导航、文字操作 | 14px/20px 或 14px/24px | 导航在 767px 及以下 13px/20px |
-| 作品类型、文章日期 | 12px/20px；日期使用等宽数字 | 保持相同层级 |
-
-`body` token 记录页面的基础字号与行高；简介、摘要及其他具体角色按上表覆盖。标题字重为 400，导航与普通文字操作为 500，主要操作与问题小标题为 600。
-
-## Layout
-
-页面内容区最大 1144px，居中排列。桌面两侧至少保留 56px；1023px 及以下改为 32px，767px 及以下为 24px，379px 及以下为 20px。常用空间来自文件开头的 spacing；操作内部另有实际使用的 10px 纵向内距。
-
-页眉把姓名放在左侧、四项导航放在右侧，以细线结束。首屏介绍与肖像并列；下方一行经历跨满内容区。桌面肖像宽 288px，依断点缩至 240、208、176、144、120px，始终保留原图的 4:5 框和 50% 60% 定位。
-
-主精选采用左图右文，两列比例为 1.3:1；1280px 及以上间隔 64px，1279px 及以下为 48px，1023px 及以下改为 1.15:1、间隔 32px。两个次精选采用 1.2:1，宽屏间隔 64px，随后依断点缩至 48、40、32px；AI101 在桌面向下错开 64px，1023px 及以下错开 48px。767px 及以下作品改为单列；AI101 宽为所在列的 90%，靠右排列。
-
-研究区以横向铺满的青瓷浅绿衬托主句，四个问题在桌面排成两列。Writing 采用 240px 引导列与文章列表；1023px 及以下引导列为 176px，文章日期移到标题上方。767px 及以下研究问题与 Writing 均为单列，页尾也改为纵向排列。常规章节上下各留 80px，手机为 48px。
-
-响应式断点为最大宽度 1279、1023、879、767、559、379px；879px 的补充规则仅用于 768–879px。767px 及以下首屏将姓名与肖像保留在第一行，介绍与操作排列在其下方；559px 及以下页眉分成姓名和导航两行。
-
-## Elevation & Depth
-
-页面保持平面。背景色、细线与留白承担分区，没有投影层级。研究区和页尾使用扩展的同色 `box-shadow` 加 `clip-path` 横向铺色；该实现形成平面色带，不产生物体投影。
-
-## Shapes
-
-作品封面为直角的 8:5 矩形，原生 SVG 填满画框。操作链接也保留直角；导航以一条细线表达当前状态。分隔线为 1px，键盘焦点线为 2px、外移 5px。
-
-点阵由精确的圆点、细线和小十字组成。它们属于作品内容：世界模型展示状态表征与可能的后继状态，扩散策略展示示范动作附近的去噪轨迹，AI101 展示课程名称。肖像不使用几何遮罩或重绘。
-
-## Components
-
-### 页眉导航
-
-四项原生锚点链接通向 About、Work、Research、Writing。悬停与当前节使用深绿文字和下划线；脚本通过 `aria-current="location"` 标示当前节，点击和滚动均更新状态。页眉处于普通文档流。
-
-### 主要操作与阅读链接
-
-Explore my work 使用深绿底、浅色字，最小高度 44px；悬停时底色变亮。Email、Scholar、GitHub 为次一级文字链接。阅读与资源链接使用细下划线和统一的直线箭头；箭头悬停时向右上移动 3px。链接的颜色与背景过渡为 300ms，箭头为 500ms，使用同一缓出曲线。
-
-### 作品封面
-
-三种 `kind` 保留为 `world-model`、`diffusion`、`ai101`，共用 `hp-work-visual` 和 640×400 viewBox。每张 SVG 有独立的可访问标题和描述，不添加手机上难以辨认的小标签。世界模型封面中的未来状态组在鼠标悬停或键盘聚焦时向右移动 4px，过渡 800ms；其余封面保持静态。
-
-### 研究问题与文章列表
-
-研究主句直接显示完整文字，斜体强调后半句。四个问题用细线和文字层级区分。文章列表保留日期、原题、摘要与真实链接，排除已在精选中出现的两篇文章，不使用阅读序号。
-
-### 页尾与可访问状态
-
-页尾为深绿底，呈现联系邀请、摘要、真实邮箱和姓名。浅黄绿用于页尾链接的悬停与焦点。全页文字选中为深绿底、冷白字；滚动条使用灰绿。减少动态偏好会关闭动画、过渡和平滑滚动。所有正文在脚本运行前后均可见，跳转链接可用键盘唤出。
-
-简介继续由 Pretext 在字体就绪、字体重新加载或尺寸变化时估计行数；段落高度由浏览器正常排版，测量结果不用于预留空行。导航脚本不接管原生锚点跳转。
-
-## Do's and Don'ts
-
-### Do:
-
-- Do 沿用原照片的 4:5 裁切框和 50% 60% 定位。
-- Do 用文章中的具体关系组织封面几何，保留可访问的标题和描述。
-- Do 将作品类型放在作品标题之后，章节标题直接出现。
-- Do 为原生链接保留键盘焦点、真实目标与当前节状态。
-- Do 将首页规则限制在 `.homepage` 作用域，内页继续使用原有入口。
-
-### Don't:
-
-- Don't 添加无内容作用的首屏雕塑，或把整幅油画直接铺进页面。
-- Don't 把艺术封面写成实验数据或研究成绩。
-- Don't 恢复姓名渐变、悬浮胶囊导航或逐词显现正文。
-- Don't 用整排同尺寸容器取代当前作品的主次与错落关系。
-- Don't 改绘肖像，或把一次浏览器检查写成用户验收。
+| 色彩 Token、字体角色与基础规则 | [_sass/_brand-tokens.scss](_sass/_brand-tokens.scss) |
+| 光学顶栏、移动抽屉、页脚与命令面板 | [_sass/_site-shell.scss](_sass/_site-shell.scss)、[_includes/site-header.html](_includes/site-header.html)、[_includes/site-footer.html](_includes/site-footer.html)、[_includes/site-search.html](_includes/site-search.html) |
+| 字体与主题感知预加载 | [_includes/head/custom.html](_includes/head/custom.html) |
+| 首页模板、肖像组件与研究观测台 | [_layouts/landing.html](_layouts/landing.html)、[_includes/portrait-optic.html](_includes/portrait-optic.html)、[_includes/research-field.html](_includes/research-field.html)、[_sass/_homepage.scss](_sass/_homepage.scss) |
+| 首页事实数据、论文与活图解注册 | [_data/home.yml](_data/home.yml)、[_data/publications.yml](_data/publications.yml)、[_data/instruments.yml](_data/instruments.yml) |
+| 文章、归档、资源与活图解容器 | [_layouts/jotting.html](_layouts/jotting.html)、[_layouts/all-jottings.html](_layouts/all-jottings.html)、[_layouts/editorial.html](_layouts/editorial.html)、[_includes/instrument.html](_includes/instrument.html)、[_sass/_landing-editorial.scss](_sass/_landing-editorial.scss) |
+| 客户端脚本与活图解模块 | [assets/js/site-shell.js](assets/js/site-shell.js)、[assets/js/home-interactions.js](assets/js/home-interactions.js)、[assets/js/portrait-lens.js](assets/js/portrait-lens.js)、[assets/js/instruments/](assets/js/instruments/) |
+| 肖像离线烘焙工具与产物 | [scripts/bake_portrait.py](scripts/bake_portrait.py)、[assets/images/portrait/](assets/images/portrait/) |
+| 产品原则与工程维护 | [PRODUCT.md](PRODUCT.md)、[维护说明](docs/maintenance.md) |

@@ -1,0 +1,56 @@
+<dialog class="site-search" id="site-search" aria-labelledby="site-search-title">
+  <div class="site-search__panel">
+    <header class="site-search__header">
+      <h2 id="site-search-title">Site index</h2>
+      <button class="site-tool" type="button" data-site-search-close aria-label="Close site index"><kbd>Esc</kbd></button>
+    </header>
+    <input class="site-search__input" type="search" data-site-search-input autofocus
+      role="combobox" aria-expanded="false" aria-autocomplete="list" aria-controls="site-search-results"
+      aria-label="Search the site" placeholder="Search essays, papers, and resources…" autocomplete="off">
+    <div class="site-search__results" id="site-search-results" data-site-search-results role="listbox" aria-label="Index results"></div>
+    <div class="site-search__empty" data-site-search-empty hidden>
+      <p>No matching entries for <strong data-site-search-query></strong>.</p>
+      <button type="button" class="site-tool" data-site-search-clear>Clear search</button>
+    </div>
+    <p class="site-search__status" data-site-search-status role="status"></p>
+    <footer class="site-search__footer" aria-hidden="true">
+      <span><kbd>↑</kbd><kbd>↓</kbd> navigate</span>
+      <span><kbd>↵</kbd> open</span>
+      <span><kbd>Esc</kbd> close</span>
+    </footer>
+  </div>
+</dialog>
+<p class="visually-hidden" data-copy-status role="status"></p>
+
+{%- assign search_home = site.data.home -%}
+{%- assign search_sections = 'intro|outputs|research|jottings|experience' | split: '|' -%}
+{%- assign search_titles = 'About Junhua Yao|Selected work|Research|Writing|Experience' | split: '|' -%}
+{%- assign search_jottings = site.jottings | sort: 'date' | reverse -%}
+{%- assign search_papers = site.data.publications.items -%}
+{%- assign search_slides = search_home.featured_outputs | where: 'id', 'world-models-slides' | first -%}
+{%- assign search_course = search_home.featured_outputs | where: 'id', 'ai101' | first -%}
+{%- assign empty_array = '' | split: ',' -%}
+{%- capture search_json -%}
+[
+  {"title":"Writing","kind":"Archive","url":{{ '/all-jottings/' | relative_url | jsonify }},"keywords":"all jottings essays blog writing notes"},
+  {"title":"Resources","kind":"Page","url":{{ '/resources/' | relative_url | jsonify }},"keywords":"teaching slides and materials"},
+  {%- for section_id in search_sections %}
+    {"title":{{ search_titles[forloop.index0] | jsonify }},"kind":"Home","url":{{ section_id | prepend: '/#' | relative_url | jsonify }},"keywords":"Junhua Yao 姚俊华"},
+  {%- endfor %}
+  {"title":"AI101","kind":"Curriculum","url":{{ search_course.url | jsonify }},"keywords":{{ search_course.description | jsonify }}},
+  {"title":"World models slides","kind":"Slides","url":{{ search_slides.url | jsonify }},"keywords":{{ search_slides.title | append: ' ' | append: search_slides.description | jsonify }}}
+  {%- for article in search_jottings -%}
+    {%- capture summary -%}{%- include jotting-summary.html article=article -%}{%- endcapture -%}
+    {%- assign keywords = summary | append: ' ' | append: article.series -%}
+    ,{"title":{{ article.title | jsonify }},"kind":"Essay","date":{{ article.date | date: '%Y.%m' | jsonify }},"questions":{{ article.questions | default: empty_array | jsonify }},"track":{{ article.track | default: 'discourse' | jsonify }},"url":{{ article.url | relative_url | jsonify }},"keywords":{{ keywords | jsonify }}}
+  {%- endfor -%}
+  {%- if search_papers and search_papers.size > 0 %}
+    ,{"title":"Papers","kind":"Home","url":{{ '/#papers' | relative_url | jsonify }},"keywords":"research publications"}
+    {%- for paper in search_papers -%}
+      {%- assign paper_keywords = paper.authors | join: ', ' | append: ' ' | append: paper.venue | append: ' ' | append: paper.year | append: ' ' | append: paper.status | append: ' ' | append: paper.tldr -%}
+      ,{"title":{{ paper.title | jsonify }},"kind":"Paper","url":{{ paper.id | prepend: '/#paper-' | relative_url | jsonify }},"keywords":{{ paper_keywords | jsonify }}}
+    {%- endfor -%}
+  {%- endif %}
+]
+{%- endcapture %}
+<script type="application/json" id="site-search-index">{{ search_json | replace: '<', '\u003c' }}</script>

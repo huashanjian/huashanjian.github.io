@@ -2,117 +2,307 @@
 <html lang="en" class="no-js">
   <head>
     {% include head.html %}
-    {% include head/custom.html %}
-    <link rel="stylesheet" href="{{ '/assets/css/home.css' | relative_url }}?v={{ site.time | date: '%s' }}">
   </head>
   <body class="homepage">
     {% assign home = site.data.home %}
     {% assign content = home.homepage %}
     {% assign featured = home.featured_outputs | where: 'id', content.selected_work.featured | first %}
+    {% assign ai101 = home.featured_outputs | where: 'id', 'ai101' | first %}
     {% assign slides = home.featured_outputs | where: 'id', 'world-models-slides' | first %}
     {% assign latest_jottings = site.jottings | sort: 'date' | reverse %}
+    {% assign papers = site.data.publications.items %}
     {% assign featured_href = featured.url | relative_url %}
     {% for article in site.jottings %}{% if article.path contains featured.jotting %}{% assign featured_href = article.url | relative_url %}{% endif %}{% endfor %}
-    <a class="hp-skip" href="#main-content">Skip to main content</a>
+    {% assign selected_article_hrefs = '' | split: ',' | push: featured_href %}
+
+    {%- comment -%} Deduplicate featured_outputs against jottings and papers using the same canonical URL key as research-field.html. {%- endcomment -%}
+    {%- assign hero_seen_urls = '|' -%}
+    {%- for article in latest_jottings -%}
+      {%- assign h_norm = article.url | relative_url | url_decode | strip | downcase -%}
+      {%- assign hero_seen_urls = hero_seen_urls | append: h_norm | append: '|' -%}
+    {%- endfor -%}
+    {%- if papers and papers.size > 0 -%}
+      {%- for paper in papers -%}
+        {%- assign hp_norm = '/#paper-' | append: paper.id | relative_url | url_decode | strip | downcase -%}
+        {%- assign hero_seen_urls = hero_seen_urls | append: hp_norm | append: '|' -%}
+      {%- endfor -%}
+    {%- endif -%}
+    {%- assign hero_unique_featured = '' | split: ',' -%}
+    {%- for feat in home.featured_outputs -%}
+      {%- assign hf_raw = feat.url | default: '' -%}
+      {%- if hf_raw contains '://' -%}
+        {%- assign hf_norm = hf_raw | url_decode | strip | downcase -%}
+      {%- else -%}
+        {%- assign hf_norm = hf_raw | relative_url | url_decode | strip | downcase -%}
+      {%- endif -%}
+      {%- assign hf_needle = '|' | append: hf_norm | append: '|' -%}
+      {%- assign hf_dup = false -%}
+      {%- if hero_seen_urls contains hf_needle -%}
+        {%- assign hf_dup = true -%}
+      {%- elsif feat.jotting and feat.jotting != '' -%}
+        {%- for article in latest_jottings -%}
+          {%- if article.path contains feat.jotting -%}
+            {%- assign hf_dup = true -%}
+            {%- break -%}
+          {%- endif -%}
+        {%- endfor -%}
+      {%- endif -%}
+      {%- unless hf_dup -%}
+        {%- assign hero_unique_featured = hero_unique_featured | push: feat -%}
+        {%- assign hero_seen_urls = hero_seen_urls | append: hf_norm | append: '|' -%}
+      {%- endunless -%}
+    {%- endfor -%}
+
+    {% include site-header.html %}
     <svg class="hp-symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
       <symbol id="hp-arrow-right" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></symbol>
       <symbol id="hp-arrow-out" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+      <symbol id="hp-arrow-down" viewBox="0 0 24 24"><path d="M12 4v15m-6-6 6 6 6-6"/></symbol>
     </svg>
-    <div class="hp-shell">
-      <header class="hp-header">
-        <a class="hp-owner" href="#intro">Junhua Yao<span lang="zh-CN">姚俊华</span></a>
-        <nav class="hp-nav" aria-label="Primary">
-          <a class="hp-nav-link" href="#intro" data-section-link="intro" aria-current="location">About</a>
-          <a class="hp-nav-link" href="#outputs" data-section-link="outputs">Work</a>
-          <a class="hp-nav-link" href="#research" data-section-link="research">Research</a>
-          <a class="hp-nav-link" href="#jottings" data-section-link="jottings">Writing</a>
-        </nav>
-      </header>
-      <main id="main-content">
-        <section class="hp-hero" id="intro" aria-labelledby="home-name" data-nav-section>
-          <div class="hp-hero-copy">
-            <div class="hp-name-block">
-              <h1 id="home-name"><span>Junhua</span> <em>Yao</em></h1>
-              <p class="hp-chinese-name" lang="zh-CN">姚俊华</p>
-            </div>
-            <div class="hp-biography">
-              <p class="hp-bio" data-pretext>{{ content.about }}</p>
-              <p class="hp-bio" data-pretext>{{ content.teaching }}</p>
-            </div>
-            <div class="hp-hero-actions">
-              <a class="hp-primary-link" href="#outputs">Explore my work <svg class="hp-arrow" aria-hidden="true"><use href="#hp-arrow-right"/></svg></a>
-              <div class="hp-profile-links" aria-label="Profile links">
-                {% for link in home.contact.links %}<a href="{{ link.url }}">{% if link.label == 'Github' %}GitHub{% elsif link.label == 'Google Scholar' %}Scholar{% else %}{{ link.label }}{% endif %}</a>{% endfor %}
-              </div>
-            </div>
+    <main id="main-content" class="hp-main">
+      <div class="hp-header-sentinel" data-header-sentinel aria-hidden="true"></div>
+
+      <section class="hp-shell hp-hero" id="intro" aria-labelledby="home-name" data-nav-section>
+        <div class="hp-hero__identity">
+          <h1 id="home-name" class="hp-name">
+            <span>Junhua Yao</span>
+            <span class="hp-chinese-name" lang="zh-CN">姚俊华</span>
+          </h1>
+          <div class="hp-biography">
+            <p>{{ content.about }}</p>
+            <p>{{ content.teaching }}</p>
           </div>
-          <figure class="hp-portrait-block">
-            <img class="hp-portrait" src="{{ home.hero.avatar | relative_url }}" alt="{{ home.hero.avatar_alt }}" width="288" height="360" fetchpriority="high" decoding="async">
-            <figcaption class="hp-portrait-caption" lang="zh-CN">{{ home.hero.chinese_line }}</figcaption>
-          </figure>
-          <p class="hp-milestone" id="experience"><time datetime="{{ content.milestone.date }}">{{ content.milestone.label }}</time><span>{{ content.milestone.text }}</span></p>
-        </section>
-
-        <section class="hp-section hp-selected" id="outputs" aria-labelledby="selected-title" data-nav-section>
-          <div class="hp-section-heading"><h2 id="selected-title">Selected work</h2></div>
-          <article class="hp-featured">
-            <a class="hp-visual-link hp-featured-image" href="{{ featured_href }}" aria-label="Read World Model Musings">
-              <div class="hp-visual-frame hp-visual-frame--world-model">{% include home-work-visual.html kind='world-model' %}</div>
-            </a>
-            <div class="hp-featured-copy">
-              <h3><a href="{{ featured_href }}">{{ featured.homepage_title | default: featured.title }}</a></h3>
-              <p class="hp-work-type">{{ featured.type }}</p>
-              <p class="hp-work-description">{{ featured.homepage_description | default: featured.description }}</p>
-              <a class="hp-reading-link" href="{{ featured_href }}">Read the essay <svg class="hp-arrow" aria-hidden="true"><use href="#hp-arrow-out"/></svg></a>
-            </div>
-          </article>
-          <div class="hp-secondary-work">
-            {% for item in content.selected_work.secondary %}
-              {% assign work = item %}
-              {% if item.work_id %}{% assign work = home.featured_outputs | where: 'id', item.work_id | first %}{% endif %}
-              {% assign item_href = work.url %}
-              {% if work.jotting %}{% for article in site.jottings %}{% if article.path contains work.jotting %}{% assign item_href = article.url | relative_url %}{% endif %}{% endfor %}{% endif %}
-              <article class="hp-work-item hp-work-item--{{ item.visual }}">
-                <a class="hp-visual-link" href="{{ item_href }}" aria-label="Open {{ work.homepage_title | default: work.title }}"><div class="hp-visual-frame hp-visual-frame--{{ item.visual }}">{% include home-work-visual.html kind=item.visual %}</div></a>
-                <div class="hp-work-copy">
-                  <h3><a href="{{ item_href }}">{{ work.homepage_title | default: work.title }}</a></h3>
-                  <p class="hp-work-type">{{ work.type }}</p>
-                  <p class="hp-work-description">{{ work.homepage_description | default: work.description }}</p>
-                  <a class="hp-reading-link" href="{{ item_href }}">{{ item.link_label }} <svg class="hp-arrow" aria-hidden="true"><use href="#hp-arrow-out"/></svg></a>
-                </div>
-              </article>
-            {% endfor %}
-          </div>
-          <div class="hp-resource-line" id="resources"><a href="{{ slides.url }}">World models slides <svg class="hp-arrow" aria-hidden="true"><use href="#hp-arrow-out"/></svg></a><a href="{{ '/resources/' | relative_url }}">All resources <svg class="hp-arrow" aria-hidden="true"><use href="#hp-arrow-out"/></svg></a></div>
-        </section>
-
-        <section class="hp-section hp-research" id="research" aria-labelledby="research-title" data-nav-section>
-          <h2 class="hp-research-statement" id="research-title">{{ content.research_intro | replace: ' before they act in it.', '<br><em>before they act in it.</em>' }}</h2>
-          <div class="hp-questions">{% for item in content.questions %}<article><h3>{{ item.title }}</h3><p>{{ item.question }}</p></article>{% endfor %}</div>
-        </section>
-
-        <section class="hp-section hp-writing" id="jottings" aria-labelledby="writing-title" data-nav-section>
-          <div class="hp-writing-layout">
-            <div class="hp-writing-intro"><h2 id="writing-title">Writing</h2><a class="hp-reading-link" href="{{ '/all-jottings/' | relative_url }}">All notes <svg class="hp-arrow" aria-hidden="true"><use href="#hp-arrow-out"/></svg></a></div>
-            <div class="hp-writing-list">
-              {% for article in latest_jottings %}
-                {% unless article.path contains 'World Model Musings 1 On the Primal Impulse of Intelligence' or article.path contains 'diffusion-policy-meets-rl' %}
-                  <article>
-                    <time datetime="{{ article.date | date: '%Y-%m-%d' }}">{{ article.date | date: '%b %d, %Y' }}</time>
-                    <div><h3><a href="{{ article.url | relative_url }}">{{ article.title }}</a></h3><p>{% if article.path contains 'cs-learning-workflow' %}{{ content.workflow_summary }}{% else %}{{ article.description | default: article.excerpt | markdownify | strip_html | normalize_whitespace | truncatewords: 30 }}{% endif %}</p></div>
-                  </article>
-                {% endunless %}
+          <div class="hp-hero-actions">
+            <div class="hp-profile-links" role="group" aria-label="Profile links">
+              {% for link in home.contact.links %}
+                {% unless forloop.first %}<span aria-hidden="true">·</span>{% endunless %}
+                <a href="{{ link.url }}">{% if link.label == 'Github' %}GitHub{% elsif link.label == 'Google Scholar' %}Scholar{% else %}{{ link.label }}{% endif %}</a>
               {% endfor %}
             </div>
           </div>
+          <p class="hp-milestone" id="experience">
+            <time datetime="{{ content.milestone.date }}">{{ content.milestone.label }}</time>
+            <span>— Intern researcher, TEA Lab, Tsinghua University</span>
+          </p>
+        </div>
+
+        <div class="hp-hero__portrait">
+          {% include portrait-optic.html %}
+        </div>
+
+        <aside class="hp-hero__index" aria-label="Observatory index">
+          <p class="hp-hero__index-label">Observatory</p>
+          {% if home.hero.observatory_focus %}
+            <p class="hp-hero__index-focus">{{ home.hero.observatory_focus | escape }}</p>
+          {% endif %}
+          <ol class="hp-hero__index-list">
+            {% for q in home.research_field.questions %}
+              {% assign q_count = 0 %}
+              {% if papers and papers.size > 0 %}
+                {% for paper in papers %}
+                  {% if paper.questions contains q.id %}{% assign q_count = q_count | plus: 1 %}{% endif %}
+                {% endfor %}
+              {% endif %}
+              {% for article in latest_jottings %}
+                {% if article.questions contains q.id %}{% assign q_count = q_count | plus: 1 %}{% endif %}
+              {% endfor %}
+              {% for feat in hero_unique_featured %}
+                {% if feat.questions contains q.id %}{% assign q_count = q_count | plus: 1 %}{% endif %}
+              {% endfor %}
+              <li class="hp-hero__index-item">
+                <a class="hp-hero__index-link" href="#research-{{ q.id | escape }}" data-jump-rf="{{ q.id | escape }}">
+                  <span class="hp-hero__index-num" aria-hidden="true">{{ q.index }}</span>
+                  <span class="hp-hero__index-title">{{ q.title | escape }}</span>
+                  <span class="{% if q_count == 0 %}rf-open-ring{% else %}rf-status-dot{% endif %}" aria-hidden="true"></span>
+                </a>
+              </li>
+            {% endfor %}
+          </ol>
+        </aside>
+
+        <div class="hp-hero__footer">
+          <blockquote class="hp-epigraph" lang="zh-CN">{{ home.hero.chinese_line }}</blockquote>
+          <a class="hp-scroll-cue" href="#outputs">Selected work <svg class="hp-arrow" aria-hidden="true"><use href="#hp-arrow-down"/></svg></a>
+        </div>
+      </section>
+
+      <section class="hp-shell hp-section hp-selected" id="outputs" aria-labelledby="selected-title" data-nav-section>
+        <div class="hp-section-heading"><h2 id="selected-title">Selected work</h2></div>
+        <div class="hp-featured-pair">
+          <article class="hp-work-row">
+            <div class="hp-work-grid">
+              <div class="hp-work-figure">
+                {% include instrument.html id='wm-rollout' mode='interactive' show_spec=true %}
+              </div>
+              <div class="hp-featured-copy hp-work-copy">
+                <div class="hp-work-meta-row">
+                  <p class="hp-work-type">01 / {{ featured.type }}</p>
+                  {% if featured.interactive_demo == true %}<span class="hp-work-badge">Interactive bench</span>{% endif %}
+                </div>
+                <h3 id="featured-work-title" style="view-transition-name: article-{{ featured_href | slugify }}"><a href="{{ featured_href }}">{{ featured.homepage_title | default: featured.title }}</a></h3>
+                <p class="hp-work-description">{{ featured.homepage_description | default: featured.description }}</p>
+                <a class="hp-reading-link" href="{{ featured_href }}">Read the essay <svg class="hp-arrow" aria-hidden="true"><use href="#hp-arrow-out"/></svg></a>
+              </div>
+            </div>
+          </article>
+
+          {% for item in content.selected_work.secondary %}
+            {% assign work = item %}
+            {% if item.work_id %}{% assign work = home.featured_outputs | where: 'id', item.work_id | first %}{% endif %}
+            {% assign item_href = work.url %}
+            {% assign item_external = false %}
+            {% if work.jotting %}
+              {% assign item_href = work.url | relative_url %}
+              {% for article in site.jottings %}{% if article.path contains work.jotting %}{% assign item_href = article.url | relative_url %}{% endif %}{% endfor %}
+              {% assign selected_article_hrefs = selected_article_hrefs | push: item_href %}
+            {% elsif work.url contains '://' %}
+              {% assign item_external = true %}
+            {% else %}
+              {% assign item_href = work.url | relative_url %}
+            {% endif %}
+            {% assign work_number = forloop.index | plus: 1 %}
+            {% assign row_reverse = false %}
+            {% assign mod_two = forloop.index | modulo: 2 %}
+            {% if mod_two == 1 %}{% assign row_reverse = true %}{% endif %}
+            {% assign diagram_id = 'dp-manifold' %}
+            {% if item.visual == 'contact-probe' %}
+              {% assign diagram_id = 'contact-probe' %}
+            {% elsif item.visual == 'diffusion' %}
+              {% assign diagram_id = 'dp-manifold' %}
+            {% elsif item.visual == 'rsi-clock' %}
+              {% assign diagram_id = 'rsi-clock' %}
+            {% endif %}
+            <article class="hp-work-row{% if row_reverse %} hp-work-row--reverse{% endif %}">
+              <div class="hp-work-grid">
+                <div class="hp-work-figure">
+                  {% include instrument.html id=diagram_id mode='interactive' show_spec=true %}
+                </div>
+                <div class="hp-work-copy">
+                  <div class="hp-work-meta-row">
+                    <p class="hp-work-type">0{{ work_number }} / {{ work.type }}</p>
+                    {% if work.interactive_demo == true or item.interactive_demo == true %}<span class="hp-work-badge">Interactive bench</span>{% endif %}
+                  </div>
+                  <h3 id="selected-work-{{ work_number }}"{% if work.jotting %} style="view-transition-name: article-{{ item_href | slugify }}"{% endif %}><a href="{{ item_href }}"{% if item_external %} target="_blank" rel="noopener noreferrer"{% endif %}>{{ work.homepage_title | default: work.title }}</a></h3>
+                  <p class="hp-work-description">{{ work.homepage_description | default: work.description }}</p>
+                  <a class="hp-reading-link" href="{{ item_href }}"{% if item_external %} target="_blank" rel="noopener noreferrer"{% endif %}>{{ item.link_label | default: 'Read the essay' }} <svg class="hp-arrow" aria-hidden="true"><use href="#hp-arrow-out"/></svg></a>
+                </div>
+              </div>
+            </article>
+          {% endfor %}
+        </div>
+
+        <div class="hp-resource-line" id="resources">
+          {% if ai101 %}
+            <a href="{{ ai101.url }}" target="_blank" rel="noopener noreferrer">AI101 — Open AI curriculum <svg class="hp-arrow" aria-hidden="true"><use href="#hp-arrow-out"/></svg></a>
+          {% endif %}
+          {% if slides %}
+            <a href="{{ slides.url }}" target="_blank" rel="noopener noreferrer">World models slides <svg class="hp-arrow" aria-hidden="true"><use href="#hp-arrow-out"/></svg></a>
+          {% endif %}
+          <a href="{{ '/resources/' | relative_url }}">All resources <svg class="hp-arrow" aria-hidden="true"><use href="#hp-arrow-out"/></svg></a>
+        </div>
+      </section>
+
+      {% include research-field.html %}
+
+      {% if papers and papers.size > 0 %}
+        <section class="hp-shell hp-section hp-papers" id="papers" aria-labelledby="papers-title" data-nav-section>
+          <div class="hp-section-heading"><h2 id="papers-title">Papers</h2></div>
+          {% assign paper_link_keys = 'pdf,arxiv,code,project' | split: ',' %}
+          {% assign paper_link_labels = 'PDF,arXiv,Code,Project' | split: ',' %}
+          {% for paper in papers %}
+            <article class="paper-entry" id="paper-{{ paper.id | escape }}">
+              <span class="paper-entry__index" aria-hidden="true">{% if forloop.index < 10 %}0{% endif %}{{ forloop.index }}</span>
+              {% if paper.teaser and paper.teaser != '' %}
+                <img class="paper-entry__teaser" src="{{ paper.teaser | relative_url | escape }}" alt="" loading="lazy" decoding="async">
+              {% endif %}
+              <div class="paper-entry__body">
+                <p class="paper-entry__meta">
+                  {% if paper.venue and paper.venue != '' %}<span>{{ paper.venue | escape }}</span>{% endif %}
+                  {% if paper.year %}<span>{{ paper.year }}</span>{% endif %}
+                  {% if paper.status and paper.status != '' %}<span>{{ paper.status | escape }}</span>{% endif %}
+                </p>
+                <h3>{{ paper.title | escape }}</h3>
+                <p class="paper-entry__authors">
+                  {% for author in paper.authors -%}
+                    {%- if author == 'Junhua Yao' %}<strong>{{ author | escape }}</strong>{% else %}{{ author | escape }}{% endif -%}
+                    {%- unless forloop.last %}, {% endunless -%}
+                  {%- endfor %}
+                </p>
+                {% if paper.tldr and paper.tldr != '' %}<p>{{ paper.tldr | escape }}</p>{% endif %}
+                <div class="paper-entry__links">
+                  {% for key in paper_link_keys %}
+                    {% assign paper_href = paper.links[key] %}
+                    {% if paper_href and paper_href != '' %}
+                      <a href="{{ paper_href | relative_url | escape }}">{{ paper_link_labels[forloop.index0] }} <span aria-hidden="true">↗</span></a>
+                    {% endif %}
+                  {% endfor %}
+                  {% if paper.related_blog.url and paper.related_blog.title %}
+                    <a href="{{ paper.related_blog.url | relative_url | escape }}">{{ paper.related_blog.title | escape }} <span aria-hidden="true">↗</span></a>
+                  {% endif %}
+                  {% if paper.bibtex and paper.bibtex != '' %}
+                    <button class="copy-button" type="button" data-copy-target="bibtex-{{ paper.id | escape }}">Copy BibTeX</button>
+                  {% endif %}
+                </div>
+                {% if paper.bibtex and paper.bibtex != '' %}
+                  <details class="paper-entry__citation">
+                    <summary>BibTeX</summary>
+                    <pre><code id="bibtex-{{ paper.id | escape }}">{{ paper.bibtex | escape }}</code></pre>
+                  </details>
+                {% endif %}
+              </div>
+            </article>
+          {% endfor %}
         </section>
-      </main>
-      <footer class="hp-footer">
-        <div class="hp-footer-invitation"><h2>{{ home.contact.title }}</h2><p>{{ home.contact.summary }}</p><a class="hp-email" href="mailto:junhuayao41@gmail.com">junhuayao41@gmail.com <svg class="hp-arrow" aria-hidden="true"><use href="#hp-arrow-out"/></svg></a></div>
-        <div class="hp-footer-profile"><span>Junhua Yao <span lang="zh-CN">姚俊华</span></span><a href="https://github.com/huashanjian">GitHub <svg class="hp-arrow" aria-hidden="true"><use href="#hp-arrow-out"/></svg></a></div>
-      </footer>
-    </div>
-    <script type="module" src="{{ '/assets/js/home-text.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
-    <script type="module" src="{{ '/assets/js/home-interactions.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
+      {% endif %}
+
+      <section class="hp-shell hp-section hp-writing" id="jottings" aria-labelledby="writing-title" data-nav-section>
+        <div class="hp-section-heading hp-writing-heading">
+          <h2 id="writing-title">Writing</h2>
+          <a class="hp-reading-link" href="{{ '/all-jottings/' | relative_url }}">All notes <svg class="hp-arrow" aria-hidden="true"><use href="#hp-arrow-out"/></svg></a>
+        </div>
+        {% assign shown = 0 %}
+        {% capture recent_rows %}
+          {% for article in latest_jottings %}
+            {% assign article_href = article.url | relative_url %}
+            {% unless selected_article_hrefs contains article_href %}
+              {% capture summary %}{% include jotting-summary.html article=article %}{% endcapture %}
+              {% if shown == 0 %}
+                {% capture writing_lead %}
+                  <article class="hp-writing-lead">
+                    <a href="{{ article_href }}" aria-labelledby="writing-lead-title">
+                      <div class="hp-writing-meta">{% include jotting-meta.html article=article %}</div>
+                      <h3 id="writing-lead-title" style="view-transition-name: article-{{ article_href | slugify }}">{{ article.title | escape }}</h3>
+                      <p>{{ summary | escape }}</p>
+                      <span class="hp-reading-link">Read essay <svg class="hp-arrow" aria-hidden="true"><use href="#hp-arrow-right"/></svg></span>
+                    </a>
+                  </article>
+                {% endcapture %}
+              {% else %}
+                <article class="hp-writing-row">
+                  <a href="{{ article_href }}" aria-labelledby="writing-row-title-{{ shown }}">
+                    <div class="hp-writing-meta">{% include jotting-meta.html article=article %}</div>
+                    <div class="hp-writing-copy">
+                      <h3 id="writing-row-title-{{ shown }}" style="view-transition-name: article-{{ article_href | slugify }}">{{ article.title | escape }}</h3>
+                      <p>{{ summary | truncatewords: 30 | escape }}</p>
+                    </div>
+                    <svg class="hp-arrow" aria-hidden="true"><use href="#hp-arrow-right"/></svg>
+                  </a>
+                </article>
+              {% endif %}
+              {% assign shown = shown | plus: 1 %}
+              {% if shown == 6 %}{% break %}{% endif %}
+            {% endunless %}
+          {% endfor %}
+        {% endcapture %}
+        {{ writing_lead }}
+        {% if shown > 1 %}
+          <div class="hp-writing-list">
+            {{ recent_rows }}
+          </div>
+        {% endif %}
+      </section>
+    </main>
+    {% include site-footer.html %}
+    {% include site-scripts.html %}
   </body>
 </html>

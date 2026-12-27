@@ -1,7 +1,36 @@
 hero:
   chinese_line: "学术精神的本质恰恰是恢复人类的天真。"
-  avatar: "/images/self.jpg"
-  avatar_alt: "Portrait of Junhua Yao"
+  observatory_focus: "Embodied agents, world models, and continual learning"
+  portrait:
+    optic_ready: true
+    alt: "Portrait of Junhua Yao"
+    fallback_src: "/images/self.jpg"
+    baked_base: "/assets/images/portrait/portrait"
+    aspect: "4 / 5"
+
+research_field:
+  layout: "faceted"
+  questions:
+    - id: "q1"
+      index: "01"
+      title: "How intelligence arises"
+      question: "How can a system acquire generalizable knowledge from limited experience, recognize what it does not know, and act to learn?"
+    - id: "q2"
+      index: "02"
+      title: "Unified principles"
+      question: "What deeper theoretical unity connects learning, memory, reasoning, planning, and action under scaling laws and the bitter lesson?"
+    - id: "q3"
+      index: "03"
+      title: "Genuine progress"
+      question: "What do existing benchmarks actually measure, and how does the definition of a problem shape the direction of an entire field?"
+      open_inquiry_note: "Currently collecting benchmark failure modes and problem-formulation case studies before publishing a first note."
+      sub_questions:
+        - "When does a high score on an embodied or reasoning benchmark reflect genuine generalization rather than dataset shortcuts?"
+        - "How do problem definitions quietly steer an entire subfield toward narrow evaluation proxies?"
+    - id: "q4"
+      index: "04"
+      title: "Self-developing systems"
+      question: "Through active exploration, intervention, and continual learning, can an agent acquire new capabilities when facing an unfamiliar world?"
 
 featured_outputs:
   - id: "ai101"
@@ -11,6 +40,11 @@ featured_outputs:
     url: "https://github.com/huashanjian/AI-101"
     type: "Open curriculum"
     status: "Launched March 2025"
+    track: "practice"
+    questions: []
+    preview:
+      kind: "excerpt"
+      ref: "An open-access AI curriculum for secondary education, designed to make frontier ideas legible without flattening them into slogans."
     description: "An open-access AI curriculum for secondary education, designed to make frontier ideas legible without flattening them into slogans."
     links:
       - label: "Project repository"
@@ -21,6 +55,11 @@ featured_outputs:
     url: "https://drive.google.com/file/d/1yH8hOjfyds6W3SHeAAYI1DIiWDWfywqI/view?usp=sharing"
     type: "Talk and slides"
     status: "Public teaching material"
+    track: "research"
+    questions: ["q1"]
+    preview:
+      kind: "excerpt"
+      ref: "Public slide deck linking Kenneth Craik's internal models to modern world-model architectures, companion to World Model Musings 1."
     description: "An accessible slide deck on world models, written for students and curious readers who want both intuition and technical grounding."
     links:
       - label: "View slides"
@@ -36,6 +75,12 @@ featured_outputs:
     url: "/jottings/World%20Model%20Musings%201%20On%20the%20Primal%20Impulse%20of%20Intelligence/"
     type: "Writing series"
     status: "Ongoing"
+    track: "research"
+    questions: ["q1", "q2"]
+    preview:
+      kind: "svg_static"
+      ref: "wm-rollout"
+    interactive_demo: true
     description: "A series of essays where I test ideas in public before they harden into claims."
     links:
       - label: "Read the latest jotting"
@@ -77,7 +122,7 @@ resources:
 
 contact:
   title: "Open to conversations"
-  summary: "If you work on embodied intelligence, world models, scientific communication, or careful teaching, I would be glad to hear from you."
+  summary: "If you think about foundations of intelligence, world models, meaningful benchmarks, continual self-improvement, or careful teaching, I would be glad to hear from you."
   links:
     - label: "Email"
       url: "mailto:junhuayao41@gmail.com"
@@ -100,20 +145,27 @@ homepage:
         description: "Exploration near demonstrated actions, viewed through the geometry of denoising."
         visual: "diffusion"
         link_label: "Read the note"
-      - work_id: "ai101"
-        visual: "ai101"
-        link_label: "Open the curriculum"
-  research_intro: "I study how agents model the world before they act in it."
+        interactive_demo: true
+      - title: "Where Does Embodied AI Go from Here?"
+        type: "Flagship essay"
+        jotting: "where-does-embodied-ai-go"
+        url: "/jottings/where-does-embodied-ai-go/"
+        description: "Why passive video and general models miss physical contact forces, and why embodied AI must build Intuitive AI through probing and recovery."
+        visual: "contact-probe"
+        link_label: "Read the essay"
+        interactive_demo: true
+  research_intro: "I study how intelligence arises"
+  research_coda: "and learns to grow beyond its training."
   questions:
-    - title: "Causal structure"
-      question: "How can embodied agents distinguish correlation from causal influence on outcomes?"
-    - title: "World models"
-      question: "How can a world model help choose, evaluate, and revise actions under uncertainty?"
-    - title: "Spatial intelligence"
-      question: "How do geometry and scene memory support manipulation, navigation, and transfer across bodies?"
-    - title: "Learning from fewer trials"
-      question: "How can robotic policies learn from fewer trials and remain reliable when the world changes?"
-  about: "I explore embodied intelligence, world models, spatial reasoning, and how robots can learn from fewer trials."
+    - title: "How intelligence arises"
+      question: "How can a system acquire generalizable knowledge from limited experience, recognize what it does not know, and act to learn?"
+    - title: "Unified principles"
+      question: "What deeper theoretical unity connects learning, memory, reasoning, planning, and action under scaling laws and the bitter lesson?"
+    - title: "Genuine progress"
+      question: "What do existing benchmarks actually measure, and how does the definition of a problem shape the direction of an entire field?"
+    - title: "Self-developing systems"
+      question: "Through active exploration, intervention, and continual learning, can an agent acquire new capabilities when facing an unfamiliar world?"
+  about: "I study how intelligence arises, unifies, and develops on its own, using embodied agents as an experimental lens."
   teaching: "I build AI101, an open AI curriculum for secondary students, and write about research ideas in AI."
   workflow_summary: "A personal workflow combining LLMs, Obsidian, and Zotero for studying computer science."
   milestone:

@@ -1,22 +1,56 @@
-{% assign nav = site.data.navigation %}
-
-<header class="site-header">
+{%- assign home_header = false -%}
+{%- if page.layout == 'landing' -%}{%- assign home_header = true -%}{%- endif -%}
+{%- assign nav_papers = site.data.publications.items -%}
+<a class="skip-link" href="#main-content">Skip to main content</a>
+<header class="site-header{% if home_header %} hp-header{% endif %}" data-site-header>
+  <svg class="site-header__crosshair site-header__crosshair--left" width="6" height="6" viewBox="0 0 6 6" aria-hidden="true" focusable="false"><path d="M3 0v6M0 3h6" stroke="currentColor" stroke-width="1"/></svg>
   <div class="site-shell__inner site-header__inner">
-    <a class="site-brand" href="{{ '/' | relative_url }}" aria-label="Junhua Yao home">
-      <span class="site-brand__mark">JY</span>
-      <span class="site-brand__copy">
-        <span class="site-brand__name">Junhua Yao</span>
-        <span class="site-brand__subtitle">姚俊华</span>
-      </span>
+    <a class="site-brand" href="{% if home_header %}#intro{% else %}{{ '/' | relative_url }}{% endif %}">
+      <span class="site-brand__name">Junhua Yao</span>
+      <span class="site-brand__subtitle" lang="zh-CN">姚俊华</span>
     </a>
 
-    <nav class="site-header__nav" aria-label="Primary">
-      {% for link in nav.primary %}
-        <a class="site-header__link" href="{{ link.url | relative_url }}">{{ link.title }}</a>
-      {% endfor %}
-      {% for link in nav.secondary %}
-        <a class="site-header__link site-header__link--secondary" href="{{ link.url | relative_url }}">{{ link.title }}</a>
-      {% endfor %}
+    <nav class="site-nav" aria-label="Primary">
+      {% if home_header %}
+        <a class="site-header__link" href="#intro" data-section-link="intro" aria-current="location">About</a>
+        <a class="site-header__link" href="#outputs" data-section-link="outputs">Work</a>
+        <a class="site-header__link" href="#research" data-section-link="research">Research</a>
+        {% if nav_papers and nav_papers.size > 0 %}<a class="site-header__link" href="#papers" data-section-link="papers">Papers</a>{% endif %}
+        <a class="site-header__link" href="#jottings" data-section-link="jottings">Writing</a>
+      {% else %}
+        <a class="site-header__link" href="{{ '/' | relative_url }}">Home</a>
+        <a class="site-header__link" href="{{ '/all-jottings/' | relative_url }}"{% if page.url == '/all-jottings/' %} aria-current="page"{% elsif page.collection == 'jottings' %} aria-current="location"{% endif %}>Writing</a>
+        {% if nav_papers and nav_papers.size > 0 %}<a class="site-header__link" href="{{ '/#papers' | relative_url }}">Papers</a>{% endif %}
+      {% endif %}
+      <a class="site-header__link" href="{{ '/resources/' | relative_url }}"{% if page.url == '/resources/' %} aria-current="page"{% endif %}>Resources</a>
     </nav>
+
+    <div class="site-header__tools">
+      <button class="site-tool" type="button" data-site-search-open data-search-open aria-label="Search site" aria-haspopup="dialog" aria-controls="site-search" aria-keyshortcuts="Meta+K Control+K /">
+        <span>Search</span><kbd aria-hidden="true">/</kbd>
+      </button>
+      <button class="site-tool site-tool--theme" type="button" data-theme-toggle aria-label="Paper / Ink reading mode" aria-pressed="false">
+        <span class="site-tool__paper">Paper</span><span aria-hidden="true">/</span><span class="site-tool__ink">Ink</span>
+      </button>
+      <details class="site-nav-drawer" data-nav-drawer>
+        <summary class="site-tool site-nav-drawer__toggle">Menu</summary>
+        <nav class="site-nav-drawer__menu" aria-label="Mobile navigation">
+          {% if home_header %}
+            <a href="#intro" data-section-link="intro" aria-current="location">About</a>
+            <a href="#outputs" data-section-link="outputs">Work</a>
+            <a href="#research" data-section-link="research">Research</a>
+            {% if nav_papers and nav_papers.size > 0 %}<a href="#papers" data-section-link="papers">Papers</a>{% endif %}
+            <a href="#jottings" data-section-link="jottings">Writing</a>
+          {% else %}
+            <a href="{{ '/' | relative_url }}">Home</a>
+            <a href="{{ '/all-jottings/' | relative_url }}"{% if page.url == '/all-jottings/' %} aria-current="page"{% elsif page.collection == 'jottings' %} aria-current="location"{% endif %}>Writing</a>
+            {% if nav_papers and nav_papers.size > 0 %}<a href="{{ '/#papers' | relative_url }}">Papers</a>{% endif %}
+          {% endif %}
+          <a href="{{ '/resources/' | relative_url }}"{% if page.url == '/resources/' %} aria-current="page"{% endif %}>Resources</a>
+        </nav>
+      </details>
+    </div>
   </div>
+  <svg class="site-header__crosshair site-header__crosshair--right" width="6" height="6" viewBox="0 0 6 6" aria-hidden="true" focusable="false"><path d="M3 0v6M0 3h6" stroke="currentColor" stroke-width="1"/></svg>
+  <div class="reading-progress" data-reading-progress aria-hidden="true"></div>
 </header>

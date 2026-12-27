@@ -1,6 +1,6 @@
 ---
 permalink: /all-jottings/
-title: "All Jottings"
+title: "Writing"
 excerpt: "Notes, essays, and research sketches."
 layout: all-jottings
 --- 

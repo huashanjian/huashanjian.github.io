@@ -1,0 +1,26 @@
+# items:
+#   - id: stable-paper-id                     # 唯一的小写 kebab-case 锚点
+#     title: "<论文题目>"
+#     authors: ["<作者姓名>", "Junhua Yao"]      # 按署名顺序列出完整姓名
+#     venue: "<会议或期刊>"
+#     year: 2026
+#     status: "<公开状态>"
+#     track: research                           # MECE 分轨：research | discourse | practice
+#     questions: [q1, q2]                       # 直接关联的研究问题 ID（q1..q4），无关联填 []
+#     preview:                                  # 研究视场多态预览
+#       kind: figure                            # svg_static | figure | excerpt
+#       ref: "/figures/<论文目录>/<封面文件>"      # 静态缩略图 ID / 站内原图路径 / 核心摘录
+#     instrument: "<instrument-id>"             # 可选，对应 _data/instruments.yml 中的活图解 ID
+#     tldr: "<一句话摘要>"
+#     teaser: "/figures/<论文目录>/<封面文件>"    # 可选。说明性文字放在 tldr 中
+#     links:                                    # 各项按需填写，可使用站内路径或公开 URL
+#       pdf: "<PDF URL>"
+#       arxiv: "<arXiv URL>"
+#       code: "<代码 URL>"
+#       project: "<项目 URL>"
+#     related_blog:                             # 可选
+#       url: "/jottings/<文章路径>/"
+#       title: "<文章标题>"
+#     bibtex: |                                 # 可选，粘贴完整引文
+#       <BibTeX>
+items: []

@@ -6,7 +6,7 @@
 # `jekyll serve`. If you change this file, please restart the server process.
 
 # Site Settings
-title                    : "Junhua Yao  姚俊华" # 从你的 index.html <title> 获取
+title                    : "Junhua Yao 姚俊华" # 从你的 index.html <title> 获取
 description              : "Junhua Yao's research, writing, and teaching on embodied intelligence, world models, and spatial reasoning."
 repository               : "huashanjian/huashanjian.github.io" # 根据你的 GitHub 用户名 huashanjian 推断，请确保这是你的 Pages 仓库名 (通常是 用户名.github.io)
 url                      : "https://junhuayao.com"
@@ -17,6 +17,8 @@ google_scholar_stats_use_cdn : true # 根据之前的说明保持 true
 google_analytics_id      :  # 如果你有 Google Analytics ID，请填写在这里
 
 # SEO Related
+twitter:
+  username               : "Junhua_Yao13"
 google_site_verification :  # 如果有 Google Search Console 验证码，填这里
 bing_site_verification   :  # 如果有 Bing Webmaster Tools 验证码，填这里
 baidu_site_verification  :  # 如果有 百度资源平台 验证码，填这里
@@ -26,7 +28,6 @@ author:
   name             : "Junhua Yao" # 从你的 index.html <h1> 获取
   avatar           : "images/self.jpg" # 你的头像是 self.jpg，请确保它在项目的 images 文件夹下。如果不在，请修改路径或移动文件。
   bio              : "学术精神的本质恰恰是恢复人类的天真。<br>At its heart, the academic spirit is about recapturing a childlike sense of wonder." # 从你的 index.html <div class="motto"> 获取，你也可以换成其他简介
-  location         : "Guangzhou, China" # 从你的 About Me 内容推断
   employer         : # 仅填写用户明确选择公开的工作或研究机构
   pubmed           : # 留空
   # !!! 重要：这里使用你之前提供的 Google Scholar ID !!!
@@ -74,6 +75,7 @@ exclude:
   - DESIGN.md
   - PRODUCT.md
   - .impeccable
+  - .claude
   - Gemfile.lock
   - run_server.sh
   - scripts
@@ -175,6 +177,12 @@ plugins:
   - jekyll-gist
   - jekyll-feed
   - jekyll-redirect-from
+
+feed:
+  path: "/feed/posts.xml"
+  collections:
+    jottings:
+      path: "/feed.xml"
 
 
 # HTML Compression
