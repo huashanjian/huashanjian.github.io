@@ -6,6 +6,7 @@ description: "Open materials, talks, and teaching artifacts by Junhua Yao."
 excerpt: "Public-facing resources, talks, and notes."
 layout: editorial
 lede: "Teaching materials, talks, and public notes on AI, embodied intelligence, and world models."
+og_image: /assets/images/og/resources.png
 ---
 
 {% assign home = site.data.home %}

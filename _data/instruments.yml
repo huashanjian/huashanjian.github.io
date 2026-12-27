@@ -49,3 +49,29 @@ rsi-clock:
   controls:
     - "Adjust compute multiplier, parallel robot fleet size, and physical evaluation share"
     - "Compare digital LLM RL wall-clock time against real-robot evaluation time"
+
+jepa-belief:
+  id: "jepa-belief"
+  spec_tag: "FIG. 05 · CONTACT BELIEF"
+  title: "Heavy-corner box & glass trap: hidden contact belief vs. short-horizon rollout"
+  caption: "Illustrative simulation. Direct pushing without probing yaws a right-heavy box into the water glass; short-horizon rollout wedges it in the upper-right corner trap; a micro-lift probe updates contact belief and guides a safe compensated detour."
+  caption_html: "<strong>Illustrative simulation.</strong> Direct pushing without probing yaws a right-heavy box into the water glass; short-horizon rollout wedges it in the upper-right corner trap; a micro-lift probe updates <em>P</em>(Right-heavy) and guides a safe compensated detour."
+  initial_readout: "Belief-guided · Right-heavy (probed 94%) · Lower compensated detour · Clearance +38 mm · Safe arrival"
+  module: "/assets/js/instruments/jepa-belief.js"
+  aria_label: "Interactive simulation of the heavy-corner box and water glass trap comparing direct pushing, short-horizon planning, and belief-guided micro-probing."
+  controls:
+    - "Switch policy mode between Direct, Short-horizon, and Belief-guided"
+    - "Toggle hidden box load between Right-heavy and Balanced, then run"
+
+wam-tradeoff:
+  id: "wam-tradeoff"
+  spec_tag: "FIG. 06 · WAM TRADEOFF"
+  title: "Same data, same budget: Hybrid VLA vs. Latent WAM vs. Pixel WAM"
+  caption: "Illustrative simulation. Compare effective success rate and control loop frequency across irreversible hazard, scene speed, and counterfactual data coverage under a fixed budget."
+  caption_html: "<strong>Illustrative simulation.</strong> Compare effective success rate and control loop frequency (35 Hz Hybrid VLA, 5.4 Hz Latent WAM, 1.1 Hz Pixel WAM) across irreversible hazard, scene speed, and counterfactual data coverage."
+  initial_readout: "Hazard 60% · Speed 35% · Counterfactuals 65% · Hybrid VLA 61% · Latent WAM 68% · Pixel WAM 56% · Latent WAM wins"
+  module: "/assets/js/instruments/wam-tradeoff.js"
+  aria_label: "Interactive tradeoff bench comparing Hybrid VLA, Latent WAM, and Pixel WAM across irreversible hazard, scene speed, and counterfactual data coverage."
+  controls:
+    - "Adjust irreversible hazard, scene speed, and counterfactual data coverage sliders"
+    - "Compare effective success rates, control loop rates, and the regime verdict"

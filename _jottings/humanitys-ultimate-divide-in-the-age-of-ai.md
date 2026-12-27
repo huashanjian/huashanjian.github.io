@@ -7,6 +7,7 @@ questions: []
 preview:
   kind: figure
   ref: /figures/ai_divide/03_true_divide_en.png
+og_image: /assets/images/og/humanitys-ultimate-divide.png
 ---
 ## Prologue
 

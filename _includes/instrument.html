@@ -303,6 +303,122 @@
         <text x="36" y="274" fill="var(--ink)" font-family="var(--font-mono)" font-size="12">Compute 1&#x00D7; &#x2192; Net Robot 1.00&#x00D7; · Physical floor 94% of wall clock</text>
       </g>
     </svg>
+  {%- elsif inst_id == 'jepa-belief' -%}
+    <svg viewBox="0 0 640 300" role="img" aria-label="{{ inst_aria | escape }}" xmlns="http://www.w3.org/2000/svg">
+      <!-- Optical corner brackets -->
+      <path d="M14 23V14H23 M371 14H380V23 M14 277V286H23 M371 286H380V277 M392 23V14H401 M617 14H626V23 M392 277V286H401 M617 286H626V277" fill="none" stroke="var(--border-ui)" stroke-width="1.3"/>
+
+      <!-- Left Tabletop Map (x: 20..374, y: 22..276) -->
+      <rect x="20" y="22" width="354" height="254" rx="2" fill="var(--surface)" fill-opacity="0.42" stroke="var(--rule)"/>
+      <text x="28" y="38" fill="var(--ink)" font-family="var(--font-mono)" font-size="11" font-weight="600">TABLETOP · HIDDEN COM + CORNER TRAP</text>
+
+      <!-- Candidate corridors -->
+      <path d="M72 152 L142 92 L244 80 L326 82" fill="none" stroke="var(--border-ui)" stroke-width="1.2" stroke-dasharray="3 4" opacity="0.65"/>
+      <path d="M72 152 L128 220 L228 240 L326 228" fill="none" stroke="var(--accent)" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+
+      <!-- Upper-right wedge boundary walls -->
+      <rect x="236" y="48" width="128" height="10" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.3"/>
+      <rect x="354" y="48" width="10" height="102" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.3"/>
+      <rect x="296" y="58" width="58" height="50" fill="#c4552d" fill-opacity="0.07" stroke="#c4552d" stroke-width="1" stroke-dasharray="3 3"/>
+      <text x="315" y="121" text-anchor="middle" fill="#c4552d" font-family="var(--font-mono)" font-size="9.5" font-weight="600">CORNER TRAP</text>
+
+      <!-- Lower-right green goal zone -->
+      <rect x="292" y="196" width="68" height="64" rx="3" fill="#1f7a5a" fill-opacity="0.13" stroke="#1f7a5a" stroke-width="1.4" stroke-dasharray="4 3"/>
+      <text x="326" y="232" text-anchor="middle" fill="#1f7a5a" font-family="var(--font-mono)" font-size="11.5" font-weight="600">GOAL</text>
+
+      <!-- Full water glass -->
+      <circle cx="198" cy="146" r="17" fill="var(--reading-paper)" stroke="var(--ink)" stroke-width="1.6"/>
+      <circle cx="198" cy="146" r="13" fill="var(--accent)" fill-opacity="0.24" stroke="var(--accent)" stroke-width="1"/>
+      <text x="198" y="176" text-anchor="middle" fill="var(--ink)" font-family="var(--font-mono)" font-size="10" font-weight="600">GLASS</text>
+
+      <!-- Sealed box settled at goal (326, 228) with probed right-heavy COM -->
+      <g transform="translate(326 228)">
+        <rect x="-24" y="-17" width="48" height="34" rx="2" fill="var(--reading-paper)" stroke="var(--ink)" stroke-width="1.6"/>
+        <line x1="-24" y1="0" x2="24" y2="0" stroke="var(--rule)" stroke-width="1"/>
+        <text x="-18" y="-5" fill="var(--muted)" font-family="var(--font-mono)" font-size="9" font-weight="600">BOX</text>
+        <path d="M13 -7 V7 M6 0 H20" stroke="#c4552d" stroke-width="1.1"/>
+        <circle cx="13" cy="0" r="4.5" fill="#c4552d" stroke="var(--reading-paper)" stroke-width="1.2"/>
+        <path d="M-33 -9 H-27 V9 H-33 M-38 0 H-27" fill="none" stroke="var(--accent)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+      </g>
+
+      <!-- Right Telemetry Panel (x: 404..612) -->
+      <g font-family="var(--font-mono)">
+        <text x="404" y="42" fill="var(--muted)" font-size="10.5" font-weight="600">BELIEF P(RIGHT-HEAVY)</text>
+        <text x="612" y="42" text-anchor="end" fill="var(--accent)" font-size="12" font-weight="600">94%</text>
+        <rect x="404" y="52" width="208" height="14" rx="2" fill="var(--surface)" stroke="var(--rule)"/>
+        <rect x="404" y="52" width="195.5" height="14" rx="2" fill="var(--accent)"/>
+        <text x="404" y="82" fill="var(--muted)" font-size="10.5">Probed via micro-lift</text>
+
+        <line x1="404" y1="102" x2="612" y2="102" stroke="var(--rule)"/>
+        <text x="404" y="124" fill="var(--muted)" font-size="10.5" font-weight="600">GRIPPER CLEARANCE</text>
+        <text x="404" y="150" fill="var(--ink)" font-size="18" font-weight="600">+38 mm</text>
+        <text x="404" y="168" fill="var(--muted)" font-size="10.5">Min gap to glass</text>
+
+        <line x1="404" y1="188" x2="612" y2="188" stroke="var(--rule)"/>
+        <text x="404" y="210" fill="var(--muted)" font-size="10.5" font-weight="600">OUTCOME</text>
+        <rect x="404" y="220" width="208" height="44" rx="2" fill="#1f7a5a" fill-opacity="0.1" stroke="#1f7a5a" stroke-width="1.2"/>
+        <circle cx="418" cy="242" r="4" fill="#1f7a5a"/>
+        <text x="430" y="246" fill="var(--ink)" font-size="12.5" font-weight="600">Safe arrival</text>
+      </g>
+    </svg>
+  {%- elsif inst_id == 'wam-tradeoff' -%}
+    <svg viewBox="0 0 640 300" role="img" aria-label="{{ inst_aria | escape }}" xmlns="http://www.w3.org/2000/svg">
+      <!-- Optical corner brackets -->
+      <path d="M14 24V14H24 M616 14H626V24 M14 276V286H24 M616 286H626V276" fill="none" stroke="var(--border-ui)" stroke-width="1.3"/>
+
+      <!-- Header -->
+      <g font-family="var(--font-mono)" font-size="11.5">
+        <text x="28" y="34" fill="var(--muted)" font-weight="600">SAME DATA, SAME BUDGET · EFFECTIVE SUCCESS (%)</text>
+        <text x="612" y="34" text-anchor="end" fill="var(--ink)">H 60% · S 35% · CF 65%</text>
+      </g>
+
+      <!-- Percentage vertical gridlines (0..100%, x: 28..612) -->
+      <g stroke="var(--rule)" stroke-width="1" fill="none">
+        <line x1="28" y1="48" x2="28" y2="196"/>
+        <line x1="174" y1="48" x2="174" y2="196" stroke-dasharray="2 4"/>
+        <line x1="320" y1="48" x2="320" y2="196" stroke-dasharray="2 4"/>
+        <line x1="466" y1="48" x2="466" y2="196" stroke-dasharray="2 4"/>
+        <line x1="612" y1="48" x2="612" y2="196" stroke-dasharray="2 4"/>
+        <line x1="28" y1="196" x2="612" y2="196" stroke="var(--border-ui)"/>
+      </g>
+      <g fill="var(--muted)" font-family="var(--font-mono)" font-size="11">
+        <text x="28" y="211" text-anchor="start">0%</text>
+        <text x="174" y="211" text-anchor="middle">25%</text>
+        <text x="320" y="211" text-anchor="middle">50%</text>
+        <text x="466" y="211" text-anchor="middle">75%</text>
+        <text x="612" y="211" text-anchor="end">100%</text>
+      </g>
+
+      <!-- 3 architecture rows matching wam-tradeoff.js default (61% / 68% / 56%) -->
+      <g font-family="var(--font-mono)">
+        <text x="28" y="60" fill="var(--ink)" font-size="12">Hybrid VLA (train-only future)</text>
+        <text x="554" y="60" text-anchor="end" fill="var(--muted)" font-size="11">35 Hz (28 ms)</text>
+        <text x="612" y="60" text-anchor="end" fill="var(--muted)" font-size="12.5" font-weight="600">61%</text>
+        <rect x="28" y="67" width="584" height="18" rx="2" fill="var(--surface)" stroke="var(--rule)"/>
+        <rect x="28" y="67" width="356.2" height="18" rx="2" fill="var(--border-ui)"/>
+
+        <text x="28" y="110" fill="var(--ink)" font-size="12" font-weight="600">Latent WAM (LaWAM-style)</text>
+        <text x="554" y="110" text-anchor="end" fill="var(--muted)" font-size="11">5.4 Hz (185 ms)</text>
+        <text x="612" y="110" text-anchor="end" fill="var(--accent)" font-size="12.5" font-weight="600">68%</text>
+        <rect x="28" y="117" width="584" height="18" rx="2" fill="var(--surface)" stroke="var(--rule)"/>
+        <rect x="28" y="117" width="397.1" height="18" rx="2" fill="var(--accent)"/>
+
+        <text x="28" y="160" fill="var(--ink)" font-size="12">Pixel WAM (video rollout)</text>
+        <text x="554" y="160" text-anchor="end" fill="var(--muted)" font-size="11">1.1 Hz (920 ms)</text>
+        <text x="612" y="160" text-anchor="end" fill="var(--muted)" font-size="12.5" font-weight="600">56%</text>
+        <rect x="28" y="167" width="584" height="18" rx="2" fill="var(--surface)" stroke="var(--rule)"/>
+        <rect x="28" y="167" width="327.0" height="18" rx="2" fill="var(--border-ui)"/>
+      </g>
+
+      <!-- Bottom Regime Verdict strip -->
+      <rect x="28" y="224" width="584" height="48" rx="2" fill="#1f7a5a" fill-opacity="0.08" stroke="#1f7a5a" stroke-width="1.2"/>
+      <g font-family="var(--font-mono)">
+        <text x="42" y="241" fill="var(--muted)" font-size="10.5" font-weight="600">REGIME VERDICT</text>
+        <circle cx="46" cy="258" r="4" fill="#1f7a5a"/>
+        <text x="57" y="262" fill="var(--ink)" font-size="12.5" font-weight="600">Latent WAM wins</text>
+        <text x="598" y="253" text-anchor="end" fill="var(--muted)" font-size="11">+7 pp over runner-up</text>
+      </g>
+    </svg>
   {%- endif -%}
 {%- endcapture -%}
 

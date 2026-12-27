@@ -8,6 +8,7 @@ preview:
   kind: excerpt
   ref: "Walking through the Jones equation, RL sample complexity, wall-clock reset time, and compounding error to show why robotics cannot run recursive self-improvement on a compute clock."
 math: true
+og_image: /assets/images/og/embodied-ai-has-no-rsi.png
 ---
 
 Does embodied AI actually have RSI?

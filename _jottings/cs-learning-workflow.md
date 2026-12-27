@@ -6,6 +6,7 @@ questions: []
 preview:
   kind: excerpt
   ref: "Collect - Organize - Apply workflow connecting LLMs, Obsidian, and Zotero."
+og_image: /assets/images/og/cs-learning-workflow.png
 ---
 
 In the fast-evolving field of Computer Science, continuous learning is the norm. Daily work and study expose us to information from diverse, fragmented sources: hundreds of pages of official documentation, concise technical blog posts, industry news scrolled on our phones. Building a personal workflow that integrates these fragments into a searchable knowledge base is essential.

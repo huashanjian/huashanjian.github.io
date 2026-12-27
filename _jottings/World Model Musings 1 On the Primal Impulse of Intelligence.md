@@ -7,6 +7,7 @@ preview:
   kind: svg_static
   ref: wm-rollout
 instrument: wm-rollout
+og_image: /assets/images/og/world-model-musings-1.png
 ---
 
 # **World Models: On the Origins of Thought and the Three Great Schools**

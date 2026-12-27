@@ -7,6 +7,7 @@ questions: [q1, q2]
 preview:
   kind: excerpt
   ref: "Even if JEPA training were solved tomorrow, when does a robot actually need online rollout, where should contact beliefs live, and what role remains for learned world models?"
+og_image: /assets/images/og/after-jepa-world-models.png
 ---
 
 In Physical Intelligence's public demonstration of π₁, there is a clip of a robot dialing in an espresso shot. The target extraction time is around 28 seconds. The first shot runs through in just 19 seconds; the robot turns the grinder finer and pulls a second shot, which takes 24 seconds, then keeps adjusting from that measurement.
@@ -80,6 +81,8 @@ Situations that genuinely merit spending compute to compare options before actin
 ![Adjusting via visual feedback versus comparing paths before acting](/figures/after-jepa-world-models/after_jepa_03_feedback_vs_planning.webp)
 
 *Figure 3: On the left, a missed grasp on crumpled cloth can be released and retried immediately. On the right, pushing the box above the glass leaves it wedged in a corner the gripper can no longer get behind.*
+
+{% include instrument.html id="jepa-belief" %}
 
 Even in the right-hand scenario of Figure 3, where looking ahead clearly pays off, we still do not automatically need a learned world model. If the object is a rigid box whose pushing motion is roughly understood, roboticists have spent decades building mature tools for geometry and collision checking. Pair a code-writing language model with a motion planner and a collision checker, and it can determine which path tips the glass, where the gripper runs out of clearance, and even synthesize a closed-loop control program that checks the box's updated pose after each short push before deciding the next one.
 

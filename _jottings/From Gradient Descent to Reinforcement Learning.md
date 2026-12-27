@@ -8,6 +8,7 @@ preview:
   kind: figure
   ref: /figures/from-gradient-descent-to-rl/7160a145ad571893945ff0fe838b6f1a_MD5.jpeg
 math: true
+og_image: /assets/images/og/from-gradient-descent-to-rl.png
 ---
 
 Let's begin with a scene every graduate student knows too well. It's late at night. Your group meeting is tomorrow. You're staring at a freshly published state-of-the-art (SOTA) paper, and that familiar mixture of admiration and dread has settled in your chest.
@@ -96,7 +97,13 @@ Once you have internalized the habit of reading and redrawing the map, you can t
 
 The vast majority of your research life will take place within the "normal science" era.
 
-In this phase, the entire field shares a single paradigm. Everyone has implicitly agreed that the same loss function is worth optimizing. Under Newtonian mechanics, the shared loss was $L = \lvert \text{theoretically predicted planetary position} - \text{observed position} \rvert$. In modern AI, the dominant conceptual loss function is something like $L = 1 - \mathrm{Acc}$. Accuracy is not always the literal function being optimized in code, but it has become the de facto currency for ranking models and measuring progress. All the work everyone does is ultimately aimed at pushing this number down, even if only by a fraction of a percent.
+In this phase, the entire field shares a single paradigm. Everyone has implicitly agreed that the same loss function is worth optimizing. Under Newtonian mechanics, the shared loss was
+
+$$
+L = \lvert \text{theoretically predicted planetary position} - \text{observed position} \rvert.
+$$
+
+In modern AI, the dominant conceptual loss function is something like $L = 1 - \mathrm{Acc}$. Accuracy is not always the literal function being optimized in code, but it has become the de facto currency for ranking models and measuring progress. All the work everyone does is ultimately aimed at pushing this number down, even if only by a fraction of a percent.
 
 Research during this era resembles solving a puzzle. The goal is not to discover a new continent, but to find a more elegant solution within the existing rules. Your core task is to become a master of gradient descent.
 

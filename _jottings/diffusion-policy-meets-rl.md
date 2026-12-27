@@ -9,6 +9,7 @@ preview:
   ref: dp-manifold
 instrument: dp-manifold
 math: true
+og_image: /assets/images/og/diffusion-policy-meets-rl.png
 ---
 
 # Diffusion Policy + RL: An Underrated Insight

@@ -8,6 +8,7 @@ preview:
   kind: excerpt
   ref: "Why general multimodal models and passive video cannot cross the physical boundary of real contact, and why embodied AI must build Intuitive AI through probing, force feedback, and continuous operation."
 math: true
+og_image: /assets/images/og/where-does-embodied-ai-go.png
 ---
 
 ## Introduction

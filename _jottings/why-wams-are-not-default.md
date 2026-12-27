@@ -7,6 +7,7 @@ questions: [q1, q3]
 preview:
   kind: excerpt
   ref: "Dissecting what world action models (WAMs) have demonstrated versus what remains unverified under controlled budgets, and why benchmarks rarely test long-horizon physical consequences."
+og_image: /assets/images/og/why-wams-are-not-default.png
 ---
 
 In February 2026, DreamZero placed the World Action Model (WAM) at the center of embodied AI. Conventional vision-language-action (VLA) models generate actions directly from current observations and language instructions. DreamZero builds on a video generation backbone to predict future world states and robot actions jointly. Under this formulation, a robot moves past pure action imitation from demonstrations, forming a representation of how the world will evolve before deciding how to act.
@@ -168,6 +169,8 @@ At minimum, five systems belong in the comparison:
 Average success rates on routine short tasks will not distinguish these five systems. Evaluation has to cover long-horizon consequences, counterfactual actions, irreversible failures, dynamic disturbances, out-of-distribution combinations, uncertainty estimation, and failure recovery.
 
 Results should report four relationships side by side: how capability scales with data volume, how capability scales with training compute, how capability trades off against inference latency, and how much performance holds up as distribution shift widens.
+
+{% include instrument.html id="wam-tradeoff" %}
 
 If an explicit future-video WAM leads consistently under matched budgets, especially on long-horizon and high-risk tasks where competing methods fail, it proves its standalone worth. If training-time future supervision or a latent world model matches that capability at lower deployment cost, what wins is the principle of world modeling, leaving the original pixel-WAM implementation behind.
 
